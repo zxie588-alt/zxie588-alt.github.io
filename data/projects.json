@@ -8,6 +8,8 @@
   ],
   "quickLinks": [
     {"id": "jellyfish-mechanism", "label": "Jellyfish"},
+    {"id": "wearable-knee-exoskeleton", "label": "Knee exoskeleton"},
+    {"id": "kirigami-knee-test-rig", "label": "Kirigami test rig"},
     {"id": "football-launcher", "label": "Football launcher"},
     {"id": "flanged-three-way-fitting", "label": "Flanged fitting"},
     {"id": "branched-pipe-elbow", "label": "Branched elbow"},
@@ -16,7 +18,7 @@
     {"id": "nz-home-ventilation", "label": "Home ventilation"},
     {"id": "front-wing", "label": "Composite wing"}
   ],
-  "featured": ["jellyfish-mechanism", "energy-harvesting-backpack", "football-launcher", "flanged-three-way-fitting", "nz-home-ventilation", "front-wing"],
+  "featured": ["jellyfish-mechanism", "wearable-knee-exoskeleton", "kirigami-knee-test-rig", "energy-harvesting-backpack", "football-launcher", "flanged-three-way-fitting", "nz-home-ventilation", "front-wing"],
   "projects": [
     {
       "id": "energy-harvesting-backpack", "title": "Energy-Harvesting Backpack", "categories": ["physical"],
@@ -27,10 +29,60 @@
       "keywords": ["SolidWorks", "generator", "power testing", "prototyping", "发电", "背包"]
     },
     {
-      "id": "jellyfish-mechanism", "title": "Biomimetic Jellyfish Mechanism", "categories": ["cad"],
+      "id": "jellyfish-mechanism", "title": "Biomimetic Jellyfish Mechanism", "categories": ["cad", "physical"],
       "label": "SolidWorks · Mechanism design", "summary": "Eight radial blades, four servo linkages and revised guide brackets.",
       "image": "assets/images/portfolio-jellyfish-iso.webp", "size": [576, 522], "alt": "Eight-blade jellyfish assembly in SolidWorks", "fit": "cad",
-      "keywords": ["assembly", "servo", "biomimicry", "水母", "海蜇"]
+      "categoryImages": {"physical": {"image": "assets/images/jellyfish-water-tank-prototype.webp", "size": [768, 540], "alt": "Six-leaf biomimetic jellyfish prototype in a water tank, viewed from above", "fit": "photo"}},
+      "keywords": ["assembly", "servo", "biomimicry", "water tank", "水母", "海蜇"]
+    },
+    {
+      "id": "wearable-knee-exoskeleton",
+      "title": "Wearable Knee Exoskeleton",
+      "categories": [
+        "cad"
+      ],
+      "label": "Autodesk Fusion · Wearable mechanism",
+      "summary": "Wearable right-knee assembly with a thigh-mounted gear drive, twin cable runs and a four-bar knee linkage.",
+      "image": "assets/images/wearable-knee-exoskeleton.webp",
+      "size": [
+        710,
+        880
+      ],
+      "alt": "CAD assembly showing thigh and shank cuffs, the side-mounted drive and the four-bar knee linkage",
+      "fit": "cad",
+      "keywords": [
+        "four-bar",
+        "Bowden cable",
+        "knee",
+        "exoskeleton",
+        "Fusion",
+        "膝关节",
+        "外骨骼"
+      ]
+    },
+    {
+      "id": "kirigami-knee-test-rig",
+      "title": "Kirigami Knee Sensor Test Rig",
+      "categories": [
+        "cad"
+      ],
+      "label": "CAD · Sensor test fixture",
+      "summary": "A mechanical test fixture for investigating a flexible kirigami PVDF sensor patch across a simulated knee joint.",
+      "image": "assets/images/kirigami-knee-test-rig.webp",
+      "size": [
+        1050,
+        740
+      ],
+      "alt": "CAD model of the R04 knee test rig in its 30-degree flexed assembly, showing the front-mounted sensor patch",
+      "fit": "cad",
+      "keywords": [
+        "ACL",
+        "PVDF",
+        "kirigami",
+        "knee test fixture",
+        "剪纸",
+        "柔性传感器"
+      ]
     },
     {
       "id": "flanged-three-way-fitting",

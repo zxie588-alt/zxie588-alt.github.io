@@ -250,6 +250,8 @@ html { scroll-padding-top: 100px; }
 .work-more { color: var(--muted); margin: 24px 0 0; }
 .work-more a { margin-left: .6rem; text-decoration: underline; }
 .native-model-gallery .evidence-shot img { background: #e5e7eb; height: auto; aspect-ratio: 4 / 3; }
+.project-main .evidence-gallery.single-evidence-gallery { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
+.single-evidence-gallery .evidence-shot img { aspect-ratio: auto; }
 .tag, :root[data-theme="dark"] .tag:nth-child(n) { background: var(--soft); border: 1px solid var(--line); color: var(--accent-dark); border-radius: 4px; }
 .metric-line, .result-line, :root[data-theme="dark"] .metric-line, :root[data-theme="dark"] .result-line {
   background: var(--soft);
