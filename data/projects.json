@@ -7,7 +7,7 @@
       "home": true,
       "highlights": [
         "wheel-hub-encoder",
-        "walker-side-plate",
+        "football-launcher",
         "jellyfish-mechanism"
       ]
     },
@@ -271,37 +271,6 @@
       ],
       "fit": "cad",
       "alt": "Exploded view of the wheel adapter, magnet and fixed sensor carrier"
-    },
-    {
-      "id": "walker-side-plate",
-      "title": "Walker side plates",
-      "categories": [
-        "cad"
-      ],
-      "label": "Design for manufacture · 3D printing",
-      "summary": "Splitting a plate to fit a printer changed a bolt pattern. I traced the difference in the STEP files.",
-      "keywords": [
-        "walker",
-        "manufacturing",
-        "STEP",
-        "print",
-        "review",
-        "bracket",
-        "DfAM",
-        "PETG",
-        "助行器",
-        "侧板",
-        "试切",
-        "3D",
-        "打印"
-      ],
-      "image": "assets/field/walker.webp",
-      "size": [
-        1440,
-        960
-      ],
-      "fit": "cad",
-      "alt": "Side plate geometry from the walker frame print study"
     },
     {
       "id": "nz-home-ventilation",

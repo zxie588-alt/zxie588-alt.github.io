@@ -206,6 +206,7 @@ def main():
     updated, matches = region.subn(lambda _: START + '\n' + home_showcase(data) + '\n      ' + END, home)
     if matches != 1:
         raise ValueError('The homepage needs one generated project showcase region.')
+    updated = re.sub(r'View all [0-9]+ projects', f'View all {len(data["projects"])} projects', updated)
     outputs = {index: updated, ROOT / 'catalog.html': catalog_page(data, updated)}
     for path, rendered in outputs.items():
         if args.check:
