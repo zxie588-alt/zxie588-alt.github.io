@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
+    <link rel="stylesheet" href="assets/field/dec.css?v=1">
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -25,7 +26,7 @@
           <a href="index.html#contact">Contact</a>
         </div>
         <div class="nav-utilities">
-          <a class="nav-cv" href="assets/resumes/Ricardo_Xie_CV.pdf">Download CV</a>
+          <a class="nav-cv" href="assets/resumes/Ricardo_Xie_CV.pdf?v=20261223">Download CV</a>
         </div>
       </nav>
     </header>
@@ -33,13 +34,13 @@
       <header class="catalog-intro">
         <p class="eyebrow">Ricardo Xie · Engineering portfolio</p>
         <h1>Project catalogue</h1>
-        <p class="lead">CAD models, built prototypes, simulation studies and practical engineering work.</p>
+        <p class="lead">Search by mechanism, software or test method. Projects can appear in more than one category.</p>
       </header>
 
       <div class="catalog-controls" hidden>
         <form class="catalog-search" role="search" aria-label="Search the project catalogue">
           <label for="project-query">Search projects</label>
-          <div class="search-row"><input type="search" name="q" id="project-query" placeholder="Project name, tool or topic" autocomplete="off">
+          <div class="search-row"><input type="search" name="q" id="project-query" placeholder="Try “cable”, “CFD” or “Fusion”" autocomplete="off">
           <button type="button" class="button secondary" data-catalog-reset>Reset</button></div>
         </form>
         <div class="catalog-filters" role="group" aria-label="Filter projects by category">
@@ -52,9 +53,41 @@
         </div>
       </div>
 
-      <p class="catalog-count" role="status" id="catalog-count">17 projects</p>
+      <p class="catalog-count" role="status" id="catalog-count">20 projects</p>
       <div class="catalog-empty" hidden><h2>No projects found</h2><p>Try a shorter search or choose a different category.</p></div>
       <ul class="project-tiles catalog-results" aria-label="Projects" aria-describedby="catalog-count">
+          <li class="project-tile" data-categories="cad physical simulation" data-keywords="knee wearable ankle cable Bowden gear drive Fusion FEA rehabilitation 仿真 膝 踝 外骨骼 绳驱 机构 复健">
+            <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
+              <span class="project-art art-photo"><img src="assets/field/team.webp" alt="Project team holding the knee and ankle prototypes at handover" width="1134" height="1512" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Mechanical design · Prototype handover</p>
+                <h3>Knee and ankle exoskeleton</h3>
+                <p>Three motor drives, a crossed four-bar knee and four cables that run to the shoe.</p>
+              </div>
+            </a>
+            <template data-cover-for="cad"><span class="project-art art-cad"><img src="assets/field/assembly.webp" alt="Extended left leg CAD assembly" width="1650" height="705" loading="lazy" decoding="async"></span></template>
+            <template data-cover-for="simulation"><span class="project-art art-cad"><img src="assets/field/bridge.webp" alt="Original and reinforced cable stops" width="1650" height="738" loading="lazy" decoding="async"></span></template>
+          </li>
+          <li class="project-tile" data-categories="physical" data-keywords="squid biomimetic swimming robot fins tank water 鱿鱼 仿生 乌贼 水下 机器人 游动 视频">
+            <a href="projects/underwater-squid.html" class="project-tile-link">
+              <span class="project-art art-photo"><img src="assets/field/fins.webp" alt="Two fins opening on a white underwater prototype" width="960" height="540" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Underwater robotics · Video</p>
+                <h3>Squid-inspired swimmer</h3>
+                <p>I designed and assembled a twin-fin prototype, then put it in water to check the stroke.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="cad" data-keywords="PVDF knee rig jig kirigami sensor spring Fusion 360 R05K 传感 台架 膝 剪纸 夹具">
+            <a href="projects/kirigami-knee-test-rig.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/field/rig.webp" alt="CAD model of a knee sensor fixture on parallel rails" width="850" height="563" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Fusion 360 · Test fixture</p>
+                <h3>Kirigami knee test rig</h3>
+                <p>A sliding carriage for comparing flexible sensor patterns at five different knee angles.</p>
+              </div>
+            </a>
+          </li>
           <li class="project-tile" data-categories="physical" data-keywords="SolidWorks generator power testing prototyping 发电 背包">
             <a href="projects/energy-harvesting-backpack.html" class="project-tile-link">
               <span class="project-art art-photo"><img src="assets/images/backpack_worn_prototype.webp" alt="Completed energy-harvesting backpack being worn" width="606" height="806" loading="lazy" decoding="async"></span>
@@ -62,6 +95,36 @@
                 <p class="project-tile-label">University of Auckland · Research prototype</p>
                 <h3>Energy-Harvesting Backpack</h3>
                 <p>Built and wired a suspended-load platform. The walking test averaged 55 mW at 4 km/h.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="cad systems" data-keywords="AS5600 instrumentation magnetic encoder magnet M3 wheel 轮心 磁铁 编码器 支架">
+            <a href="projects/wheel-hub-encoder.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/field/hub-open.webp" alt="Exploded view of the wheel adapter, magnet and fixed sensor carrier" width="1440" height="960" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Mechanical design · Instrumentation</p>
+                <h3>Wheel hub encoder mount</h3>
+                <p>A five-claw adapter carries a magnet past a fixed AS5600 sensor without moving the board.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="cad" data-keywords="walker manufacturing STEP print review bracket DfAM PETG 助行器 侧板 试切 3D 打印">
+            <a href="projects/walker-side-plate.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/field/walker.webp" alt="Side plate geometry from the walker frame print study" width="1440" height="960" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Design for manufacture · 3D printing</p>
+                <h3>Walker side plates</h3>
+                <p>Splitting a plate to fit a printer changed a bolt pattern. I traced the difference in the STEP files.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="cad systems" data-keywords="HVAC MVHR SolidWorks airflow C# 通风 暖通">
+            <a href="projects/nz-home-ventilation.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/images/cover_nz_ventilation_closeup-web.webp" alt="Three-dimensional heat-recovery ventilation layout" width="860" height="720" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Revit MEP · Building services</p>
+                <h3>NZ Home Ventilation with Heat Recovery</h3>
+                <p>Heat recovery, duct sizing and automated Revit modelling for a New Zealand home.</p>
               </div>
             </a>
           </li>
@@ -76,23 +139,23 @@
             </a>
             <template data-cover-for="physical"><span class="project-art art-photo"><img src="assets/images/jellyfish-water-tank-prototype.webp" alt="Six-leaf biomimetic jellyfish prototype in a water tank, viewed from above" width="768" height="540" loading="lazy" decoding="async"></span></template>
           </li>
-          <li class="project-tile" data-categories="cad" data-keywords="four-bar Bowden cable knee exoskeleton Fusion 膝关节 外骨骼">
-            <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/wearable-knee-exoskeleton.webp" alt="CAD assembly showing thigh and shank cuffs, the side-mounted drive and the four-bar knee linkage" width="710" height="880" loading="lazy" decoding="async"></span>
+          <li class="project-tile" data-categories="simulation" data-keywords="ANSYS CFD natural convection CFX 太阳能 流体 热仿真">
+            <a href="projects/solar-chimney.html" class="project-tile-link">
+              <span class="project-art art-plot"><img src="assets/images/portfolio-solar-results.webp" alt="CFD temperature and velocity contours from the solar chimney study" width="1020" height="217" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
-                <p class="project-tile-label">Autodesk Fusion · Wearable mechanism</p>
-                <h3>Wearable Knee Exoskeleton</h3>
-                <p>Wearable right-knee assembly with a thigh-mounted gear drive, twin cable runs and a four-bar knee linkage.</p>
+                <p class="project-tile-label">ANSYS Fluent · Thermal and airflow analysis</p>
+                <h3>Solar Chimney CFD</h3>
+                <p>Conjugate heat transfer, a three-mesh independence study and a benchmark check.</p>
               </div>
             </a>
           </li>
-          <li class="project-tile" data-categories="cad" data-keywords="ACL PVDF kirigami knee test fixture 剪纸 柔性传感器">
-            <a href="projects/kirigami-knee-test-rig.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/kirigami-knee-test-rig.webp" alt="CAD model of the R04 knee test rig in its 30-degree flexed assembly, showing the front-mounted sensor patch" width="1050" height="740" loading="lazy" decoding="async"></span>
+          <li class="project-tile" data-categories="simulation" data-keywords="finite element FEA carbon fibre 前翼 有限元 复合材料">
+            <a href="projects/front-wing.html" class="project-tile-link">
+              <span class="project-art art-plot"><img src="assets/images/front_wing_03-web.webp" alt="Abaqus displacement plot for the composite front wing" width="1157" height="762" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
-                <p class="project-tile-label">CAD · Sensor test fixture</p>
-                <h3>Kirigami Knee Sensor Test Rig</h3>
-                <p>A mechanical test fixture for investigating a flexible kirigami PVDF sensor patch across a simulated knee joint.</p>
+                <p class="project-tile-label">Abaqus · Structural analysis</p>
+                <h3>Composite Front Wing FEA</h3>
+                <p>74% peak stress utilisation in the governing load case at a final wing mass of 1.17 kg.</p>
               </div>
             </a>
           </li>
@@ -137,16 +200,6 @@
             </a>
             <template data-cover-for="physical"><span class="project-art art-photo"><img src="assets/catapult/prototype.webp" alt="Close-up photograph of the assembled plywood prototype" width="880" height="836" loading="lazy" decoding="async"></span></template>
           </li>
-          <li class="project-tile" data-categories="cad systems" data-keywords="HVAC MVHR SolidWorks airflow C# 通风 暖通">
-            <a href="projects/nz-home-ventilation.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/cover_nz_ventilation_closeup-web.webp" alt="Three-dimensional heat-recovery ventilation layout" width="860" height="720" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Revit MEP · Building services</p>
-                <h3>NZ Home Ventilation with Heat Recovery</h3>
-                <p>Heat recovery, duct sizing and automated Revit modelling for a New Zealand home.</p>
-              </div>
-            </a>
-          </li>
           <li class="project-tile" data-categories="cad systems" data-keywords="electronics Abaqus firmware sensor 物联网 外壳">
             <a href="projects/ruggedized-iot-sensor-module.html" class="project-tile-link">
               <span class="project-art art-cad"><img src="assets/images/cover_iot_module_closeup-web.webp" alt="SolidWorks model of an outdoor sensor housing" width="1060" height="760" loading="lazy" decoding="async"></span>
@@ -154,26 +207,6 @@
                 <p class="project-tile-label">SolidWorks · Product design</p>
                 <h3>Outdoor IoT Sensor Enclosure</h3>
                 <p>An enclosure study integrating electronics, fasteners and mounting features.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile" data-categories="simulation" data-keywords="ANSYS CFD natural convection CFX 太阳能 流体 热仿真">
-            <a href="projects/solar-chimney.html" class="project-tile-link">
-              <span class="project-art art-plot"><img src="assets/images/portfolio-solar-results.webp" alt="CFD temperature and velocity contours from the solar chimney study" width="1020" height="217" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">ANSYS Fluent · Thermal and airflow analysis</p>
-                <h3>Solar Chimney CFD</h3>
-                <p>Conjugate heat transfer, a three-mesh independence study and a benchmark check.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile" data-categories="simulation" data-keywords="finite element FEA carbon fibre 前翼 有限元 复合材料">
-            <a href="projects/front-wing.html" class="project-tile-link">
-              <span class="project-art art-plot"><img src="assets/images/front_wing_03-web.webp" alt="Abaqus displacement plot for the composite front wing" width="1157" height="762" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Abaqus · Structural analysis</p>
-                <h3>Composite Front Wing FEA</h3>
-                <p>74% peak stress utilisation in the governing load case at a final wing mass of 1.17 kg.</p>
               </div>
             </a>
           </li>

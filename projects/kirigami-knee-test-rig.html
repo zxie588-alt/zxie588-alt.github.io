@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kirigami Knee Sensor Test Rig | Ricardo Xie</title>
-    <meta name="description" content="A mechanical test fixture for investigating a flexible kirigami PVDF sensor patch across a simulated knee joint.">
+    <title>Kirigami knee test rig | Ricardo Xie</title>
+    <meta name="description" content="A sliding carriage for comparing flexible sensor patterns at five different knee angles.">
     <link rel="canonical" href="https://zxie588-alt.github.io/projects/kirigami-knee-test-rig.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Kirigami Knee Sensor Test Rig | Ricardo Xie">
-    <meta property="og:description" content="A mechanical test fixture for investigating a flexible kirigami PVDF sensor patch across a simulated knee joint.">
+    <meta property="og:title" content="Kirigami knee test rig | Ricardo Xie">
+    <meta property="og:description" content="A sliding carriage for comparing flexible sensor patterns at five different knee angles.">
     <meta property="og:url" content="https://zxie588-alt.github.io/projects/kirigami-knee-test-rig.html">
-    <meta property="og:image" content="https://zxie588-alt.github.io/assets/images/kirigami-knee-test-rig.webp">
+    <meta property="og:image" content="https://zxie588-alt.github.io/assets/field/rig.webp">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <script src="../assets/js/theme.js?v=2"></script>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../portfolio.css?v=4">
+  <link rel="stylesheet" href="../assets/field/dec.css?v=1">
+    <script defer src="../assets/field/dec.js?v=1"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -28,34 +30,17 @@
           <a href="../index.html#contact">Contact</a>
         </div>
         <div class="nav-utilities">
-          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf">Download CV</a>
+          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261223">Download CV</a>
         </div>
       </nav>
     </header>
 
-    <main class="project-main" id="main">
-      <div class="case-intro">
-        <a class="case-nav" href="../index.html#work-cad">CAD models</a>
-        <p class="eyebrow">Mechanical design · CAD test fixture</p>
-        <h1>Kirigami Knee Sensor Test Rig</h1>
-        <p class="lead">A mechanical test fixture for investigating a flexible kirigami PVDF sensor patch across a simulated knee joint.</p>
-      </div>
-      <section class="section" aria-labelledby="model-views">
-        <h2 id="model-views">R04 CAD assembly</h2>
-        <div class="evidence-gallery native-model-gallery single-evidence-gallery">
-          <figure class="evidence-shot evidence-contain">
-            <img src="../assets/images/kirigami-knee-test-rig.webp" alt="CAD model of the R04 knee test rig in its 30-degree flexed assembly, showing the front-mounted sensor patch" width="1050" height="740" decoding="async">
-            <figcaption>R04 assembly at 30° flexion. The yellow outline represents the patch over the silicone layer.</figcaption>
-          </figure>
-        </div>
-        <div class="actions"><a class="button secondary" href="../assets/models/kirigami-knee-test-rig-step.zip" download>Download STEP assemblies (ZIP)</a></div>
-        <p class="muted">Includes the fully extended and 30° flexed configurations.</p>
-      </section>
-      <section class="section" aria-labelledby="design-scope">
-        <h2 id="design-scope">Fixture layout</h2>
-        <p>The guide rails support controlled translation, while a separate pivot sets the bend angle. In R04, clamps put the silicone layer across the front of the joint. The models document the setup for controlled bench experiments.</p>
-      </section>
-    </main>
+    <main class="rx-case" id="main">
+<div class="rx-case-head"><a class="rx-back" href="../catalog.html">← All projects</a>
+<p class="rx-label">Fusion 360 · Test fixture</p><h1>Kirigami knee test rig</h1><p class="rx-lead">Tightening the bearing mounts on the first rig made the carriage stiff. That made it hard to tell how much resistance came from the sample and how much came from the fixture.</p></div>
+<section class="rx-pair rx-top"><div class="rx-copy"><p class="rx-label">Fixture redesign · R05K</p><h2>Aligning two rails without binding</h2><p>I revised the mounts so one rail sets the reference and the second can be aligned before tightening. The fixture uses two 12 mm rails. A separate pivot sets one of five knee angles between 0° and 60°.</p></div><figure class="rx-pic cad"><a class="enlarge" href="../assets/field/rig.webp" aria-label="Enlarge image: R05K assembly with two rails and an adjustable pivot"><img src="../assets/field/rig.webp" width="850" height="563" alt="R05K assembly with two rails and an adjustable pivot" decoding="async"></a><figcaption>R05K CAD assembly. The carriage translates independently of the knee angle.</figcaption></figure></section><section class="rx-pair reverse"><figure class="rx-pic cad"><a class="enlarge" href="../assets/field/springs.webp" aria-label="Enlarge image: Opposing springs on the revised slide"><img src="../assets/field/springs.webp" width="850" height="737" alt="Opposing springs on the revised slide" decoding="async" loading="lazy"></a><figcaption>Opposing spring seats in the revised carriage.</figcaption></figure><div class="rx-copy"><p class="rx-label">Prototyping</p><h2>Testing the fit before printing a full set</h2><p>I prepared bearing-seat coupons with 19.15, 19.30 and 19.45 mm bores and checked the print layout in the slicer. The revised hardware still needs a physical fit check and calibration.</p></div></section><section class="rx-pair "><div class="rx-copy"><p class="rx-label">Project mentoring</p><h2>Starting with paper</h2><p>I taught two students to compare cut patterns in paper under tension, record the results and model the rig in Fusion 360. The paper tests helped us shortlist geometries before committing to a flexible piezoelectric film.</p></div><figure class="rx-pic cad"><a class="enlarge" href="../assets/images/kirigami-knee-test-rig.webp"><img src="../assets/images/kirigami-knee-test-rig.webp" alt="R04 model with the sensor position outlined" width="1050" height="740" loading="lazy"></a><figcaption>The earlier R04 model at 30° shows the patch position over the joint.</figcaption></figure></section><p><a class="rx-inline" href="../assets/models/kirigami-knee-test-rig-step.zip">Download the earlier R04 STEP models ↗</a></p>
+<div class="rx-next"><a href="../catalog.html">Project catalogue</a><a href="wheel-hub-encoder.html">Next · Wheel hub encoder mount →</a></div>
+</main>
     <footer class="footer portfolio-footer">
       <div class="footer-inner">
         <div><a class="footer-name" href="../index.html">Ricardo Xie</a><p>Mechanical engineering · Auckland, New Zealand</p></div>

@@ -70,11 +70,12 @@ def home_showcase(data):
         key = category['id']
         title = escape(category['title'])
         project_list = [p for p in projects if key in p['categories']]
-        cards = '\n'.join(project_card(p, heading='h4', category=key) for p in project_list[:HOME_LIMIT])
+        highlights = [index[i] for i in category['highlights']] if 'highlights' in category else project_list
+        cards = '\n'.join(project_card(p, heading='h4', category=key) for p in highlights[:HOME_LIMIT])
         contents.append(f'''        <section class="collection" id="work-{key}" aria-labelledby="collection-{key}">
           <div class="collection-heading">
             <div><h3 id="collection-{key}">{title}</h3><p>{escape(category['description'])}</p></div>
-            <a class="collection-link" href="catalog.html?category={key}">View all {title.lower()} <span>({len(project_list)})</span></a>
+            <a class="collection-link" href="catalog.html?category={key}">View all {title if key == 'cad' else title.lower()} <span>({len(project_list)})</span></a>
           </div>
           <ul class="project-tiles">\n{cards}\n          </ul>
         </section>''')
@@ -84,15 +85,9 @@ def home_showcase(data):
     cards = '\n'.join(project_card(index[item], heading='h3', featured=True) for item in data['featured'])
     collections = '\n\n'.join(contents)
     return f'''      <section class="section showcase" id="projects" aria-labelledby="project-heading">
-        <nav class="project-strip" aria-label="Quick links to projects">
-          <ul>
-{quick_links}
-          </ul>
-        </nav>
-
         <div class="collection featured-collection" data-project-rail>
           <div class="collection-heading">
-            <h2 id="project-heading">Featured work</h2>
+            <h2 id="project-heading">Selected work</h2>
             <div class="rail-controls" hidden>
               <button type="button" data-rail-step="-1" aria-controls="featured-track" aria-label="Previous featured projects"><span aria-hidden="true">‹</span></button>
               <button type="button" data-rail-step="1" aria-controls="featured-track" aria-label="Next featured projects"><span aria-hidden="true">›</span></button>
@@ -103,13 +98,19 @@ def home_showcase(data):
           </ul>
         </div>
 
+        <nav class="project-strip" aria-label="Quick links to projects">
+          <ul>
+{quick_links}
+          </ul>
+        </nav>
+
         <nav class="showcase-jumps" aria-label="Project collections">
 {jumps}
         </nav>
 
 {collections}
 
-        <div class="showcase-end"><a class="button secondary" href="catalog.html">Find a project in the full catalogue</a></div>
+        <div class="showcase-end"><a class="button secondary" href="catalog.html">Explore all {len(projects)} projects</a></div>
       </section>'''
 
 
@@ -139,6 +140,7 @@ def catalog_page(data, home):
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
+    <link rel="stylesheet" href="assets/field/dec.css?v=1">
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -146,13 +148,13 @@ def catalog_page(data, home):
       <header class="catalog-intro">
         <p class="eyebrow">Ricardo Xie · Engineering portfolio</p>
         <h1>Project catalogue</h1>
-        <p class="lead">CAD models, built prototypes, simulation studies and practical engineering work.</p>
+        <p class="lead">Search by mechanism, software or test method. Projects can appear in more than one category.</p>
       </header>
 
       <div class="catalog-controls" hidden>
         <form class="catalog-search" role="search" aria-label="Search the project catalogue">
           <label for="project-query">Search projects</label>
-          <div class="search-row"><input type="search" name="q" id="project-query" placeholder="Project name, tool or topic" autocomplete="off">
+          <div class="search-row"><input type="search" name="q" id="project-query" placeholder="Try “cable”, “CFD” or “Fusion”" autocomplete="off">
           <button type="button" class="button secondary" data-catalog-reset>Reset</button></div>
         </form>
         <div class="catalog-filters" role="group" aria-label="Filter projects by category">

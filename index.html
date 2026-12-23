@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ricardo Xie | Graduate Mechanical Engineer, Auckland</title>
-    <meta name="description" content="Ricardo Xie's mechanical engineering portfolio: hardware design, prototyping, power testing and building services. MEngSt completing July 2027, Auckland.">
+    <title>Ricardo Xie | Mechanical Engineering Portfolio</title>
+    <meta name="description" content="Mechanical engineering at the University of Auckland. Explore my cable-driven knee and ankle prototype, underwater robot, energy-harvesting backpack and engineering analysis.">
     <link rel="canonical" href="https://zxie588-alt.github.io/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Ricardo Xie | Graduate Mechanical Engineer, Auckland">
-    <meta property="og:description" content="Mechanical engineering portfolio: a wearable energy-harvesting backpack I designed, built and power-tested, an NZ home ventilation design, and CFD/FEA case studies. Completing my MEngSt in July 2027.">
+    <meta property="og:title" content="Ricardo Xie | Mechanical Engineering Portfolio">
+    <meta property="og:description" content="Mechanical engineering at the University of Auckland. Explore my cable-driven knee and ankle prototype, underwater robot, energy-harvesting backpack and engineering analysis.">
     <meta property="og:url" content="https://zxie588-alt.github.io/">
-    <meta property="og:image" content="https://zxie588-alt.github.io/assets/og/og-home.jpg">
+    <meta property="og:image" content="https://zxie588-alt.github.io/assets/field/assembly.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,7 +24,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Ricardo (Zhicong) Xie",
-        "jobTitle": "Graduate mechanical engineer",
+        "jobTitle": "Mechanical engineering master’s student",
         "address": { "@type": "PostalAddress", "addressLocality": "Auckland", "addressCountry": "NZ" },
         "alumniOf": ["Huazhong Agricultural University"],
         "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Auckland" },
@@ -32,6 +32,8 @@
         "sameAs": ["https://www.linkedin.com/in/ricardo-xie-6394643b4/", "https://github.com/zxie588-alt"]
       }
     </script>
+  <link rel="stylesheet" href="assets/field/dec.css?v=1">
+    <script defer src="assets/field/dec.js?v=1"></script>
   </head>
   <body class="portfolio-home">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -45,74 +47,23 @@
           <a href="#contact">Contact</a>
         </div>
         <div class="nav-utilities">
-          <a class="nav-cv" href="assets/resumes/Ricardo_Xie_CV.pdf">Download CV</a>
+          <a class="nav-cv" href="assets/resumes/Ricardo_Xie_CV.pdf?v=20261223">Download CV</a>
         </div>
       </nav>
     </header>
     <main id="main">
-      <section class="gallery-masthead" aria-labelledby="home-title">
-        <div class="masthead-inner">
-          <div>
-            <p class="eyebrow">Mechanical engineer · Auckland, New Zealand</p>
-            <h1 id="home-title">Engineering in practice.</h1>
-          </div>
-          <div class="masthead-note">
-            <p>Models, prototypes and the tests behind them.</p>
-            <a class="collection-link" href="catalog.html">Browse the full catalogue</a>
-          </div>
-        </div>
-      </section>
+      <section aria-labelledby="home-title" class="rx-intro">
+<div class="rx-about"><p class="rx-label"><i></i> Mechanical engineering</p><h1 id="home-title">Ricardo Xie<span>.</span></h1>
+<p>I design mechanisms, build prototypes and test how they move. I’m completing my master’s at the University of Auckland and looking for graduate roles in New Zealand from mid-2027.</p>
+<div class="rx-ctas"><a class="rx-primary" href="catalog.html">View all 20 projects <span>↗</span></a><a class="rx-inline" href="#contact">Get in touch</a></div></div>
+<div class="rx-machine"><a aria-label="Explore the cable-driven knee and ankle prototype" class="rx-drawing" href="projects/wearable-knee-exoskeleton.html"><img alt="Side view of the cable-driven leg mechanism" decoding="async" height="705" src="assets/field/assembly.webp" width="1650"/></a>
+<div class="rx-details"><a href="projects/wearable-knee-exoskeleton.html">Knee &amp; ankle exoskeleton <span>↗</span></a><span>Assembly view</span></div></div></section>
 
       <!-- project-showcase:start -->
       <section class="section showcase" id="projects" aria-labelledby="project-heading">
-        <nav class="project-strip" aria-label="Quick links to projects">
-          <ul>
-          <li><a href="projects/jellyfish-mechanism.html">
-            <span class="strip-image strip-cad"><img src="assets/images/portfolio-jellyfish-iso.webp" alt="" width="576" height="522" decoding="async"></span>
-            <span>Jellyfish</span>
-          </a></li>
-          <li><a href="projects/wearable-knee-exoskeleton.html">
-            <span class="strip-image strip-cad"><img src="assets/images/wearable-knee-exoskeleton.webp" alt="" width="710" height="880" decoding="async"></span>
-            <span>Knee exoskeleton</span>
-          </a></li>
-          <li><a href="projects/kirigami-knee-test-rig.html">
-            <span class="strip-image strip-cad"><img src="assets/images/kirigami-knee-test-rig.webp" alt="" width="1050" height="740" decoding="async"></span>
-            <span>Kirigami test rig</span>
-          </a></li>
-          <li><a href="projects/football-launcher.html">
-            <span class="strip-image strip-cad"><img src="assets/images/portfolio-football-iso.webp" alt="" width="557" height="546" decoding="async"></span>
-            <span>Football launcher</span>
-          </a></li>
-          <li><a href="projects/flanged-three-way-fitting.html">
-            <span class="strip-image strip-cad"><img src="assets/images/portfolio-training-pipe-2-1-iso.webp" alt="" width="579" height="482" decoding="async"></span>
-            <span>Flanged fitting</span>
-          </a></li>
-          <li><a href="projects/branched-pipe-elbow.html">
-            <span class="strip-image strip-cad"><img src="assets/images/portfolio-training-pipe-2-2-iso.webp" alt="" width="399" height="364" decoding="async"></span>
-            <span>Branched elbow</span>
-          </a></li>
-          <li><a href="projects/desktop-catapult.html">
-            <span class="strip-image strip-cad"><img src="assets/catapult/solidworks-v5.webp" alt="" width="642" height="567" decoding="async"></span>
-            <span>Desktop catapult</span>
-          </a></li>
-          <li><a href="projects/energy-harvesting-backpack.html">
-            <span class="strip-image strip-photo"><img src="assets/images/backpack_worn_prototype.webp" alt="" width="606" height="806" decoding="async"></span>
-            <span>Energy backpack</span>
-          </a></li>
-          <li><a href="projects/nz-home-ventilation.html">
-            <span class="strip-image strip-cad"><img src="assets/images/cover_nz_ventilation_closeup-web.webp" alt="" width="860" height="720" decoding="async"></span>
-            <span>Home ventilation</span>
-          </a></li>
-          <li><a href="projects/front-wing.html">
-            <span class="strip-image strip-plot"><img src="assets/images/front_wing_03-web.webp" alt="" width="1157" height="762" decoding="async"></span>
-            <span>Composite wing</span>
-          </a></li>
-          </ul>
-        </nav>
-
         <div class="collection featured-collection" data-project-rail>
           <div class="collection-heading">
-            <h2 id="project-heading">Featured work</h2>
+            <h2 id="project-heading">Selected work</h2>
             <div class="rail-controls" hidden>
               <button type="button" data-rail-step="-1" aria-controls="featured-track" aria-label="Previous featured projects"><span aria-hidden="true">‹</span></button>
               <button type="button" data-rail-step="1" aria-controls="featured-track" aria-label="Next featured projects"><span aria-hidden="true">›</span></button>
@@ -120,32 +71,32 @@
           </div>
           <ul class="project-rail" id="featured-track" tabindex="0" aria-label="Featured project cards">
           <li class="project-tile">
-            <a href="projects/jellyfish-mechanism.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/portfolio-jellyfish-iso.webp" alt="Eight-blade jellyfish assembly in SolidWorks" width="576" height="522" loading="lazy" decoding="async"></span>
+            <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
+              <span class="project-art art-photo"><img src="assets/field/team.webp" alt="Project team holding the knee and ankle prototypes at handover" width="1134" height="1512" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Mechanism design</p>
-                <h3>Biomimetic Jellyfish Mechanism</h3>
-                <p>Eight radial blades, four servo linkages and revised guide brackets.</p>
+                <p class="project-tile-label">Mechanical design · Prototype handover</p>
+                <h3>Knee and ankle exoskeleton</h3>
+                <p>Three motor drives, a crossed four-bar knee and four cables that run to the shoe.</p>
               </div>
             </a>
           </li>
           <li class="project-tile">
-            <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/wearable-knee-exoskeleton.webp" alt="CAD assembly showing thigh and shank cuffs, the side-mounted drive and the four-bar knee linkage" width="710" height="880" loading="lazy" decoding="async"></span>
+            <a href="projects/underwater-squid.html" class="project-tile-link">
+              <span class="project-art art-photo"><img src="assets/field/fins.webp" alt="Two fins opening on a white underwater prototype" width="960" height="540" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
-                <p class="project-tile-label">Autodesk Fusion · Wearable mechanism</p>
-                <h3>Wearable Knee Exoskeleton</h3>
-                <p>Wearable right-knee assembly with a thigh-mounted gear drive, twin cable runs and a four-bar knee linkage.</p>
+                <p class="project-tile-label">Underwater robotics · Video</p>
+                <h3>Squid-inspired swimmer</h3>
+                <p>I designed and assembled a twin-fin prototype, then put it in water to check the stroke.</p>
               </div>
             </a>
           </li>
           <li class="project-tile">
             <a href="projects/kirigami-knee-test-rig.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/kirigami-knee-test-rig.webp" alt="CAD model of the R04 knee test rig in its 30-degree flexed assembly, showing the front-mounted sensor patch" width="1050" height="740" loading="lazy" decoding="async"></span>
+              <span class="project-art art-cad"><img src="assets/field/rig.webp" alt="CAD model of a knee sensor fixture on parallel rails" width="850" height="563" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
-                <p class="project-tile-label">CAD · Sensor test fixture</p>
-                <h3>Kirigami Knee Sensor Test Rig</h3>
-                <p>A mechanical test fixture for investigating a flexible kirigami PVDF sensor patch across a simulated knee joint.</p>
+                <p class="project-tile-label">Fusion 360 · Test fixture</p>
+                <h3>Kirigami knee test rig</h3>
+                <p>A sliding carriage for comparing flexible sensor patterns at five different knee angles.</p>
               </div>
             </a>
           </li>
@@ -160,22 +111,12 @@
             </a>
           </li>
           <li class="project-tile">
-            <a href="projects/football-launcher.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/portfolio-football-iso.webp" alt="SolidWorks assembly of the Football Launcher V2" width="557" height="546" loading="lazy" decoding="async"></span>
+            <a href="projects/wheel-hub-encoder.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/field/hub-open.webp" alt="Exploded view of the wheel adapter, magnet and fixed sensor carrier" width="1440" height="960" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Machine design</p>
-                <h3>Football Launcher</h3>
-                <p>A football training machine model with a ball feed, adjustable head and wheeled chassis.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/flanged-three-way-fitting.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/portfolio-training-pipe-2-1-iso.webp" alt="Isometric view of the fitting and its flanged connections." width="579" height="482" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Training assessment 2.1</p>
-                <h3>Flanged Three-Way Fitting</h3>
-                <p>A training assessment model of a flanged three-way fitting, with blended branches and recessed lettering.</p>
+                <p class="project-tile-label">Mechanical design · Instrumentation</p>
+                <h3>Wheel hub encoder mount</h3>
+                <p>A five-claw adapter carries a magnet past a fixed AS5600 sensor without moving the board.</p>
               </div>
             </a>
           </li>
@@ -186,6 +127,16 @@
                 <p class="project-tile-label">Revit MEP · Building services</p>
                 <h3>NZ Home Ventilation with Heat Recovery</h3>
                 <p>Heat recovery, duct sizing and automated Revit modelling for a New Zealand home.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile">
+            <a href="projects/jellyfish-mechanism.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/images/portfolio-jellyfish-iso.webp" alt="Eight-blade jellyfish assembly in SolidWorks" width="576" height="522" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">SolidWorks · Mechanism design</p>
+                <h3>Biomimetic Jellyfish Mechanism</h3>
+                <p>Eight radial blades, four servo linkages and revised guide brackets.</p>
               </div>
             </a>
           </li>
@@ -202,6 +153,43 @@
           </ul>
         </div>
 
+        <nav class="project-strip" aria-label="Quick links to projects">
+          <ul>
+          <li><a href="projects/wearable-knee-exoskeleton.html">
+            <span class="strip-image strip-photo"><img src="assets/field/team.webp" alt="" width="1134" height="1512" decoding="async"></span>
+            <span>Exoskeleton</span>
+          </a></li>
+          <li><a href="projects/underwater-squid.html">
+            <span class="strip-image strip-photo"><img src="assets/field/fins.webp" alt="" width="960" height="540" decoding="async"></span>
+            <span>Squid robot</span>
+          </a></li>
+          <li><a href="projects/kirigami-knee-test-rig.html">
+            <span class="strip-image strip-cad"><img src="assets/field/rig.webp" alt="" width="850" height="563" decoding="async"></span>
+            <span>Test rig</span>
+          </a></li>
+          <li><a href="projects/wheel-hub-encoder.html">
+            <span class="strip-image strip-cad"><img src="assets/field/hub-open.webp" alt="" width="1440" height="960" decoding="async"></span>
+            <span>Encoder</span>
+          </a></li>
+          <li><a href="projects/energy-harvesting-backpack.html">
+            <span class="strip-image strip-photo"><img src="assets/images/backpack_worn_prototype.webp" alt="" width="606" height="806" decoding="async"></span>
+            <span>Backpack</span>
+          </a></li>
+          <li><a href="projects/jellyfish-mechanism.html">
+            <span class="strip-image strip-cad"><img src="assets/images/portfolio-jellyfish-iso.webp" alt="" width="576" height="522" decoding="async"></span>
+            <span>Jellyfish</span>
+          </a></li>
+          <li><a href="projects/nz-home-ventilation.html">
+            <span class="strip-image strip-cad"><img src="assets/images/cover_nz_ventilation_closeup-web.webp" alt="" width="860" height="720" decoding="async"></span>
+            <span>Ventilation</span>
+          </a></li>
+          <li><a href="projects/front-wing.html">
+            <span class="strip-image strip-plot"><img src="assets/images/front_wing_03-web.webp" alt="" width="1157" height="762" decoding="async"></span>
+            <span>Front wing</span>
+          </a></li>
+          </ul>
+        </nav>
+
         <nav class="showcase-jumps" aria-label="Project collections">
           <a href="#work-cad">CAD models</a>
           <a href="#work-physical">Physical prototypes</a>
@@ -211,9 +199,29 @@
         <section class="collection" id="work-cad" aria-labelledby="collection-cad">
           <div class="collection-heading">
             <div><h3 id="collection-cad">CAD models</h3><p>Mechanical assemblies, product design and building systems.</p></div>
-            <a class="collection-link" href="catalog.html?category=cad">View all cad models <span>(9)</span></a>
+            <a class="collection-link" href="catalog.html?category=cad">View all CAD models <span>(11)</span></a>
           </div>
           <ul class="project-tiles">
+          <li class="project-tile">
+            <a href="projects/wheel-hub-encoder.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/field/hub-open.webp" alt="Exploded view of the wheel adapter, magnet and fixed sensor carrier" width="1440" height="960" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Mechanical design · Instrumentation</p>
+                <h4>Wheel hub encoder mount</h4>
+                <p>A five-claw adapter carries a magnet past a fixed AS5600 sensor without moving the board.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile">
+            <a href="projects/walker-side-plate.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/field/walker.webp" alt="Side plate geometry from the walker frame print study" width="1440" height="960" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Design for manufacture · 3D printing</p>
+                <h4>Walker side plates</h4>
+                <p>Splitting a plate to fit a printer changed a bolt pattern. I traced the difference in the STEP files.</p>
+              </div>
+            </a>
+          </li>
           <li class="project-tile">
             <a href="projects/jellyfish-mechanism.html" class="project-tile-link">
               <span class="project-art art-cad"><img src="assets/images/portfolio-jellyfish-iso.webp" alt="Eight-blade jellyfish assembly in SolidWorks" width="576" height="522" loading="lazy" decoding="async"></span>
@@ -224,33 +232,13 @@
               </div>
             </a>
           </li>
-          <li class="project-tile">
-            <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/wearable-knee-exoskeleton.webp" alt="CAD assembly showing thigh and shank cuffs, the side-mounted drive and the four-bar knee linkage" width="710" height="880" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Autodesk Fusion · Wearable mechanism</p>
-                <h4>Wearable Knee Exoskeleton</h4>
-                <p>Wearable right-knee assembly with a thigh-mounted gear drive, twin cable runs and a four-bar knee linkage.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/kirigami-knee-test-rig.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/kirigami-knee-test-rig.webp" alt="CAD model of the R04 knee test rig in its 30-degree flexed assembly, showing the front-mounted sensor patch" width="1050" height="740" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">CAD · Sensor test fixture</p>
-                <h4>Kirigami Knee Sensor Test Rig</h4>
-                <p>A mechanical test fixture for investigating a flexible kirigami PVDF sensor patch across a simulated knee joint.</p>
-              </div>
-            </a>
-          </li>
           </ul>
         </section>
 
         <section class="collection" id="work-physical" aria-labelledby="collection-physical">
           <div class="collection-heading">
             <div><h3 id="collection-physical">Physical prototypes</h3><p>Built hardware, workshop demonstrations and measurements.</p></div>
-            <a class="collection-link" href="catalog.html?category=physical">View all physical prototypes <span>(4)</span></a>
+            <a class="collection-link" href="catalog.html?category=physical">View all physical prototypes <span>(6)</span></a>
           </div>
           <ul class="project-tiles">
           <li class="project-tile">
@@ -264,16 +252,6 @@
             </a>
           </li>
           <li class="project-tile">
-            <a href="projects/jellyfish-mechanism.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/images/jellyfish-water-tank-prototype.webp" alt="Six-leaf biomimetic jellyfish prototype in a water tank, viewed from above" width="768" height="540" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Mechanism design</p>
-                <h4>Biomimetic Jellyfish Mechanism</h4>
-                <p>Eight radial blades, four servo linkages and revised guide brackets.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
             <a href="projects/desktop-catapult.html" class="project-tile-link">
               <span class="project-art art-photo"><img src="assets/catapult/prototype.webp" alt="Close-up photograph of the assembled plywood prototype" width="880" height="836" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
@@ -283,13 +261,23 @@
               </div>
             </a>
           </li>
+          <li class="project-tile">
+            <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
+              <span class="project-art art-photo"><img src="assets/field/team.webp" alt="Project team holding the knee and ankle prototypes at handover" width="1134" height="1512" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Mechanical design · Prototype handover</p>
+                <h4>Knee and ankle exoskeleton</h4>
+                <p>Three motor drives, a crossed four-bar knee and four cables that run to the shoe.</p>
+              </div>
+            </a>
+          </li>
           </ul>
         </section>
 
         <section class="collection" id="work-simulation" aria-labelledby="collection-simulation">
           <div class="collection-heading">
             <div><h3 id="collection-simulation">Simulation and analysis</h3><p>Thermal, airflow and structural studies.</p></div>
-            <a class="collection-link" href="catalog.html?category=simulation">View all simulation and analysis <span>(2)</span></a>
+            <a class="collection-link" href="catalog.html?category=simulation">View all simulation and analysis <span>(3)</span></a>
           </div>
           <ul class="project-tiles">
           <li class="project-tile">
@@ -312,10 +300,20 @@
               </div>
             </a>
           </li>
+          <li class="project-tile">
+            <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/field/bridge.webp" alt="Original and reinforced cable stops" width="1650" height="738" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Mechanical design · Prototype handover</p>
+                <h4>Knee and ankle exoskeleton</h4>
+                <p>Three motor drives, a crossed four-bar knee and four cables that run to the shoe.</p>
+              </div>
+            </a>
+          </li>
           </ul>
         </section>
 
-        <div class="showcase-end"><a class="button secondary" href="catalog.html">Find a project in the full catalogue</a></div>
+        <div class="showcase-end"><a class="button secondary" href="catalog.html">Explore all 20 projects</a></div>
       </section>
       <!-- project-showcase:end -->
 
@@ -343,7 +341,8 @@
             <p class="eyebrow">Product, R&amp;D and test teams</p>
             <h3>Mechanical design, prototyping and test</h3>
             <ul>
-              <li>SolidWorks design of a load-carrying backpack platform, built and worn</li>
+              <li>Four-bar linkages, geared cable drives and bearing mounts</li>
+                <li>SolidWorks design of a suspended-load backpack platform</li>
               <li>Laser cutting, 3D printing, welding, assembly</li>
               <li>Coil wiring, multimeter fault-finding and oscilloscope power testing</li>
             </ul>
@@ -391,10 +390,9 @@
 
         <div class="exp-list">
           <article class="exp-item">
-            <h3>Upcoming: Mechanical Project Mentor (Internship) · Mfeducation, Shanghai</h3>
-            <span class="exp-when">Nov 2026 – Feb 2027</span>
-            <p>Planned mechanical project internship in China over the University of Auckland summer break. Available for video interviews during this time.</p>
-          </article>
+<h3>Mechanical Project Mentor (Intern) · Mfeducation, Shanghai</h3><span class="exp-when">Nov 2026 – Present</span>
+<p>I took a cable-driven knee and ankle prototype through design, assembly and handover. On a second project I taught two students how to compare kirigami paper samples and model a test fixture in Fusion 360.</p>
+<div class="actions"><a class="button secondary" href="projects/wearable-knee-exoskeleton.html">Exoskeleton handover</a><a class="button secondary" href="projects/kirigami-knee-test-rig.html">Sensor fixture</a></div></article>
 
           <article class="exp-item">
             <h3>Energy-harvesting backpack prototype · Lihua Tang research group, University of Auckland</h3>
@@ -488,7 +486,7 @@
         <div class="table-wrap" role="region" aria-label="Engineering tools and methods" tabindex="0">
           <table class="skills-table">
             <tbody>
-              <tr><th scope="row">Mechanical design</th><td>SolidWorks <span class="level">(proficient: parts, assemblies, drawings)</span>; AutoCAD / DXF <span class="level">(working)</span></td></tr>
+              <tr><th scope="row">Mechanical design</th><td>SolidWorks <span class="level">(proficient: parts, assemblies, drawings)</span>; Autodesk Fusion 360, AutoCAD / DXF <span class="level">(working)</span></td></tr>
               <tr><th scope="row">Building services</th><td>Airflow schedules, duct sizing and pressure-loss checks, equipment selection, commissioning plans; NZBC G4 and H1; Revit MEP model automation in C# (Revit API)</td></tr>
               <tr><th scope="row">Simulation</th><td>ANSYS Fluent / CFX and Abaqus <span class="level">(working)</span>; MATLAB / Simulink <span class="level">(basic)</span></td></tr>
               <tr><th scope="row">Prototyping and test</th><td>Oscilloscope power measurement, multimeter fault-finding, arc welding and electronics soldering, laser cutting, 3D printing, mechanical assembly</td></tr>
@@ -513,7 +511,7 @@
           </div>
           <div class="contact-details">
             <strong>Availability</strong>
-            <p>Planned Shanghai internship from November 2026 to February 2027. Available for video interviews during that time.</p>
+            <p>I’m currently in Shanghai for a mechanical engineering internship and available for video interviews.</p>
             <strong>Work rights</strong>
             <p>Planning to apply for a Post Study Work Visa after graduation, subject to visa approval. Referees available on request.</p>
           </div>
