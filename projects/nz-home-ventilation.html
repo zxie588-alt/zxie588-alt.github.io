@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>NZ Home Ventilation with Heat Recovery | Ricardo Xie</title>
-    <meta name="description" content="60 L/s supply, 45 L/s extract, 85 L/s boost: NZ home heat-recovery ventilation, Revit model automated in C#. By Ricardo Xie, graduate mechanical engineer.">
+    <meta name="description" content="Residential heat-recovery ventilation for a New Zealand home. Revit MEP drawings, airflow schedules, pressure-loss calculations and equipment selection by Ricardo Xie.">
     <link rel="canonical" href="https://zxie588-alt.github.io/projects/nz-home-ventilation.html">
     <meta property="og:type" content="article">
     <meta property="og:title" content="NZ Home Ventilation with Heat Recovery | Ricardo Xie">
-    <meta property="og:description" content="60 L/s supply, 45 L/s extract, 85 L/s boost: NZ home heat-recovery ventilation, Revit model automated in C#. By Ricardo Xie, graduate mechanical engineer.">
+    <meta property="og:description" content="Residential heat-recovery ventilation for a New Zealand home. Revit MEP drawings, airflow schedules, pressure-loss calculations and equipment selection by Ricardo Xie.">
     <meta property="og:url" content="https://zxie588-alt.github.io/projects/nz-home-ventilation.html">
     <meta property="og:image" content="https://zxie588-alt.github.io/assets/og/nz-home-ventilation-social.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
           <a href="../index.html#contact">Contact</a>
         </div>
         <div class="nav-utilities">
-          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf">Download CV</a>
+          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261223b">Download CV</a>
         </div>
       </nav>
     </header>
@@ -45,8 +45,7 @@
         </p>
       </div>
       <p>
-        <strong>My role:</strong> self-directed, end to end. I set the airflow schedule, sized the ducts, estimated
-        pressure losses, selected the heat-recovery (MVHR) unit, automated the Revit model with a C# Revit API script
+        I set the airflow rates, sized the ducts, estimated pressure losses, selected the heat-recovery unit
         and wrote the commissioning test plan.
       </p>
       <p class="muted">
@@ -54,8 +53,7 @@
       </p>
       <div class="tags">
         <span class="tag">MVHR / heat recovery</span>
-        <span class="tag">Revit 2026</span>
-        <span class="tag">C# Revit API</span>
+        <span class="tag">Revit MEP</span>
         <span class="tag">SolidWorks</span>
         <span class="tag">DXF</span>
         <span class="tag">Python</span>
@@ -95,11 +93,10 @@
       </section>
 
       <section class="section">
-        <h2>Revit model, generated with C#</h2>
+        <h2>Duct layout and airflow schedule</h2>
         <p>
-          I automated the Revit 2026 model with a C# Revit API script. The script generates the house layout, the MVHR
-          unit, the colour-coded supply and extract duct layout, the outdoor intake and exhaust penetrations, the airflow
-          schedule and the drawing sheets. The images below are exported from those sheets.
+          The Revit MEP drawings show the heat-recovery unit, supply and extract ducts, and outdoor air connections.
+          The airflow schedule lists the design flow at each terminal.
         </p>
         <div class="evidence-gallery">
           <figure class="evidence-shot evidence-contain">
@@ -140,8 +137,8 @@
           The first concept layout was modelled in SolidWorks and drawn as a 2D DXF plan; it used four
           15&nbsp;L/s supply terminals, and the Revit model refines this to three 20&nbsp;L/s terminals. I also modelled
           a validation kit: a 150&nbsp;mm test duct with a CO₂/humidity sensor pod, upstream and downstream pressure taps,
-          an ESP32 electronics tray, fan module, flow straightener and outlet grille. Both SolidWorks models were generated
-          with C# SolidWorks API scripts and exported to STEP and STL. The kit is modelled, not yet built.
+          an ESP32 electronics tray, fan module, flow straightener and outlet grille. Both designs are available in STEP and STL formats.
+          The validation kit is still a CAD concept.
         </p>
         <div class="image-grid">
           <img src="../assets/images/nz_ventilation_plan_schematic.svg" alt="2D schematic of the early concept ventilation plan" width="1200" height="800" decoding="async" loading="lazy">
@@ -225,7 +222,7 @@
               <tr><td><a href="../assets/images/real_revit_mvhr_sheet_plan_v4.png">Revit plan sheet</a></td><td>PNG image</td><td>Sheet RX-MVHR-001, coordination plan with airflow labels</td></tr>
               <tr><td><a href="../assets/images/real_revit_mvhr_3d_coordination_v4.png">Revit 3D view</a></td><td>PNG image</td><td>3D coordination view of the MVHR unit and duct layout</td></tr>
               <tr><td><a href="../assets/images/real_revit_mvhr_airflow_schedule_v4.png">Airflow schedule sheet</a></td><td>PNG image</td><td>Terminal-by-terminal supply and extract airflow schedule</td></tr>
-              <tr><td><a href="../assets/models/small_residential_mvhr_revit_mep_coordination_v4.rvt" download>Revit model</a></td><td>RVT, 5.9&nbsp;MB</td><td>Revit 2026 model generated by the C# script; needs Autodesk Revit 2026</td></tr>
+              <tr><td><a href="../assets/models/small_residential_mvhr_revit_mep_coordination_v4.rvt" download>Revit model</a></td><td>RVT, 5.9&nbsp;MB</td><td>Ductwork, airflow schedule and drawing sheets for Revit 2026</td></tr>
               <tr><td><a href="https://github.com/zxie588-alt/nz-home-ventilation-system/blob/main/docs/nz_ventilation_duct_sizing_pressure_loss_summary.md">Duct sizing and pressure-loss summary</a></td><td>Report (GitHub)</td><td>Design duty, duct velocities and critical-path pressure losses</td></tr>
               <tr><td><a href="https://github.com/zxie588-alt/nz-home-ventilation-system/blob/main/docs/nz_ventilation_equipment_selection.md">Equipment selection note</a></td><td>Report (GitHub)</td><td>LGH-25 / LGH-35 / LGH-50 comparison and selection reasoning</td></tr>
               <tr><td><a href="https://github.com/zxie588-alt/nz-home-ventilation-system/blob/main/docs/nz_ventilation_commissioning_test_plan.md">Commissioning test plan</a></td><td>Report (GitHub)</td><td>Seven tests with procedures and acceptance criteria</td></tr>
@@ -234,7 +231,7 @@
           </table>
         </div>
         <div class="actions">
-          <a class="button secondary" href="https://github.com/zxie588-alt/nz-home-ventilation-system">All files and scripts on GitHub</a>
+          <a class="button secondary" href="https://github.com/zxie588-alt/nz-home-ventilation-system">Project files on GitHub</a>
         </div>
       </section>
 
@@ -245,7 +242,7 @@
           with manufacturer pressure-drop and noise data.
         </p>
         <div class="actions">
-          <a class="button" href="../assets/resumes/Ricardo_Xie_CV.pdf">Download CV</a>
+          <a class="button" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261223b">Download CV</a>
           <a class="button secondary" href="mailto:zxie588@aucklanduni.ac.nz?subject=Graduate%20role%20-%20NZ%20home%20ventilation%20project">Email me</a>
           <a class="button secondary" href="../index.html#projects">More projects</a>
         </div>

@@ -10,7 +10,7 @@ This note upgrades the SolidWorks residential ventilation layout from a visual C
 - Added drawing deliverable: AutoCAD-readable DXF ventilation plan and SVG plan schematic.
 - System architecture: ceiling-mounted MVHR / ERV unit with supply, extract, outdoor intake and exhaust routes.
 - Terminals in model: 4 supply diffusers, 3 extract grilles, 1 outdoor intake and 1 exhaust terminal.
-- Automation method: C# SolidWorks API generation with 151 named CAD bodies/features.
+- The SolidWorks model contains 151 named bodies and features.
 
 ## Local Design Context Checked
 

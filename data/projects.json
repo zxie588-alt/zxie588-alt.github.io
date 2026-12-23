@@ -79,6 +79,7 @@
   "featured": [
     "wearable-knee-exoskeleton",
     "underwater-squid",
+    "desktop-catapult",
     "kirigami-knee-test-rig",
     "energy-harvesting-backpack",
     "wheel-hub-encoder",
@@ -114,7 +115,11 @@
         "外骨骼",
         "绳驱",
         "机构",
-        "复健"
+        "复健",
+        "3D printing",
+        "assembly",
+        "3D打印",
+        "装配"
       ],
       "image": "assets/field/team.webp",
       "size": [
@@ -199,7 +204,11 @@
         "台架",
         "膝",
         "剪纸",
-        "夹具"
+        "夹具",
+        "3D printing",
+        "assembly",
+        "3D打印",
+        "装配"
       ],
       "image": "assets/field/rig.webp",
       "size": [
@@ -239,7 +248,11 @@
         "power testing",
         "prototyping",
         "发电",
-        "背包"
+        "背包",
+        "3D printing",
+        "assembly",
+        "3D打印",
+        "装配"
       ]
     },
     {
@@ -280,7 +293,7 @@
         "systems"
       ],
       "label": "Revit MEP · Building services",
-      "summary": "Heat recovery, duct sizing and automated Revit modelling for a New Zealand home.",
+      "summary": "Duct layout, pressure losses and heat recovery for a New Zealand home.",
       "image": "assets/images/cover_nz_ventilation_closeup-web.webp",
       "size": [
         860,
@@ -293,7 +306,7 @@
         "MVHR",
         "SolidWorks",
         "airflow",
-        "C#",
+        "Revit MEP",
         "通风",
         "暖通"
       ]
@@ -468,8 +481,8 @@
         "cad",
         "physical"
       ],
-      "label": "SolidWorks · Laser-cut prototype",
-      "summary": "V5 motorised plywood mechanism, with a workshop video and downloadable model.",
+      "label": "SolidWorks · Laser cutting and assembly",
+      "summary": "I laser-cut all the wooden parts from one sheet of plywood, assembled the mechanism and checked the gear alignment.",
       "image": "assets/catapult/solidworks-v5.webp",
       "size": [
         642,
@@ -493,7 +506,12 @@
         "video",
         "catapult",
         "投石机",
-        "激光切割"
+        "激光切割",
+        "plywood",
+        "laser cutting",
+        "assembly",
+        "装配",
+        "木板"
       ]
     },
     {

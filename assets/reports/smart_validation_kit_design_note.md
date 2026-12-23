@@ -19,9 +19,8 @@ The original project already showed a New Zealand residential ventilation layout
 - STL export: `exports/Smart_Ventilation_Validation_Kit.STL`
 - Isometric preview: `images/Smart_Ventilation_Validation_Kit_Isometric.png`
 - Component list: `docs/smart_validation_kit_component_list.csv`
-- Generation script: `source/scripts/BuildSmartVentilationValidationKit.cs`
 
-The model contains 91 named bodies/features generated through the SolidWorks API.
+The SolidWorks model contains 91 named bodies and features.
 
 ## Main Subsystems
 
