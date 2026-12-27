@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>6S battery monitor | Ricardo Xie</title>
+    <meta name="description" content="A printed enclosure gives access to six cells and a custom monitoring board for voltage, current and temperature checks.">
+    <link rel="canonical" href="https://zxie588-alt.github.io/projects/battery-monitor.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="6S battery monitor | Ricardo Xie">
+    <meta property="og:description" content="A printed enclosure gives access to six cells and a custom monitoring board for voltage, current and temperature checks.">
+    <meta property="og:url" content="https://zxie588-alt.github.io/projects/battery-monitor.html">
+    <meta property="og:image" content="https://zxie588-alt.github.io/assets/lab/pack-housing.webp">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="../assets/js/theme.js?v=2"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../portfolio.css?v=4">
+  <link rel="stylesheet" href="../assets/field/dec.css?v=1">
+    <script defer src="../assets/field/dec.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/lab/lab.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">RX</span><span>Ricardo Xie</span></a>
+        <div class="nav-links">
+          <a class="nav-current" href="../catalog.html">Projects</a>
+          <a href="../index.html#fit">Expertise</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <div class="nav-utilities">
+          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261223b">Download CV</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="rx-case" id="main">
+      <div class="rx-case-head">
+        <a class="rx-back" href="../catalog.html?category=lab">← Lab projects</a>
+        <p class="rx-label">Fusion · Electronics packaging</p>
+        <h1>6S battery monitor</h1>
+        <p class="rx-lead">I needed to reach the monitoring board and the six series-connected cells repeatedly during testing. I designed a hinged lid and a front access panel so I could check the pack without dismantling it.</p>
+        <p class="lab-credit"><strong>Lead designer</strong>Mechanical design, hardware and troubleshooting</p>
+      </div>
+<section class="rx-pair">
+<div class="rx-copy"><p class="rx-label">01 / Packaging</p><h2>Access from two sides</h2><p>Opening the lid exposes the monitoring board. A smaller front flap gives access to the connectors without taking the side panels off. The windows keep the cell pack visible when the enclosure is closed.</p></div>
+<figure class="rx-pic "><a class="enlarge" href="../assets/lab/pack-lid.webp" aria-label="Enlarge image of Open top and front of the enclosure with the board above the cells"><img decoding="async" src="../assets/lab/pack-lid.webp" alt="Open top and front of the enclosure with the board above the cells" width="1190" height="1295"></a><figcaption>The board sits above the cells, with both connectors facing the front.</figcaption></figure>
+</section>
+<section class="rx-pair reverse">
+<figure class="rx-pic "><a class="enlarge" href="../assets/lab/pack-panels.webp" aria-label="Enlarge image of Printed cover, vent panel, side frames and other enclosure parts laid out flat"><img decoding="async" src="../assets/lab/pack-panels.webp" alt="Printed cover, vent panel, side frames and other enclosure parts laid out flat" width="1350" height="712"></a><figcaption>The enclosure before assembly, including the slotted panel and cross-braced cover.</figcaption></figure>
+<div class="rx-copy"><p class="rx-label">02 / Fabrication</p><h2>A frame built from flat panels</h2><p>I modelled the panels and battery supports in Fusion. The printed parts locate the boards and form the frame around the cells. Laser-cut acrylic fills the inspection windows.</p></div>
+</section>
+<div class="rx-duo"><figure class="rx-pic "><a class="enlarge" href="../assets/lab/pack-carrier.webp" aria-label="Enlarge image of Green cylindrical cells between two printed circuit boards"><img decoding="async" src="../assets/lab/pack-carrier.webp" alt="Green cylindrical cells between two printed circuit boards" width="1125" height="1350"></a><figcaption>Cell carrier before fitting the top board.</figcaption></figure><figure class="rx-pic "><a class="enlarge" href="../assets/lab/pack-housing.webp" aria-label="Enlarge image of External view of the assembled pack"><img decoding="async" src="../assets/lab/pack-housing.webp" alt="External view of the assembled pack" width="1240" height="1080"></a><figcaption>Side vents and a clear inspection window on the assembled case.</figcaption></figure></div>
+<section class="rx-pair">
+<div class="rx-copy"><p class="rx-label">03 / Bench checks</p><h2>Comparing readings at the board</h2><p>The ESP32-S3 records individual cell voltages, pack voltage, current and three temperatures every two seconds. I used a handheld meter to check voltage readings at the board after assembly. The recorded time series also supported a separate short-term temperature forecasting study.</p></div>
+<figure class="lab-clip vertical"><video controls muted playsinline preload="none" width="462" height="820" poster="../assets/lab/meter-check.webp" aria-label="Probes touch the monitoring board inside the open case as the multimeter reading changes." aria-describedby="meter-check-txt"><source src="../assets/lab/meter-check.mp4" type="video/mp4"><a href="../assets/lab/meter-check.mp4">Open video</a></video><figcaption id="meter-check-txt">A short meter check with the board installed and the lid open.</figcaption></figure>
+</section>
+
+      <div class="rx-next"><a href="../catalog.html">Project catalogue</a><a href="gas-sensor.html">Next · Portable gas sensor array →</a></div>
+    </main>
+    <footer class="footer portfolio-footer">
+      <div class="footer-inner">
+        <div><a class="footer-name" href="../index.html">Ricardo Xie</a><p>Mechanical engineering · Auckland, New Zealand</p></div>
+        <nav aria-label="Footer navigation">
+          <a href="../catalog.html">Projects</a>
+          <a href="../index.html#education">Education</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="mailto:zxie588@aucklanduni.ac.nz">Email</a>
+          <a href="https://www.linkedin.com/in/ricardo-xie-6394643b4/" rel="me">LinkedIn</a>
+          <a href="https://github.com/zxie588-alt" rel="me">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

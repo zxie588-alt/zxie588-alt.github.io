@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wireless EEG acquisition | Ricardo Xie</title>
+    <meta name="description" content="An LH001 front end, an ESP32 and a Python monitor connect signal acquisition to time-stamped task events.">
+    <link rel="canonical" href="https://zxie588-alt.github.io/projects/eeg-acquisition.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Wireless EEG acquisition | Ricardo Xie">
+    <meta property="og:description" content="An LH001 front end, an ESP32 and a Python monitor connect signal acquisition to time-stamped task events.">
+    <meta property="og:url" content="https://zxie588-alt.github.io/projects/eeg-acquisition.html">
+    <meta property="og:image" content="https://zxie588-alt.github.io/assets/lab/acquisition.webp">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="../assets/js/theme.js?v=2"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../portfolio.css?v=4">
+  <link rel="stylesheet" href="../assets/field/dec.css?v=1">
+    <script defer src="../assets/field/dec.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/lab/lab.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">RX</span><span>Ricardo Xie</span></a>
+        <div class="nav-links">
+          <a class="nav-current" href="../catalog.html">Projects</a>
+          <a href="../index.html#fit">Expertise</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <div class="nav-utilities">
+          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261223b">Download CV</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="rx-case" id="main">
+      <div class="rx-case-head">
+        <a class="rx-back" href="../catalog.html?category=lab">← Lab projects</a>
+        <p class="rx-label">PCB layout · Signal acquisition</p>
+        <h1>Wireless EEG acquisition</h1>
+        <p class="rx-lead">I designed and debugged the electronics for a wireless EEG acquisition setup. The engineering task was to get a readable signal to a computer and keep track of when each research task began.</p>
+        <p class="lab-credit"><strong>Lead designer</strong>Mechanical design, hardware and troubleshooting</p>
+      </div>
+<section class="rx-pair">
+<div class="rx-copy"><p class="rx-label">01 / Electronics</p><h2>From the board to the monitor</h2><p>The LH001 front end captures the input signal. An ESP32 streams samples over a wireless connection to a Python monitor. The top view shows the board outline, component footprints and connector pads.</p></div>
+<figure class="rx-pic "><a class="enlarge" href="../assets/lab/acquisition.webp" aria-label="Enlarge image of Top-side footprints on the acquisition board"><img decoding="async" src="../assets/lab/acquisition.webp" alt="Top-side footprints on the acquisition board" width="1400" height="788"></a><figcaption>Simplified top-side layout from the PCB design. Routing and underside components are omitted.</figcaption></figure>
+</section>
+<section class="rx-pair reverse">
+<ol class="lab-steps"><li><span aria-hidden="true">01</span><strong>Acquire</strong><small>LH001 front end and ESP32</small></li><li><span aria-hidden="true">02</span><strong>Inspect</strong><small>Live signal and pre-task quality check</small></li><li><span aria-hidden="true">03</span><strong>Log</strong><small>Samples and task event markers</small></li></ol>
+<div class="rx-copy"><p class="rx-label">02 / Signal checks</p><h2>Checking a recording before a task</h2><p>The monitor includes a one-minute signal check. Once the task begins, the software records event markers alongside the incoming samples. Those markers make it possible to locate a task interval when reviewing the recording.</p></div>
+</section>
+
+      <div class="rx-next"><a href="../catalog.html">Project catalogue</a><a href="attitude-bench.html">Next · Orientation test bench →</a></div>
+    </main>
+    <footer class="footer portfolio-footer">
+      <div class="footer-inner">
+        <div><a class="footer-name" href="../index.html">Ricardo Xie</a><p>Mechanical engineering · Auckland, New Zealand</p></div>
+        <nav aria-label="Footer navigation">
+          <a href="../catalog.html">Projects</a>
+          <a href="../index.html#education">Education</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="mailto:zxie588@aucklanduni.ac.nz">Email</a>
+          <a href="https://www.linkedin.com/in/ricardo-xie-6394643b4/" rel="me">LinkedIn</a>
+          <a href="https://github.com/zxie588-alt" rel="me">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

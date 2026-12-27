@@ -45,6 +45,7 @@
         </form>
         <div class="catalog-filters" role="group" aria-label="Filter projects by category">
           <button type="button" data-category="all" aria-pressed="true">All projects</button>
+          <button type="button" data-category="lab" aria-pressed="false">Lab projects</button>
           <button type="button" data-category="cad" aria-pressed="false">CAD models</button>
           <button type="button" data-category="physical" aria-pressed="false">Physical prototypes</button>
           <button type="button" data-category="simulation" aria-pressed="false">Simulation and analysis</button>
@@ -53,7 +54,7 @@
         </div>
       </div>
 
-      <p class="catalog-count" role="status" id="catalog-count">19 projects</p>
+      <p class="catalog-count" role="status" id="catalog-count">26 projects</p>
       <div class="catalog-empty" hidden><h2>No projects found</h2><p>Try a shorter search or choose a different category.</p></div>
       <ul class="project-tiles catalog-results" aria-label="Projects" aria-describedby="catalog-count">
           <li class="project-tile" data-categories="cad physical simulation" data-keywords="knee wearable ankle cable Bowden gear drive Fusion FEA rehabilitation 仿真 膝 踝 外骨骼 绳驱 机构 复健 3D printing assembly 3D打印 装配">
@@ -78,13 +79,43 @@
               </div>
             </a>
           </li>
-          <li class="project-tile" data-categories="cad" data-keywords="PVDF knee rig jig kirigami sensor spring Fusion 360 R05K 传感 台架 膝 剪纸 夹具 3D printing assembly 3D打印 装配">
+          <li class="project-tile" data-categories="cad physical systems lab" data-keywords="6S battery PCB thermal acrylic laser cutting Fusion ESP32-S3 monitoring DAQ 3D printing 电池 电源 温度 激光切割 3D打印">
+            <a href="projects/battery-monitor.html" class="project-tile-link">
+              <span class="project-art art-photo"><img src="assets/lab/pack-housing.webp" alt="Black printed enclosure with a windowed lid and side vents" width="1240" height="1080" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Fusion · Electronics packaging</p>
+                <h3>6S battery monitor</h3>
+                <p>A printed enclosure gives access to six cells and a custom monitoring board for voltage, current and temperature checks.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="physical systems lab" data-keywords="bivalve mussel shell microplastic filtration YOLOv8n ESP32-S3 Raspberry Pi FlySky 仿生贝 双壳贝 过滤 微塑料 水泵 机器视觉 遥控">
+            <a href="projects/bivalve-filter.html" class="project-tile-link">
+              <span class="project-art art-photo"><img src="assets/lab/filter-rinse.webp" alt="Filter mesh, drive screw and rinse hose on the floating prototype" width="1104" height="622" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Aquatic robotics · Tank tests</p>
+                <h3>Bivalve-inspired water filter</h3>
+                <p>A radio-controlled platform carries a mesh filter. A camera tracks which plastic fragments stay on the mesh during rinsing.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="cad physical systems lab" data-keywords="pump air sampling gas sensor enclosure electronic nose OLED SD card SolidWorks 气泵 气味 电子鼻 气体检测 外壳">
+            <a href="projects/gas-sensor.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/lab/air-case.webp" alt="CAD view of the sensor housing with a raised handle and two-piece case" width="1350" height="900" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">SolidWorks · Instrumentation</p>
+                <h3>Portable gas sensor array</h3>
+                <p>A pump draws air past eight sensors on a bench prototype. A three-part housing gives the portable design a handle and removable lid.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="cad lab systems" data-keywords="PVDF knee rig jig kirigami sensor spring Fusion 360 R05K 传感 台架 膝 剪纸 夹具 3D printing assembly 3D打印 装配 load cell force HX711 acquisition ESP32 CSV pyqtgraph 采集 载荷 传感器 剪纸">
             <a href="projects/kirigami-knee-test-rig.html" class="project-tile-link">
               <span class="project-art art-cad"><img src="assets/field/rig.webp" alt="CAD model of a knee sensor fixture on parallel rails" width="850" height="563" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
-                <p class="project-tile-label">Fusion 360 · Test fixture</p>
+                <p class="project-tile-label">Fusion · Sensor acquisition</p>
                 <h3>Kirigami knee test rig</h3>
-                <p>A sliding carriage for comparing flexible sensor patterns at five different knee angles.</p>
+                <p>Five knee angles, a sliding carriage and a two-channel logger for a flexible piezoelectric sensor and load cell.</p>
               </div>
             </a>
           </li>
@@ -118,13 +149,53 @@
               </div>
             </a>
           </li>
-          <li class="project-tile" data-categories="cad physical" data-keywords="assembly servo biomimicry water tank 水母 海蜇">
+          <li class="project-tile" data-categories="simulation systems physical lab" data-keywords="snow model avalanche point cloud mmWave LiDAR MATLAB Python radar scan 地形 点云 雪山 雪崩 雷达 毫米波 激光雷达">
+            <a href="projects/terrain-mapping.html" class="project-tile-link">
+              <span class="project-art art-plot"><img src="assets/lab/two-heights.webp" alt="A colour-coded 3D point cloud of a model with uneven peaks" width="1350" height="949" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">LiDAR · Millimetre-wave radar</p>
+                <h3>Mapping model terrain</h3>
+                <p>Indoor snow models give the two sensors distinct slopes and peaks to compare in a common coordinate frame.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="cad systems lab" data-keywords="insole pressure FPC flexible PCB plantar wearable ankle CAD 足底 柔性板 脚踝 压力 穿戴">
+            <a href="projects/plantar-pressure.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/lab/ankle.webp" alt="Two halves of the ankle module in a SolidWorks preview" width="640" height="480" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">SolidWorks · Wearable electronics</p>
+                <h3>Plantar pressure wearable</h3>
+                <p>A flexible circuit follows the foot profile. Separate housings make space for the ankle electronics and battery.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="systems lab" data-keywords="EEG LH001 ESP32 electrode bioelectric PCB wireless TCP signal 脑电 信号 采集 电路板">
+            <a href="projects/eeg-acquisition.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/lab/acquisition.webp" alt="Simplified top-side layout of the EEG board" width="1400" height="788" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">PCB layout · Signal acquisition</p>
+                <h3>Wireless EEG acquisition</h3>
+                <p>An LH001 front end, an ESP32 and a Python monitor connect signal acquisition to time-stamped task events.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="systems lab" data-keywords="ESP32 IMU attitude orientation bench browser display pitch roll 姿态 台架 角度 传感器">
+            <a href="projects/attitude-bench.html" class="project-tile-link">
+              <span class="project-art art-photo"><img src="assets/lab/attitude.webp" alt="An illustrated horizon tilted against a fixed index" width="1400" height="797" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">Embedded systems · Interactive demo</p>
+                <h3>Orientation test bench</h3>
+                <p>A browser display for checking sensor orientation against a reference. Try the interactive roll and pitch illustration.</p>
+              </div>
+            </a>
+          </li>
+          <li class="project-tile" data-categories="cad physical lab" data-keywords="assembly servo biomimicry water tank 水母 海蜇 水母 tank video paddles 水槽 视频">
             <a href="projects/jellyfish-mechanism.html" class="project-tile-link">
               <span class="project-art art-cad"><img src="assets/images/portfolio-jellyfish-iso.webp" alt="Eight-blade jellyfish assembly in SolidWorks" width="576" height="522" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
                 <p class="project-tile-label">SolidWorks · Mechanism design</p>
                 <h3>Biomimetic Jellyfish Mechanism</h3>
-                <p>Eight radial blades, four servo linkages and revised guide brackets.</p>
+                <p>Tank footage of a flexible paddle prototype alongside the eight-blade SolidWorks revision.</p>
               </div>
             </a>
             <template data-cover-for="physical"><span class="project-art art-photo"><img src="assets/images/jellyfish-water-tank-prototype.webp" alt="Six-leaf biomimetic jellyfish prototype in a water tank, viewed from above" width="768" height="540" loading="lazy" decoding="async"></span></template>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portable gas sensor array | Ricardo Xie</title>
+    <meta name="description" content="A pump draws air past eight sensors on a bench prototype. A three-part housing gives the portable design a handle and removable lid.">
+    <link rel="canonical" href="https://zxie588-alt.github.io/projects/gas-sensor.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Portable gas sensor array | Ricardo Xie">
+    <meta property="og:description" content="A pump draws air past eight sensors on a bench prototype. A three-part housing gives the portable design a handle and removable lid.">
+    <meta property="og:url" content="https://zxie588-alt.github.io/projects/gas-sensor.html">
+    <meta property="og:image" content="https://zxie588-alt.github.io/assets/lab/air-case.webp">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="../assets/js/theme.js?v=2"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../portfolio.css?v=4">
+  <link rel="stylesheet" href="../assets/field/dec.css?v=1">
+    <script defer src="../assets/field/dec.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/lab/lab.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">RX</span><span>Ricardo Xie</span></a>
+        <div class="nav-links">
+          <a class="nav-current" href="../catalog.html">Projects</a>
+          <a href="../index.html#fit">Expertise</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <div class="nav-utilities">
+          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261223b">Download CV</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="rx-case" id="main">
+      <div class="rx-case-head">
+        <a class="rx-back" href="../catalog.html?category=lab">← Lab projects</a>
+        <p class="rx-label">SolidWorks · Instrumentation</p>
+        <h1>Portable gas sensor array</h1>
+        <p class="rx-lead">I worked on two parts of a portable air sampler. The open bench assembly let me troubleshoot the pump and sensor signals. The enclosure design shows how the hardware could be packaged for carrying.</p>
+        <p class="lab-credit"><strong>Lead designer</strong>Mechanical design, hardware and troubleshooting</p>
+      </div>
+<section class="rx-pair">
+<div class="rx-copy"><p class="rx-label">01 / Bench prototype</p><h2>Following the air path</h2><p>The tube connects a small pump to a circular array of eight sensors. The push button starts a sampling cycle and the OLED provides feedback. Keeping the electronics exposed made the wiring and tube connections easy to inspect.</p></div>
+<figure class="lab-clip"><video controls muted playsinline preload="none" width="1104" height="622" poster="../assets/lab/air-sampling.webp" aria-label="The operator presses a button, lifts the inlet tube and shows the display on the instrument." aria-describedby="air-sampling-txt"><source src="../assets/lab/air-sampling.mp4" type="video/mp4"><a href="../assets/lab/air-sampling.mp4">Open video</a></video><figcaption id="air-sampling-txt">The bench demonstration shows the pump, sensor array, push button and OLED.</figcaption></figure>
+</section>
+<section class="rx-pair reverse">
+<figure class="rx-pic "><a class="enlarge" href="../assets/lab/air-exploded.webp" aria-label="Enlarge image of Handle, lid and lower shell separated vertically"><img decoding="async" src="../assets/lab/air-exploded.webp" alt="Handle, lid and lower shell separated vertically" width="1296" height="1350"></a><figcaption>Exploded CAD view of the three enclosure parts. Colours distinguish the components.</figcaption></figure>
+<div class="rx-copy"><p class="rx-label">02 / Enclosure</p><h2>Lifting the lid as a separate part</h2><p>The SolidWorks assembly has three parts. The handle seats in the upper shell, and the lower shell carries the external openings. The split leaves the inside accessible while fitting the pump, tubing and electronics.</p></div>
+</section>
+<section class="rx-pair">
+<div class="rx-copy"><p class="rx-label">03 / Data logging</p><h2>From eight readings to four channels</h2><p>The logging firmware runs the pump for eight seconds and averages each matching pair of sensors. It writes the four resulting channels to a CSV file on an SD card so runs can be compared after the test.</p></div>
+<figure class="rx-pic "><a class="enlarge" href="../assets/lab/air-case.webp" aria-label="Enlarge image of Closed rectangular housing with side openings and a top handle"><img decoding="async" src="../assets/lab/air-case.webp" alt="Closed rectangular housing with side openings and a top handle" width="1350" height="900"></a><figcaption>Assembled CAD proposal. The bench video shows the electronics before enclosure integration.</figcaption></figure>
+</section>
+
+      <div class="rx-next"><a href="../catalog.html">Project catalogue</a><a href="terrain-mapping.html">Next · Mapping model terrain →</a></div>
+    </main>
+    <footer class="footer portfolio-footer">
+      <div class="footer-inner">
+        <div><a class="footer-name" href="../index.html">Ricardo Xie</a><p>Mechanical engineering · Auckland, New Zealand</p></div>
+        <nav aria-label="Footer navigation">
+          <a href="../catalog.html">Projects</a>
+          <a href="../index.html#education">Education</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="mailto:zxie588@aucklanduni.ac.nz">Email</a>
+          <a href="https://www.linkedin.com/in/ricardo-xie-6394643b4/" rel="me">LinkedIn</a>
+          <a href="https://github.com/zxie588-alt" rel="me">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

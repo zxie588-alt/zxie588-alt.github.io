@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orientation test bench | Ricardo Xie</title>
+    <meta name="description" content="A browser display for checking sensor orientation against a reference. Try the interactive roll and pitch illustration.">
+    <link rel="canonical" href="https://zxie588-alt.github.io/projects/attitude-bench.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Orientation test bench | Ricardo Xie">
+    <meta property="og:description" content="A browser display for checking sensor orientation against a reference. Try the interactive roll and pitch illustration.">
+    <meta property="og:url" content="https://zxie588-alt.github.io/projects/attitude-bench.html">
+    <meta property="og:image" content="https://zxie588-alt.github.io/assets/lab/attitude.webp">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="../assets/js/theme.js?v=2"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../portfolio.css?v=4">
+  <link rel="stylesheet" href="../assets/field/dec.css?v=1">
+    <script defer src="../assets/field/dec.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/lab/lab.css">
+    <script defer src="../assets/lab/attitude.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">RX</span><span>Ricardo Xie</span></a>
+        <div class="nav-links">
+          <a class="nav-current" href="../catalog.html">Projects</a>
+          <a href="../index.html#fit">Expertise</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <div class="nav-utilities">
+          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261223b">Download CV</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="rx-case" id="main">
+      <div class="rx-case-head">
+        <a class="rx-back" href="../catalog.html?category=lab">← Lab projects</a>
+        <p class="rx-label">Embedded systems · Interactive demo</p>
+        <h1>Orientation test bench</h1>
+        <p class="rx-lead">When a sensor is mounted on a test fixture, a change of sign or a swapped axis is easy to miss. I used a browser readout to compare the fixture’s movement with the angles reported by its inertial sensor.</p>
+        <p class="lab-credit"><strong>Lead designer</strong>Mechanical design, hardware and troubleshooting</p>
+      </div>
+<section class="rx-pair">
+<div class="rx-copy"><p class="rx-label">01 / Interactive illustration</p><h2>Which way is the fixture leaning?</h2><p>Move one slider at a time. Roll tilts the horizon around the centre mark. Pitch moves it up or down relative to the fixed yellow reference. Reset both axes to see the level position.</p></div>
+<figure class="lab-test"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-label="Illustration of a tilted reference horizon with a roll scale">
+<rect fill="#0f2738"/>
+<defs><clipPath id="view"><circle cx="360" cy="205" r="156"/></clipPath></defs>
+<g clip-path="url(#view)">
+<g id="tilt" transform="rotate(-16 360 205) translate(0 21)">
+<rect x="72" y="-100" width="576" height="305" fill="#287e88"/><rect x="72" y="205" width="576" height="300" fill="#194255"/>
+<path d="M95 205H625" stroke="white" stroke-width="3"/>
+<path d="M295 121H425M317 163H403M317 247H403M295 289H425M332 142H388M332 184H388M332 226H388M332 268H388" stroke="#eaffff" stroke-width="3"/>
+</g></g>
+<circle cx="360" cy="205" r="157" fill="none" stroke="#6fc5bd" stroke-width="3"/>
+<g stroke="#90babf" stroke-width="3" fill="none"><path d="M165 205H190M530 205H555M360 9V29M360 382V402"/>
+<path stroke-dasharray="2 13" d="M193 205A167 167 0 0 1 527 205M193 205A167 167 0 0 0 527 205" /></g>
+<path d="M231 205H309L325 223M489 205H411L395 223" fill="none" stroke="#ffc756" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="360" cy="205" r="7" fill="#ffc756"/>
+<path d="M345 42L360 62L375 42Z" fill="#ffc756"/>
+</svg>
+
+<label for="roll">Roll<input type="range" id="roll" min="-35" max="35" value="16"><output id="roll-value" for="roll">16°</output></label>
+<label for="pitch">Pitch<input type="range" id="pitch" min="-20" max="20" value="5"><output id="pitch-value" for="pitch">5°</output></label>
+<button type="button">Reset to level</button>
+<figcaption>Interactive illustration. The sliders supply example angles for this page.</figcaption></figure>
+</section>
+<section class="rx-pair reverse">
+<ol class="lab-steps"><li><span aria-hidden="true">01</span><strong>Reference</strong><small>Record the starting orientation.</small></li><li><span aria-hidden="true">02</span><strong>Isolate</strong><small>Move the fixture about one axis at a time.</small></li><li><span aria-hidden="true">03</span><strong>Compare</strong><small>Match the direction of movement to the displayed angle.</small></li></ol>
+<div class="rx-copy"><p class="rx-label">02 / Bench checks</p><h2>Establishing a reference</h2><p>The embedded system takes the fixture’s starting orientation as a reference. I checked the sign of each axis against physical movement before looking at how the actuators responded. The illustration runs locally and has no hardware connection.</p></div>
+</section>
+
+      <div class="rx-next"><a href="../catalog.html">Project catalogue</a><a href="kirigami-knee-test-rig.html">Next · Kirigami knee test rig →</a></div>
+    </main>
+    <footer class="footer portfolio-footer">
+      <div class="footer-inner">
+        <div><a class="footer-name" href="../index.html">Ricardo Xie</a><p>Mechanical engineering · Auckland, New Zealand</p></div>
+        <nav aria-label="Footer navigation">
+          <a href="../catalog.html">Projects</a>
+          <a href="../index.html#education">Education</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="mailto:zxie588@aucklanduni.ac.nz">Email</a>
+          <a href="https://www.linkedin.com/in/ricardo-xie-6394643b4/" rel="me">LinkedIn</a>
+          <a href="https://github.com/zxie588-alt" rel="me">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

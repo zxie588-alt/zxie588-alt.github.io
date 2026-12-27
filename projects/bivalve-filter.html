@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bivalve-inspired water filter | Ricardo Xie</title>
+    <meta name="description" content="A radio-controlled platform carries a mesh filter. A camera tracks which plastic fragments stay on the mesh during rinsing.">
+    <link rel="canonical" href="https://zxie588-alt.github.io/projects/bivalve-filter.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bivalve-inspired water filter | Ricardo Xie">
+    <meta property="og:description" content="A radio-controlled platform carries a mesh filter. A camera tracks which plastic fragments stay on the mesh during rinsing.">
+    <meta property="og:url" content="https://zxie588-alt.github.io/projects/bivalve-filter.html">
+    <meta property="og:image" content="https://zxie588-alt.github.io/assets/lab/filter-rinse.webp">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <script src="../assets/js/theme.js?v=2"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../portfolio.css?v=4">
+  <link rel="stylesheet" href="../assets/field/dec.css?v=1">
+    <script defer src="../assets/field/dec.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/lab/lab.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">RX</span><span>Ricardo Xie</span></a>
+        <div class="nav-links">
+          <a class="nav-current" href="../catalog.html">Projects</a>
+          <a href="../index.html#fit">Expertise</a>
+          <a href="../index.html#experience">Experience</a>
+          <a href="../index.html#contact">Contact</a>
+        </div>
+        <div class="nav-utilities">
+          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261223b">Download CV</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="rx-case" id="main">
+      <div class="rx-case-head">
+        <a class="rx-back" href="../catalog.html?category=lab">← Lab projects</a>
+        <p class="rx-label">Aquatic robotics · Tank tests</p>
+        <h1>Bivalve-inspired water filter</h1>
+        <p class="rx-lead">A plastic fragment can disappear from a camera count simply by shifting out of view. I designed the filter mechanism and brought the drive, pump and radio controls together so we could test motion and particle retention separately.</p>
+        <p class="lab-credit"><strong>Lead designer</strong>Mechanical design, hardware and troubleshooting</p>
+      </div>
+<section class="rx-pair">
+<div class="rx-copy"><p class="rx-label">01 / Tank trial</p><h2>Turning on the water</h2><p>The hull carries the filter between two blue floats. The overhead view shows the prototype moving across the tank and turning. The red arrows mark fixed axes as the hull changes heading.</p></div>
+<figure class="lab-clip"><video controls muted playsinline preload="none" width="1104" height="622" poster="../assets/lab/tank-turn.webp" aria-label="Floating filter travelling across the tank before changing direction." aria-describedby="tank-turn-txt"><source src="../assets/lab/tank-turn.mp4" type="video/mp4"><a href="../assets/lab/tank-turn.mp4">Open video</a></video><figcaption id="tank-turn-txt">Tank test filmed from above. The prototype changes direction midway through the run.</figcaption></figure>
+</section>
+<section class="rx-pair reverse">
+<figure class="lab-clip"><video controls muted playsinline preload="none" width="1104" height="622" poster="../assets/lab/radio-control.webp" aria-label="An operator moves the transmitter sticks while the mechanism runs on the bench." aria-describedby="radio-control-txt"><source src="../assets/lab/radio-control.mp4" type="video/mp4"><a href="../assets/lab/radio-control.mp4">Open video</a></video><figcaption id="radio-control-txt">Bench check with the radio transmitter and prototype side by side.</figcaption></figure>
+<div class="rx-copy"><p class="rx-label">02 / Controls</p><h2>Separating travel from rinsing</h2><p>The ESP32-S3 reads the radio receiver. One control reverses the drive and another switches the water pump. A dead band around neutral and a check for repeated commands help prevent small stick movements from switching the motor.</p></div>
+</section>
+<section class="rx-pair">
+<div class="rx-copy"><p class="rx-label">03 / Retention</p><h2>What washes off the mesh?</h2><p>The uncoated mesh let some fragments move out of the camera’s view during rinsing. A second trial with a silicone coating held more pieces in place. That distinction matters when a lower count could mean movement rather than a missed detection.</p></div>
+<figure class="lab-clip"><video controls muted playsinline preload="none" width="1104" height="622" poster="../assets/lab/filter-rinse.webp" aria-label="Rinse test showing coloured particles shifting under flowing water." aria-describedby="filter-rinse-txt"><source src="../assets/lab/filter-rinse.mp4" type="video/mp4"><a href="../assets/lab/filter-rinse.mp4">Open video</a></video><figcaption id="filter-rinse-txt">Water flows over the uncoated mesh. Watch the coloured fragments near the centre.</figcaption></figure>
+</section>
+<section class="rx-pair reverse">
+<figure class="rx-pic "><a class="enlarge" href="../assets/lab/mixed-trial.webp" aria-label="Enlarge image of Green boxes around red and yellow plastic among green leaves"><img decoding="async" src="../assets/lab/mixed-trial.webp" alt="Green boxes around red and yellow plastic among green leaves" width="358" height="209"></a><figcaption>Mixed sample from the camera test. Each box marks a detection in this frame.</figcaption></figure>
+<div class="rx-copy"><p class="rx-label">04 / Camera check</p><h2>Leaves as a control</h2><p>A Raspberry Pi camera looked down at the filter. We compared an empty mesh, leaves, plastic fragments and a mixed sample. In this mixed frame, YOLOv8n marked several fragments while leaving the green leaves unmarked.</p></div>
+</section>
+<figure class="rx-pic "><a class="enlarge" href="../assets/lab/filter-mesh.webp" aria-label="Enlarge image of Plastic fragments on the mesh next to a lead screw"><img decoding="async" src="../assets/lab/filter-mesh.webp" alt="Plastic fragments on the mesh next to a lead screw" width="626" height="470"></a><figcaption>Close-up of the filter surface and the coloured test pieces.</figcaption></figure>
+      <div class="rx-next"><a href="../catalog.html">Project catalogue</a><a href="battery-monitor.html">Next · 6S battery monitor →</a></div>
+    </main>
+    <footer class="footer portfolio-footer">
+      <div class="footer-inner">
+        <div><a class="footer-name" href="../index.html">Ricardo Xie</a><p>Mechanical engineering · Auckland, New Zealand</p></div>
+        <nav aria-label="Footer navigation">
+          <a href="../catalog.html">Projects</a>
+          <a href="../index.html#education">Education</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="mailto:zxie588@aucklanduni.ac.nz">Email</a>
+          <a href="https://www.linkedin.com/in/ricardo-xie-6394643b4/" rel="me">LinkedIn</a>
+          <a href="https://github.com/zxie588-alt" rel="me">GitHub</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,13 +1,24 @@
 {
   "categories": [
     {
+      "id": "lab",
+      "title": "Lab projects",
+      "description": "Hardware design, instrumentation and bench testing.",
+      "home": true,
+      "highlights": [
+        "battery-monitor",
+        "bivalve-filter",
+        "eeg-acquisition"
+      ]
+    },
+    {
       "id": "cad",
       "title": "CAD models",
       "description": "Mechanical assemblies, product design and building systems.",
       "home": true,
       "highlights": [
+        "gas-sensor",
         "wheel-hub-encoder",
-        "football-launcher",
         "jellyfish-mechanism"
       ]
     },
@@ -25,12 +36,12 @@
     {
       "id": "simulation",
       "title": "Simulation and analysis",
-      "description": "Thermal, airflow and structural studies.",
+      "description": "Point clouds, thermal models and structural studies.",
       "home": true,
       "highlights": [
+        "terrain-mapping",
         "solar-chimney",
-        "front-wing",
-        "wearable-knee-exoskeleton"
+        "front-wing"
       ]
     },
     {
@@ -78,10 +89,13 @@
   ],
   "featured": [
     "wearable-knee-exoskeleton",
+    "gas-sensor",
     "underwater-squid",
     "desktop-catapult",
+    "battery-monitor",
     "kirigami-knee-test-rig",
     "energy-harvesting-backpack",
+    "bivalve-filter",
     "wheel-hub-encoder",
     "nz-home-ventilation",
     "jellyfish-mechanism",
@@ -182,13 +196,129 @@
       "alt": "Two fins opening on a white underwater prototype"
     },
     {
+      "id": "battery-monitor",
+      "title": "6S battery monitor",
+      "categories": [
+        "cad",
+        "physical",
+        "systems",
+        "lab"
+      ],
+      "label": "Fusion · Electronics packaging",
+      "summary": "A printed enclosure gives access to six cells and a custom monitoring board for voltage, current and temperature checks.",
+      "keywords": [
+        "6S",
+        "battery",
+        "PCB",
+        "thermal",
+        "acrylic",
+        "laser",
+        "cutting",
+        "Fusion",
+        "ESP32-S3",
+        "monitoring",
+        "DAQ",
+        "3D",
+        "printing",
+        "电池",
+        "电源",
+        "温度",
+        "激光切割",
+        "3D打印"
+      ],
+      "image": "assets/lab/pack-housing.webp",
+      "size": [
+        1240,
+        1080
+      ],
+      "fit": "photo",
+      "alt": "Black printed enclosure with a windowed lid and side vents"
+    },
+    {
+      "id": "bivalve-filter",
+      "title": "Bivalve-inspired water filter",
+      "categories": [
+        "physical",
+        "systems",
+        "lab"
+      ],
+      "label": "Aquatic robotics · Tank tests",
+      "summary": "A radio-controlled platform carries a mesh filter. A camera tracks which plastic fragments stay on the mesh during rinsing.",
+      "keywords": [
+        "bivalve",
+        "mussel",
+        "shell",
+        "microplastic",
+        "filtration",
+        "YOLOv8n",
+        "ESP32-S3",
+        "Raspberry",
+        "Pi",
+        "FlySky",
+        "仿生贝",
+        "双壳贝",
+        "过滤",
+        "微塑料",
+        "水泵",
+        "机器视觉",
+        "遥控"
+      ],
+      "image": "assets/lab/filter-rinse.webp",
+      "size": [
+        1104,
+        622
+      ],
+      "fit": "photo",
+      "alt": "Filter mesh, drive screw and rinse hose on the floating prototype"
+    },
+    {
+      "id": "gas-sensor",
+      "title": "Portable gas sensor array",
+      "categories": [
+        "cad",
+        "physical",
+        "systems",
+        "lab"
+      ],
+      "label": "SolidWorks · Instrumentation",
+      "summary": "A pump draws air past eight sensors on a bench prototype. A three-part housing gives the portable design a handle and removable lid.",
+      "keywords": [
+        "pump",
+        "air",
+        "sampling",
+        "gas",
+        "sensor",
+        "enclosure",
+        "electronic",
+        "nose",
+        "OLED",
+        "SD",
+        "card",
+        "SolidWorks",
+        "气泵",
+        "气味",
+        "电子鼻",
+        "气体检测",
+        "外壳"
+      ],
+      "image": "assets/lab/air-case.webp",
+      "size": [
+        1350,
+        900
+      ],
+      "fit": "cad",
+      "alt": "CAD view of the sensor housing with a raised handle and two-piece case"
+    },
+    {
       "id": "kirigami-knee-test-rig",
       "title": "Kirigami knee test rig",
       "categories": [
-        "cad"
+        "cad",
+        "lab",
+        "systems"
       ],
-      "label": "Fusion 360 · Test fixture",
-      "summary": "A sliding carriage for comparing flexible sensor patterns at five different knee angles.",
+      "label": "Fusion · Sensor acquisition",
+      "summary": "Five knee angles, a sliding carriage and a two-channel logger for a flexible piezoelectric sensor and load cell.",
       "keywords": [
         "PVDF",
         "knee",
@@ -208,7 +338,19 @@
         "3D printing",
         "assembly",
         "3D打印",
-        "装配"
+        "装配",
+        "load",
+        "cell",
+        "force",
+        "HX711",
+        "acquisition",
+        "ESP32",
+        "CSV",
+        "pyqtgraph",
+        "采集",
+        "载荷",
+        "传感器",
+        "剪纸"
       ],
       "image": "assets/field/rig.webp",
       "size": [
@@ -312,14 +454,152 @@
       ]
     },
     {
+      "id": "terrain-mapping",
+      "title": "Mapping model terrain",
+      "categories": [
+        "simulation",
+        "systems",
+        "physical",
+        "lab"
+      ],
+      "label": "LiDAR · Millimetre-wave radar",
+      "summary": "Indoor snow models give the two sensors distinct slopes and peaks to compare in a common coordinate frame.",
+      "keywords": [
+        "snow",
+        "model",
+        "avalanche",
+        "point",
+        "cloud",
+        "mmWave",
+        "LiDAR",
+        "MATLAB",
+        "Python",
+        "radar",
+        "scan",
+        "地形",
+        "点云",
+        "雪山",
+        "雪崩",
+        "雷达",
+        "毫米波",
+        "激光雷达"
+      ],
+      "image": "assets/lab/two-heights.webp",
+      "size": [
+        1350,
+        949
+      ],
+      "fit": "plot",
+      "alt": "A colour-coded 3D point cloud of a model with uneven peaks"
+    },
+    {
+      "id": "plantar-pressure",
+      "title": "Plantar pressure wearable",
+      "categories": [
+        "cad",
+        "systems",
+        "lab"
+      ],
+      "label": "SolidWorks · Wearable electronics",
+      "summary": "A flexible circuit follows the foot profile. Separate housings make space for the ankle electronics and battery.",
+      "keywords": [
+        "insole",
+        "pressure",
+        "FPC",
+        "flexible",
+        "PCB",
+        "plantar",
+        "wearable",
+        "ankle",
+        "CAD",
+        "足底",
+        "柔性板",
+        "脚踝",
+        "压力",
+        "穿戴"
+      ],
+      "image": "assets/lab/ankle.webp",
+      "size": [
+        640,
+        480
+      ],
+      "fit": "cad",
+      "alt": "Two halves of the ankle module in a SolidWorks preview"
+    },
+    {
+      "id": "eeg-acquisition",
+      "title": "Wireless EEG acquisition",
+      "categories": [
+        "systems",
+        "lab"
+      ],
+      "label": "PCB layout · Signal acquisition",
+      "summary": "An LH001 front end, an ESP32 and a Python monitor connect signal acquisition to time-stamped task events.",
+      "keywords": [
+        "EEG",
+        "LH001",
+        "ESP32",
+        "electrode",
+        "bioelectric",
+        "PCB",
+        "wireless",
+        "TCP",
+        "signal",
+        "脑电",
+        "信号",
+        "采集",
+        "电路板"
+      ],
+      "image": "assets/lab/acquisition.webp",
+      "size": [
+        1400,
+        788
+      ],
+      "fit": "cad",
+      "alt": "Simplified top-side layout of the EEG board"
+    },
+    {
+      "id": "attitude-bench",
+      "title": "Orientation test bench",
+      "categories": [
+        "systems",
+        "lab"
+      ],
+      "label": "Embedded systems · Interactive demo",
+      "summary": "A browser display for checking sensor orientation against a reference. Try the interactive roll and pitch illustration.",
+      "keywords": [
+        "ESP32",
+        "IMU",
+        "attitude",
+        "orientation",
+        "bench",
+        "browser",
+        "display",
+        "pitch",
+        "roll",
+        "姿态",
+        "台架",
+        "角度",
+        "传感器"
+      ],
+      "image": "assets/lab/attitude.webp",
+      "size": [
+        1400,
+        797
+      ],
+      "fit": "photo",
+      "alt": "An illustrated horizon tilted against a fixed index"
+    },
+    {
       "id": "jellyfish-mechanism",
       "title": "Biomimetic Jellyfish Mechanism",
       "categories": [
         "cad",
-        "physical"
+        "physical",
+        "lab"
       ],
       "label": "SolidWorks · Mechanism design",
-      "summary": "Eight radial blades, four servo linkages and revised guide brackets.",
+      "summary": "Tank footage of a flexible paddle prototype alongside the eight-blade SolidWorks revision.",
       "image": "assets/images/portfolio-jellyfish-iso.webp",
       "size": [
         576,
@@ -344,7 +624,13 @@
         "biomimicry",
         "water tank",
         "水母",
-        "海蜇"
+        "海蜇",
+        "水母",
+        "tank",
+        "video",
+        "paddles",
+        "水槽",
+        "视频"
       ]
     },
     {
