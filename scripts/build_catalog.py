@@ -44,7 +44,8 @@ def showcase_tile(item):
         badge = '<span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>'
     if 'model' in item:
         model = escape(item['model'])
-        cover = f'assets/studio/{model}.webp'
+        filename = 'steel-' + model if model in {'straight', 'flex'} else model
+        cover = f'assets/studio/{filename}.webp'
         target += f' data-model="{model}"'
         badge = f'<span class="media-tag">{CUBE}3D</span>'
     else:
@@ -168,8 +169,8 @@ def catalog_page(data, home):
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
-    <link rel="stylesheet" href="assets/studio/studio.css">
-    <script type="module" src="assets/studio/studio.js"></script>
+    <link rel="stylesheet" href="assets/studio/studio.css?v=steel1">
+    <script type="module" src="assets/studio/studio.js?v=steel1"></script>
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -218,6 +219,8 @@ def validate(data):
                 raise ValueError(f'Missing {field} for {item["id"]}')
     for item in projects + data['assemblies']:
         model = item.get('viewer') or item.get('model')
+        if model in {'flex', 'straight'}:
+            model = 'steel-' + model
         if model and not all((ROOT / 'assets/studio' / (model+ext)).is_file() for ext in ['.glb', '.webp']):
             raise ValueError(f'Missing 3D assets for {model}')
     for p in projects:

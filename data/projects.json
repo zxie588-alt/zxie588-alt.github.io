@@ -53,10 +53,10 @@
     {
       "id": "jellyfish-mechanism",
       "title": "Robotic jellyfish",
-      "caption": "Paddle motion in the tank",
+      "caption": "Eight blades in the water",
       "image": "lab/jellyfish-tank",
       "film": "lab/jellyfish-tank",
-      "note": "The flexible paddles open and close as the prototype moves through the tank."
+      "note": "The eight flexible blades open and close as the prototype moves through the tank."
     },
     {
       "id": "bivalve-filter",
@@ -132,10 +132,10 @@
       "alt": "Project team holding the knee and ankle prototypes at handover",
       "categoryImages": {
         "cad": {
-          "image": "assets/field/assembly.webp",
+          "image": "assets/studio/assembly-extended.webp",
           "size": [
-            1650,
-            705
+            2096,
+            1600
           ],
           "fit": "cad",
           "alt": "Extended left leg CAD assembly"
@@ -349,7 +349,18 @@
       ],
       "fit": "cad",
       "alt": "CAD model of a knee sensor fixture on parallel rails",
-      "viewer": "rig"
+      "viewer": "rig",
+      "categoryImages": {
+        "cad": {
+          "image": "assets/studio/rig.webp",
+          "alt": "Twin rail test rig at 30 degrees, R04",
+          "size": [
+            1280,
+            880
+          ],
+          "fit": "cad"
+        }
+      }
     },
     {
       "id": "energy-harvesting-backpack",
@@ -410,13 +421,13 @@
         "编码器",
         "支架"
       ],
-      "image": "assets/field/hub-open.webp",
+      "image": "assets/studio/hub.webp",
       "size": [
         1440,
         960
       ],
       "fit": "cad",
-      "alt": "Exploded view of the wheel adapter, magnet and fixed sensor carrier",
+      "alt": "Five-claw adapter with a fixed AS5600 board",
       "viewer": "hub"
     },
     {
@@ -592,13 +603,13 @@
         "lab"
       ],
       "label": "SolidWorks · Mechanism design",
-      "summary": "Tank footage of a flexible paddle prototype alongside the eight-blade SolidWorks revision.",
-      "image": "assets/images/portfolio-jellyfish-iso.webp",
+      "summary": "Four servos move eight blades. See the linkages in 3D and watch the prototype swim in the tank.",
+      "image": "assets/studio/jellyfish.webp",
       "size": [
-        576,
-        522
+        1200,
+        950
       ],
-      "alt": "Eight-blade jellyfish assembly in SolidWorks",
+      "alt": "Pearl-white body and eight curved blades on the four-servo jellyfish mechanism",
       "fit": "cad",
       "categoryImages": {
         "physical": {
@@ -607,7 +618,7 @@
             768,
             540
           ],
-          "alt": "Six-leaf biomimetic jellyfish prototype in a water tank, viewed from above",
+          "alt": "Eight-blade biomimetic jellyfish prototype in a water tank, viewed from above",
           "fit": "photo"
         }
       },
@@ -624,7 +635,8 @@
         "paddles",
         "水槽",
         "视频"
-      ]
+      ],
+      "viewer": "jellyfish"
     },
     {
       "id": "solar-chimney",
@@ -935,16 +947,16 @@
       "caption": "Three drives and a crossed four-bar linkage"
     },
     {
+      "id": "jellyfish-mechanism",
+      "model": "jellyfish",
+      "title": "Robotic jellyfish",
+      "caption": "Eight curved blades and four servo linkages"
+    },
+    {
       "id": "kirigami-knee-test-rig",
       "model": "rig",
       "title": "Kirigami knee test rig",
       "caption": "Sliding carriage and adjustable pivot · R04"
-    },
-    {
-      "id": "nz-home-ventilation",
-      "model": "kit",
-      "title": "Ventilation test duct",
-      "caption": "Fan, sensor pod and flow straightener"
     }
   ]
 }

@@ -10,7 +10,7 @@
     <meta property="og:title" content="Ricardo Xie | Mechanical Engineering Portfolio">
     <meta property="og:description" content="Mechanical engineering at the University of Auckland. Explore my cable-driven knee and ankle prototype, underwater robot, energy-harvesting backpack and engineering analysis.">
     <meta property="og:url" content="https://zxie588-alt.github.io/">
-    <meta property="og:image" content="https://zxie588-alt.github.io/assets/field/assembly.webp">
+    <meta property="og:image" content="https://zxie588-alt.github.io/assets/studio/assembly-poster.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,16 +34,13 @@
     </script>
   <link rel="stylesheet" href="assets/field/dec.css?v=1">
     <script defer src="assets/field/dec.js?v=1"></script>
-    <link rel="stylesheet" href="assets/studio/studio.css">
-    <script type="module" src="assets/studio/studio.js"></script>
-    <link rel="preload" href="assets/studio/flex.webp" as="image">
+    <link rel="stylesheet" href="assets/studio/studio.css?v=steel1">
+    <script type="module" src="assets/studio/studio.js?v=steel1"></script>
+    <link rel="preload" href="assets/studio/steel-flex-open.webp" as="image" media="(prefers-reduced-motion: no-preference)">
+    <link rel="modulepreload" href="assets/studio/scene.js?v=steel1">
     <script>
-      try {
-        if (!location.hash && !sessionStorage.getItem('rx-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          document.documentElement.classList.add('studio-enter');
-          sessionStorage.setItem('rx-intro','seen');
-        }
-      } catch {}
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('studio-enter');
     </script>
   </head>
   <body class="portfolio-home">
@@ -75,6 +72,7 @@
         </div>
         <div class="assembly">
           <div class="assembly-field">
+            <span class="build-indicator" hidden aria-hidden="true"></span>
             <svg class="draft" viewBox="0 0 640 416" fill="none" aria-hidden="true">
               <g transform="translate(320,208) rotate(-19)">
                 <ellipse rx="301" ry="130" pathLength="100"/>
@@ -86,12 +84,13 @@
               <path d="M40 56h16m-8-8v16M584 56h16m-8-8v16M40 360h16m-8-8v16M584 360h16m-8-8v16"/>
             </svg>
             <a class="assembly-surface" data-model="flex" href="projects/wearable-knee-exoskeleton.html" aria-label="Explore the knee and ankle exoskeleton in 3D">
-              <img src="assets/studio/flex.webp" fetchpriority="high" draggable="false" alt="Flexed knee and ankle assembly with three drives and a cable-connected shoe">
+              <img src="assets/studio/steel-flex-open.webp" fetchpriority="high" draggable="false" alt="Dark steel visualisation of the flexed exoskeleton with three drives and a cable-connected shoe">
             </a>
             <div class="assembly-hint" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 24 20"><path d="M6 5a10 5 0 1 1-3 6M6 1v5H1M12 3v14"/></svg>Drag to rotate</div>
           </div>
           <div class="assembly-foot">
             <a href="projects/wearable-knee-exoskeleton.html">Knee &amp; ankle exoskeleton ↗</a>
+            <div id="cover-transport" hidden></div>
             <a class="open-model" data-model="flex" href="projects/wearable-knee-exoskeleton.html"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>View in 3D</a>
           </div>
         </div>
@@ -123,11 +122,11 @@
               <p>Fitting the cable drum</p>
             </li>
             <li class="project-tile media-tile">
-              <a class="media-cover" href="assets/lab/jellyfish-tank.mp4" data-film="jellyfish-tank" data-name="Robotic jellyfish" data-note="The flexible paddles open and close as the prototype moves through the tank." data-project="projects/jellyfish-mechanism.html" aria-label="Play Robotic jellyfish">
-                <img src="assets/lab/jellyfish-tank.webp" loading="lazy" decoding="async" alt="Paddle motion in the tank"><span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>
+              <a class="media-cover" href="assets/lab/jellyfish-tank.mp4" data-film="jellyfish-tank" data-name="Robotic jellyfish" data-note="The eight flexible blades open and close as the prototype moves through the tank." data-project="projects/jellyfish-mechanism.html" aria-label="Play Robotic jellyfish">
+                <img src="assets/lab/jellyfish-tank.webp" loading="lazy" decoding="async" alt="Eight blades in the water"><span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>
               </a>
               <h3><a href="projects/jellyfish-mechanism.html">Robotic jellyfish <span aria-hidden="true">↗</span></a></h3>
-              <p>Paddle motion in the tank</p>
+              <p>Eight blades in the water</p>
             </li>
             <li class="project-tile media-tile">
               <a class="media-cover" href="assets/lab/radio-control.mp4" data-film="radio-control" data-name="Bivalve-inspired filter" data-note="The transmitter controls the prototype on the bench." data-project="projects/bivalve-filter.html" aria-label="Play Bivalve-inspired filter">
@@ -168,10 +167,17 @@
           <ul class="project-tiles">
             <li class="project-tile media-tile">
               <a class="media-cover" href="projects/wearable-knee-exoskeleton.html" data-model="straight" aria-label="View in 3D Knee &amp; ankle exoskeleton">
-                <img src="assets/studio/straight.webp" loading="lazy" decoding="async" alt="Three drives and a crossed four-bar linkage"><span class="media-tag"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</span>
+                <img src="assets/studio/steel-straight.webp" loading="lazy" decoding="async" alt="Three drives and a crossed four-bar linkage"><span class="media-tag"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</span>
               </a>
               <h3><a href="projects/wearable-knee-exoskeleton.html">Knee &amp; ankle exoskeleton <span aria-hidden="true">↗</span></a></h3>
               <p>Three drives and a crossed four-bar linkage</p>
+            </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="projects/jellyfish-mechanism.html" data-model="jellyfish" aria-label="View in 3D Robotic jellyfish">
+                <img src="assets/studio/jellyfish.webp" loading="lazy" decoding="async" alt="Eight curved blades and four servo linkages"><span class="media-tag"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</span>
+              </a>
+              <h3><a href="projects/jellyfish-mechanism.html">Robotic jellyfish <span aria-hidden="true">↗</span></a></h3>
+              <p>Eight curved blades and four servo linkages</p>
             </li>
             <li class="project-tile media-tile">
               <a class="media-cover" href="projects/kirigami-knee-test-rig.html" data-model="rig" aria-label="View in 3D Kirigami knee test rig">
@@ -179,13 +185,6 @@
               </a>
               <h3><a href="projects/kirigami-knee-test-rig.html">Kirigami knee test rig <span aria-hidden="true">↗</span></a></h3>
               <p>Sliding carriage and adjustable pivot · R04</p>
-            </li>
-            <li class="project-tile media-tile">
-              <a class="media-cover" href="projects/nz-home-ventilation.html" data-model="kit" aria-label="View in 3D Ventilation test duct">
-                <img src="assets/studio/kit.webp" loading="lazy" decoding="async" alt="Fan, sensor pod and flow straightener"><span class="media-tag"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</span>
-              </a>
-              <h3><a href="projects/nz-home-ventilation.html">Ventilation test duct <span aria-hidden="true">↗</span></a></h3>
-              <p>Fan, sensor pod and flow straightener</p>
             </li>
           </ul>
         </section>

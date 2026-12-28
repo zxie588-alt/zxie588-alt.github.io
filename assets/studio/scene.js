@@ -1,4 +1,5 @@
-import * as T from './three.min.js';
+import * as T from './three.min.js?v=steel1';
+import {lightTent,brushMetal} from './finish.js?v=steel1';
 
 const clamp = (x,a,b) => Math.max(a,Math.min(x,b));
 const v = (...xyz) => new T.Vector3(...xyz);
@@ -19,19 +20,18 @@ export function createScene() {
   orbit.zoomSpeed = .85;
   orbit.rotateSpeed = .66;
   orbit.zoomToCursor = true;
-  const draw = () => renderer.render(scene,camera);
-  orbit.addEventListener('change', draw);
-  const light = (hex,power,dir) => {
-    const l=new T.DirectionalLight(hex,power);
-    l.position.set(...dir);scene.add(l);
-  };
-  scene.add(new T.HemisphereLight(0xf5fbff,0xd5dfea,1.36));
-  light(0xfff8eb,2.3,[-4,7,5]);
-  light(0xc8e1ff,1.35,[5,2,-3]);
-  light(0xffffff,.67,[3,-2,4]);
-  light(0xf2fbff,1.45,[-4,4,-5]);
+  let adjusting=false;
+  const draw=()=>renderer.render(scene,camera);
+  function update(){
+    adjusting=true;orbit.update();adjusting=false;draw();
+  }
+  orbit.addEventListener('change',()=>{ if(!adjusting)draw(); });
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=.91;
+  scene.environment=lightTent(T);
   const loader = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
   const cache = new Map();
+  let timeline,progress=1;
   let model, root, host, cover, bounds, movements, radius, part, animation, request=0;
   const resize = new ResizeObserver(() => {
     if (!root || !host?.clientWidth) return;
@@ -49,7 +49,7 @@ export function createScene() {
     camera.updateProjectionMatrix();
   }
   // Fit the projected vertices instead of the eight corners of a large CAD bounding box.
-  function measure() {
+  function measure(bands) {
     root.updateMatrixWorld(true);
     const view=new T.Matrix4().lookAt(v(...model.eye),v(),v(0,1,0)).invert();
     const box=new T.Box3(), pt=v();
@@ -57,7 +57,17 @@ export function createScene() {
       if(!m.isMesh) return;
       const pos=m.geometry.attributes.position;
       const transform=new T.Matrix4().multiplyMatrices(view,m.matrixWorld);
-      for(let i=0;i<pos.count;i++) box.expandByPoint(pt.fromBufferAttribute(pos,i).applyMatrix4(transform));
+      const projected=new T.Box3();
+      for(let i=0;i<pos.count;i++) projected.expandByPoint(pt.fromBufferAttribute(pos,i).applyMatrix4(transform));
+      box.union(projected);
+      if(bands){
+        let node=m;
+        while(node && !node.userData.explode) node=node.parent;
+        if(!node) throw Error('Assembly part has no motion group');
+        const direction=new T.Matrix4().multiplyMatrices(view,node.parent.matrixWorld);
+        const delta=v(...node.userData.explode).applyMatrix4(direction).sub(v().applyMatrix4(direction));
+        bands.push({projected,delta,phase:node.userData.phase});
+      }
     });
     const size=box.getSize(v());
     return {h:size.y,w:size.x,center:box.getCenter(v()).applyMatrix4(view.invert())};
@@ -81,27 +91,85 @@ export function createScene() {
     }
     animation=requestAnimationFrame(tick);
   }
-  function reset(intro=false){
+  // Exploded views are presentation offsets, not a simulation of hardware clearances.
+  const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
+  const separation=(t,phase)=>1-smooth((t-phase*.66)/.365);
+  function plan(bands){
+    const world=new T.Matrix4().lookAt(v(...model.eye),v(),v(0,1,0));
+    const frames=[];
+    for(let i=0;i<=100;i++){
+      const box=new T.Box3();
+      for(const {projected,delta,phase} of bands){
+        const spread=separation(i/100,phase);
+        box.expandByPoint(projected.min.clone().addScaledVector(delta,spread));
+        box.expandByPoint(projected.max.clone().addScaledVector(delta,spread));
+      }
+      const size=box.getSize(v());
+      frames.push({h:size.y,w:size.x,center:box.getCenter(v()).applyMatrix4(world)});
+    }
+    // Ease the framing through changes in which part defines the outer silhouette.
+    return frames.map((f,i)=>{
+      if(i===0||i===100)return f;
+      const lo=Math.max(0,i-8), hi=Math.min(100,i+8);
+      const avg={h:0,w:0,center:v()};
+      let total=0;
+      for(let k=lo;k<=hi;k++){
+        const weight=9-Math.abs(i-k), g=frames[k];total+=weight;
+        avg.center.addScaledVector(g.center,weight);avg.h+=g.h*weight;avg.w+=g.w*weight;
+      }
+      avg.center.divideScalar(total);
+      avg.h=Math.max(f.h,avg.h/total);avg.w=Math.max(f.w,avg.w/total);
+      return avg;
+    });
+  }
+  function assemble(t){
+    progress=clamp(t,0,1);
+    for(const item of movements){
+      item.node.position.copy(item.base).addScaledVector(item.shift,separation(progress,item.phase));
+    }
+    const i=Math.min(99,Math.floor(progress*100)), sub=progress*100-i;
+    const first=timeline[i],last=timeline[i+1];
+    const headroom=1+.09*(1-smooth(progress));
+    bounds={h:(first.h+(last.h-first.h)*sub)*headroom,w:(first.w+(last.w-first.w)*sub)*headroom,
+      center:first.center.clone().lerp(last.center,sub)};
+    orbit.target.copy(bounds.center);
+    const angle=(smooth(progress)-1)*.145;
+    camera.zoom=1;
+    camera.position.set(...model.eye).normalize().multiplyScalar(5).applyAxisAngle(camera.up,angle).add(orbit.target);
+    frame();update();
+  }
+  function seek(t){stop();assemble(t);}
+  function reset(){
     stop();
+    camera.up.set(0,1,0);
+    if(model.assembly) return assemble(1);
+    if(model.shell)shell(false);
     part=0;position(0);
     bounds=measure();
-    const center=bounds.center;
-    orbit.target.copy(center);
+    orbit.target.copy(bounds.center);
     camera.zoom=1;
-    camera.up.set(0,1,0);
-    const offset=v(...model.eye).normalize().multiplyScalar(5);
-    camera.position.copy(center).add(offset);
-    orbit.update();frame();draw();
-    if (intro && !reduced.matches) {
-      const settle=t=>{
-        camera.position.copy(offset).applyAxisAngle(camera.up,(t-1)*.72).add(center);
-        orbit.update();draw();
-      };
-      settle(0);tween(1430,settle);
+    camera.position.set(...model.eye).normalize().multiplyScalar(5).add(bounds.center);
+    frame();update();
+  }
+  // Advance with visible time only. A delayed download or background tab never eats the entrance.
+  function play(end, report, duration=5600){
+    stop();
+    const start=progress, distance=end-start;
+    let last, elapsed=0;
+    function tick(now){
+      if(!document.hidden && last) elapsed+=Math.min(380,now-last);
+      last=document.hidden?undefined:now;
+      const t=Math.min(1,elapsed/Math.max(1,duration*Math.abs(distance)));
+      assemble(start+distance*t);
+      animation=t<1 ? requestAnimationFrame(tick) : 0;
+      report(progress,t<1);
     }
+    report(start,true);
+    animation=requestAnimationFrame(tick);
   }
   // Locate components using the centres of the two CAD poses in metres.
   function focus(index) {
+    if(model.assembly && progress!==1)seek(1);
     const from=orbit.target.clone(), zoom=camera.zoom;
     const offset=camera.position.clone().sub(from);
     const target=index===0 ? bounds.center : root.children[0].localToWorld(v(...model.details[index-1]));
@@ -112,7 +180,7 @@ export function createScene() {
       orbit.target.lerpVectors(from,target,t);
       camera.position.lerpVectors(offset,direction,t).add(orbit.target);
       camera.zoom=zoom+(scale-zoom)*t;
-      camera.updateProjectionMatrix();orbit.update();draw();
+      camera.updateProjectionMatrix();update();
     });
   }
   function explode(open){
@@ -129,14 +197,14 @@ export function createScene() {
       camera.position.copy(orbit.target).add(offset);
       camera.zoom=startZoom+(1-startZoom)*t;
       bounds={h:prev.h*(1-t)+next.h*t,w:prev.w*(1-t)+next.w*t};
-      frame();orbit.update();draw();
+      frame();update();
     });
   }
   function rotate(dx,dy=0) {
     const d = new T.Spherical().setFromVector3(camera.position.clone().sub(orbit.target));
     d.theta+=dx;d.phi=clamp(d.phi+dy,.02,Math.PI-.02);
     camera.position.setFromSpherical(d).add(orbit.target);
-    orbit.update();draw();
+    update();
   }
   function zoom(scale){
     camera.zoom=clamp(camera.zoom*scale,orbit.minZoom,orbit.maxZoom);
@@ -158,6 +226,12 @@ export function createScene() {
     if(root) scene.remove(root);
     root=null;
   }
+  function shell(hidden){
+    root.traverse(node=>{
+      if(['hood','lid','collar'].includes(node.userData.group))node.visible=!hidden;
+    });
+    draw();
+  }
   function purge(group){
     group.traverse(m=>{
       if(!m.isMesh)return;
@@ -169,7 +243,7 @@ export function createScene() {
     const token=request;
     const key=options.id;
     if(!cache.has(key)){
-      cache.set(key,loader.loadAsync(new URL(key+'.glb',import.meta.url).href)
+      cache.set(key,loader.loadAsync(new URL((options.file||key)+'.glb?v=steel1',import.meta.url).href)
         .then(g=>g.scene).catch(e=>{cache.delete(key);throw e;}));
     }
     const data=await cache.get(key);
@@ -181,6 +255,7 @@ export function createScene() {
       cache.get(k).then(purge,()=>{});cache.delete(k);
     }
     model=options;cover=isCover;host=element;
+    scene.environmentRotation.y={jellyfish:.34,straight:1.45,kit:1.6,rig:1.22,sensor:1.45,ventilation:1.4}[key]??.54;
     orbit.enabled=!cover;
     canvas.style.touchAction=cover?'pan-y':'none';
     canvas.setAttribute('aria-hidden','true');
@@ -188,19 +263,27 @@ export function createScene() {
     data.rotation.z = key === 'flex' ? .34 : 0; root.add(data);scene.add(root);
     movements=[];
     data.traverse(node=>{
+      if(node.isMesh)brushMetal(node.material);
       if(Array.isArray(node.userData.explode)){
         const base=node.userData.start || (node.userData.start=node.position.clone());
         node.position.copy(base);
-        movements.push({node,base,shift:v(...node.userData.explode)});
+        movements.push({node,base,shift:v(...node.userData.explode),phase:node.userData.phase});
       }
     });
-    const box = new T.Box3().setFromObject(data);
+    const box = new T.Box3().setFromObject(data,true);
     radius=box.getSize(v()).length()/2;
     root.scale.setScalar(1/radius);
     root.position.copy(box.getCenter(v())).multiplyScalar(-1/radius);
     host.append(canvas);resize.observe(host);
-    reset(intro);
+    if(model.assembly){
+      timeline=data.userData.timeline;
+      if(!timeline){
+        const bands=[];measure(bands);
+        timeline=data.userData.timeline=plan(bands);
+      }
+      seek(intro ? 0 : 1);
+    }else reset();
     return true;
   }
-  return {show,detach,stop,spin,rotate,zoom,reset,explode,focus,canvas};
+  return {show,shell,detach,stop,seek,play,spin,rotate,zoom,reset,explode,focus,canvas};
 }
