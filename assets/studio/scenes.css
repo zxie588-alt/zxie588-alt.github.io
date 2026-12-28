@@ -80,7 +80,7 @@
 .reel-meter{margin-top:26px;position:relative;height:2px;background:var(--line);border-radius:5px;overflow:hidden}
 .reel-meter i{position:absolute;inset:0 auto 0 0;width:var(--amount,43%);background:var(--polar);transform:translateX(var(--offset,0));border-radius:inherit}
 /* Full-width assembly scene */
-:root .portfolio-home #work-cad{padding:0;margin:0;border:0}
+:root .portfolio-home #work-cad{width:100%;max-width:none;padding:0;margin:0;border:0}
 .showroom{
   --ink:133,241,255;--ocean:#065679;--deep:#041724;--ray:#3de5ff;
   color:white;background:radial-gradient(ellipse 60% 112% at 72% 21%,var(--ocean),transparent 80%),linear-gradient(121deg,#020a18,var(--deep) 72%,#050d21);
