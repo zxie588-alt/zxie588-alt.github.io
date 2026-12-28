@@ -35,24 +35,24 @@
   <link rel="stylesheet" href="assets/field/dec.css?v=1">
     <script defer src="assets/field/dec.js?v=1"></script>
     <link rel="stylesheet" href="assets/studio/studio.css?v=orbit1">
-    <script type="module" src="assets/studio/studio.js?v=orbit1"></script>
+    <script type="module" src="assets/studio/studio.js?v=orbit2"></script>
     <link rel="preload" href="assets/studio/steel-flex-open.webp" as="image" media="(prefers-reduced-motion: no-preference)">
     <link rel="modulepreload" href="assets/studio/scene.js?v=orbit1">
     <meta name="theme-color" content="#040711">
     <script>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/^#(film-|model-)/.test(location.hash))
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/^#(film-|model-)/.test(location.hash)) {
         document.documentElement.classList.add('premiere');
-      // The text must stay accessible even if the motion script fails to load.
-      function revealIfOffline() {
-        if (!document.hidden && !document.documentElement.classList.contains('rolling'))
-          document.documentElement.classList.remove('premiere');
+        if (!navigator.connection?.saveData) {
+          const preload = document.createElement('link');
+          preload.rel = 'preload';
+          preload.as = 'fetch';
+          preload.crossOrigin = 'anonymous';
+          preload.href = 'assets/studio/steel-flex.glb?v=orbit1';
+          document.head.appendChild(preload);
+        }
       }
-      setTimeout(() => {
-        if (document.hidden) document.addEventListener('visibilitychange', revealIfOffline, {once:true});
-        else revealIfOffline();
-      }, 4300);
     </script>
-    <script defer src="assets/studio/light.js?v=orbit1"></script>
+    <script defer src="assets/studio/light.js?v=orbit2"></script>
     <link rel="stylesheet" href="assets/studio/spectrum.css?v=orbit1">
   </head>
   <body class="portfolio-home">
@@ -102,6 +102,40 @@
           <button type="button" class="skip-intro" hidden>Skip intro <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m7 6 8 6-8 6zM18 6v12"/></svg></button>
         </div>
       </section>
+
+      <script>
+        // Keep the opening independent of the module graph and the 3D download.
+        (() => {
+          const html = document.documentElement;
+          const field = document.querySelector('.assembly-field');
+          const poster = field.querySelector('img');
+          const skip = document.querySelector('.skip-intro');
+          const finish = () => html.classList.remove('premiere', 'rolling');
+          field.addEventListener('animationend', event => {
+            if (event.animationName === 'dock') finish();
+          });
+          if (!html.classList.contains('premiere')) return;
+          skip.hidden = false;
+          skip.addEventListener('click', () => {
+            skip.dataset.skipped = 'true';
+            finish();
+          });
+          async function start() {
+            await Promise.race([
+              poster.decode().catch(() => {}),
+              new Promise(done => setTimeout(done, 1700))
+            ]);
+            if (document.hidden) {
+              document.addEventListener('visibilitychange', start, {once: true});
+              return;
+            }
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              if (html.classList.contains('premiere')) html.classList.add('rolling');
+            }));
+          }
+          start().catch(finish);
+        })();
+      </script>
 
       <!-- project-showcase:start -->
       <section class="section showcase" id="projects" aria-labelledby="project-heading">

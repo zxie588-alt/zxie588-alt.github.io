@@ -1,18 +1,6 @@
 // Independent of the CAD loader. A bank of long exposures and a layer of travelling dust.
 (() => {
   const stage = document.querySelector('.stage');
-  const html=document.documentElement;
-  const stageStart=()=>{
-    if(document.hidden || !html.classList.contains('premiere'))return;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>html.classList.add('rolling')));
-  };
-  // Wait for a paint of the actual product, independent of the shader compilation time.
-  const poster=stage.querySelector('.assembly-surface img');
-  const painted=Promise.race([poster.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1100))]);
-  painted.then(stageStart);
-  document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden && !html.classList.contains('rolling'))stageStart();
-  });
   const canvas = stage?.querySelector('.light-field');
   const ctx = canvas?.getContext('2d', {alpha:true});
   if(!ctx)return;
@@ -128,9 +116,6 @@
     mx=(e.clientX-box.left)/w-.5;my=(e.clientY-box.top)/h-.5;
   },{passive:true});
   stage.addEventListener('pointerleave',()=>{mx=my=0});
-  document.querySelector('.assembly-field').addEventListener('animationend',e=>{
-    if(e.animationName==='dock')root.classList.remove('premiere','rolling');
-  });
   const sections=new IntersectionObserver(entries=>{
     for(const e of entries)if(e.isIntersecting){
       if(!reduced.matches && e.boundingClientRect.top>0)e.target.classList.add('on-view');
