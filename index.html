@@ -14,7 +14,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <script src="assets/js/theme.js?v=2"></script>
+    <script src="assets/js/theme.js?v=orbit1"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
@@ -34,14 +34,26 @@
     </script>
   <link rel="stylesheet" href="assets/field/dec.css?v=1">
     <script defer src="assets/field/dec.js?v=1"></script>
-    <link rel="stylesheet" href="assets/studio/studio.css?v=steel1">
-    <script type="module" src="assets/studio/studio.js?v=steel1"></script>
+    <link rel="stylesheet" href="assets/studio/studio.css?v=orbit1">
+    <script type="module" src="assets/studio/studio.js?v=orbit1"></script>
     <link rel="preload" href="assets/studio/steel-flex-open.webp" as="image" media="(prefers-reduced-motion: no-preference)">
-    <link rel="modulepreload" href="assets/studio/scene.js?v=steel1">
+    <link rel="modulepreload" href="assets/studio/scene.js?v=orbit1">
+    <meta name="theme-color" content="#040711">
     <script>
-      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)
-        document.documentElement.classList.add('studio-enter');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/^#(film-|model-)/.test(location.hash))
+        document.documentElement.classList.add('premiere');
+      // The text must stay accessible even if the motion script fails to load.
+      function revealIfOffline() {
+        if (!document.hidden && !document.documentElement.classList.contains('rolling'))
+          document.documentElement.classList.remove('premiere');
+      }
+      setTimeout(() => {
+        if (document.hidden) document.addEventListener('visibilitychange', revealIfOffline, {once:true});
+        else revealIfOffline();
+      }, 4300);
     </script>
+    <script defer src="assets/studio/light.js?v=orbit1"></script>
+    <link rel="stylesheet" href="assets/studio/spectrum.css?v=orbit1">
   </head>
   <body class="portfolio-home">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -60,39 +72,34 @@
       </nav>
     </header>
     <main id="main">
-      <section aria-labelledby="home-title" class="rx-intro">
-        <div class="rx-about">
-          <p class="rx-label"><i></i> Mechanical engineering</p>
-          <h1 id="home-title">Ricardo Xie<span>.</span></h1>
-          <p>I design mechanisms in Fusion and SolidWorks, then 3D print, laser cut and assemble them. I’m completing my master’s at the University of Auckland and looking for graduate roles in New Zealand from mid-2027.</p>
-          <div class="rx-ctas">
-            <a class="rx-primary" href="catalog.html">View all 26 projects <span>↗</span></a>
-            <a class="rx-inline" href="#contact">Get in touch</a>
+      <section aria-labelledby="home-title" class="stage">
+        <canvas class="light-field" aria-hidden="true"></canvas>
+        <div class="rx-intro">
+          <div class="rx-about">
+            <p class="rx-label"><i></i> Mechanical engineering</p>
+            <h1 id="home-title">Ricardo <span>Xie</span></h1>
+            <p>I design and build wearable devices and underwater robots. I’m a master’s student at the University of Auckland.</p>
+            <div class="rx-ctas">
+              <a class="rx-primary" href="catalog.html">Explore projects <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+              <a class="rx-inline" href="assets/studio/assembly.mp4" data-film="assembly" data-name="Knee &amp; ankle exoskeleton" data-note="Exploded view to complete assembly · Blender visualisation" data-project="projects/wearable-knee-exoskeleton.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.8v8.4l6.6-4.2z"/></svg>Watch assembly</a>
+            </div>
           </div>
-        </div>
-        <div class="assembly">
-          <div class="assembly-field">
-            <span class="build-indicator" hidden aria-hidden="true"></span>
-            <svg class="draft" viewBox="0 0 640 416" fill="none" aria-hidden="true">
-              <g transform="translate(320,208) rotate(-19)">
-                <ellipse rx="301" ry="130" pathLength="100"/>
-                <ellipse rx="288" ry="119" stroke-dasharray="2 6"/>
-                <path d="M-310 0H310M0-151V151" stroke-dasharray="3 7"/>
-                <path d="M-301 -7v14M301 -7v14M-7 -130h14M-7 130h14" />
-                <circle cx="-301" cy="0" r="3"/><circle cx="301" cy="0" r="3"/>
-              </g>
-              <path d="M40 56h16m-8-8v16M584 56h16m-8-8v16M40 360h16m-8-8v16M584 360h16m-8-8v16"/>
-            </svg>
-            <a class="assembly-surface" data-model="flex" href="projects/wearable-knee-exoskeleton.html" aria-label="Explore the knee and ankle exoskeleton in 3D">
-              <img src="assets/studio/steel-flex-open.webp" fetchpriority="high" draggable="false" alt="Dark steel visualisation of the flexed exoskeleton with three drives and a cable-connected shoe">
-            </a>
-            <div class="assembly-hint" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 24 20"><path d="M6 5a10 5 0 1 1-3 6M6 1v5H1M12 3v14"/></svg>Drag to rotate</div>
+          <div class="assembly">
+            <div class="assembly-field">
+              <span class="build-indicator" hidden aria-hidden="true"></span>
+              <a class="assembly-surface" data-model="flex" href="projects/wearable-knee-exoskeleton.html" aria-label="Explore the knee and ankle exoskeleton in 3D">
+                <img src="assets/studio/steel-flex-open.webp" fetchpriority="high" draggable="false" alt="Exploded view of the knee and ankle exoskeleton">
+              </a>
+              <div class="assembly-hint" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 24 20"><path d="M6 5a10 5 0 1 1-3 6M6 1v5H1M12 3v14"/></svg>Drag to rotate</div>
+            </div>
+            <div class="assembly-foot">
+              <a href="projects/wearable-knee-exoskeleton.html">Knee &amp; ankle exoskeleton <span>↗</span></a>
+              <div id="cover-transport" hidden></div>
+              <a class="open-model" data-model="flex" href="projects/wearable-knee-exoskeleton.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>View in 3D</a>
+            </div>
           </div>
-          <div class="assembly-foot">
-            <a href="projects/wearable-knee-exoskeleton.html">Knee &amp; ankle exoskeleton ↗</a>
-            <div id="cover-transport" hidden></div>
-            <a class="open-model" data-model="flex" href="projects/wearable-knee-exoskeleton.html"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>View in 3D</a>
-          </div>
+          <a class="down" href="#projects"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>Scroll to explore</a>
+          <button type="button" class="skip-intro" hidden>Skip intro <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m7 6 8 6-8 6zM18 6v12"/></svg></button>
         </div>
       </section>
 

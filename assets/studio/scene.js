@@ -1,5 +1,5 @@
-import * as T from './three.min.js?v=steel1';
-import {lightTent,brushMetal} from './finish.js?v=steel1';
+import * as T from './three.min.js?v=orbit1';
+import {lightTent,brushMetal} from './finish.js?v=orbit1';
 
 const clamp = (x,a,b) => Math.max(a,Math.min(x,b));
 const v = (...xyz) => new T.Vector3(...xyz);
@@ -29,6 +29,11 @@ export function createScene() {
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=.91;
   scene.environment=lightTent(T);
+  // Cool grazing lights pick up the steel edges without tinting the other projects.
+  const rim = new T.DirectionalLight(0x78bcff,2.25);
+  const fill = new T.DirectionalLight(0x9aaaff,1.32);
+  rim.position.set(2,3,-2);fill.position.set(-3,-2,.8);
+  scene.add(rim,fill);
   const loader = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
   const cache = new Map();
   let timeline,progress=1;
@@ -243,7 +248,7 @@ export function createScene() {
     const token=request;
     const key=options.id;
     if(!cache.has(key)){
-      cache.set(key,loader.loadAsync(new URL((options.file||key)+'.glb?v=steel1',import.meta.url).href)
+      cache.set(key,loader.loadAsync(new URL((options.file||key)+'.glb?v=orbit1',import.meta.url).href)
         .then(g=>g.scene).catch(e=>{cache.delete(key);throw e;}));
     }
     const data=await cache.get(key);
@@ -256,6 +261,7 @@ export function createScene() {
     }
     model=options;cover=isCover;host=element;
     scene.environmentRotation.y={jellyfish:.34,straight:1.45,kit:1.6,rig:1.22,sensor:1.45,ventilation:1.4}[key]??.54;
+    rim.visible=fill.visible=!!model.assembly;
     orbit.enabled=!cover;
     canvas.style.touchAction=cover?'pan-y':'none';
     canvas.setAttribute('aria-hidden','true');

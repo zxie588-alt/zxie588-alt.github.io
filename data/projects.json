@@ -148,6 +148,15 @@
           ],
           "fit": "cad",
           "alt": "Original and reinforced cable stops"
+        },
+        "interactive": {
+          "image": "assets/studio/steel-flex.webp",
+          "size": [
+            1164,
+            998
+          ],
+          "fit": "cad",
+          "alt": "Flexed knee and ankle exoskeleton with cable drives"
         }
       },
       "viewer": "flex"
@@ -290,13 +299,13 @@
         "气体检测",
         "外壳"
       ],
-      "image": "assets/lab/air-case.webp",
+      "image": "assets/studio/sensor.webp",
       "size": [
-        1350,
-        900
+        1400,
+        952
       ],
       "fit": "cad",
-      "alt": "CAD view of the sensor housing with a raised handle and two-piece case",
+      "alt": "Portable gas sensor enclosure with a raised handle",
       "viewer": "sensor"
     },
     {
@@ -342,10 +351,10 @@
         "传感器",
         "剪纸"
       ],
-      "image": "assets/field/rig.webp",
+      "image": "assets/studio/rig.webp",
       "size": [
-        850,
-        563
+        1400,
+        920
       ],
       "fit": "cad",
       "alt": "CAD model of a knee sensor fixture on parallel rails",
@@ -439,10 +448,10 @@
       ],
       "label": "Revit MEP · Building services",
       "summary": "Duct layout, pressure losses and heat recovery for a New Zealand home.",
-      "image": "assets/images/cover_nz_ventilation_closeup-web.webp",
+      "image": "assets/studio/ventilation.webp",
       "size": [
-        860,
-        720
+        1400,
+        922
       ],
       "alt": "Three-dimensional heat-recovery ventilation layout",
       "fit": "cad",

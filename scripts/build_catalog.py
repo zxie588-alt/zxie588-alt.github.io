@@ -163,14 +163,15 @@ def catalog_page(data, home):
     <meta name="description" content="Explore Ricardo Xie's mechanical engineering catalogue, including CAD models, physical prototypes, simulations and practical engineering projects.">
     <link rel="canonical" href="https://zxie588-alt.github.io/catalog.html">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="assets/js/theme.js?v=2"></script>
+    <script src="assets/js/theme.js?v=orbit1"></script>
     <script src="assets/js/collections.js" defer></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
-    <link rel="stylesheet" href="assets/studio/studio.css?v=steel1">
-    <script type="module" src="assets/studio/studio.js?v=steel1"></script>
+    <link rel="stylesheet" href="assets/studio/studio.css?v=orbit1">
+    <link rel="stylesheet" href="assets/studio/spectrum.css?v=orbit1">
+    <script type="module" src="assets/studio/studio.js?v=orbit1"></script>
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>

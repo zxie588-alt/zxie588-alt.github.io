@@ -1,4 +1,4 @@
-import {models} from './models.js?v=steel1';
+import {models} from './models.js?v=orbit1';
 
 const asset = name => new URL(name,import.meta.url).href;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,7 +48,7 @@ const clips=new Map([...document.querySelectorAll('[data-film]')].map(a=>[a.data
 let engine,loading,active,version=0,origin;
 let spinning=false;
 async function getScene(){
-  if(!loading) loading=import('./scene.js?v=steel1').then(m=>m.createScene()).catch(e=>{loading=null;throw e});
+  if(!loading) loading=import('./scene.js?v=orbit1').then(m=>m.createScene()).catch(e=>{loading=null;throw e});
   engine=await loading;
   return engine;
 }
@@ -76,11 +76,12 @@ function clear(){
 }
 function still(id){
   const img=new Image();
-  img.alt=models[id].title;img.src=asset((models[id].file||id)+(models[id].assembly && location.hash.endsWith('/exploded')?'-open':'')+'.webp?v=steel1');
+  img.alt=models[id].title;img.src=asset((models[id].file||id)+(models[id].assembly && location.hash.endsWith('/exploded')?'-open':'')+'.webp?v=orbit1');
   screen.replaceChildren(img);
 }
 function reset(){
-  cancelBuild();spin(false);setLayers(false);detail(0);engine.reset();
+  pauseBuild();spin(false);setLayers(false);detail(0);engine.reset();
+  if(models[active]?.assembly)report(1,false);
   const shell=find('.shell-toggle');
   if(shell){shell.setAttribute('aria-pressed','false');shell.textContent='Hide shell';}
 }
@@ -92,7 +93,7 @@ function detail(index){
   find('.studio-note').textContent=notes[index];
 }
 [...focusBar.children].forEach((b,i)=>b.onclick=()=>{
-  stopSpin();cancelBuild();detail(i);engine.focus(i);
+  stopSpin();pauseBuild();detail(i);engine.focus(i);report(1,false);
 });
 function setLayers(open){
   press('layers',open);
@@ -122,6 +123,7 @@ async function showModel(id, exploded=false){
     item.onclick=()=>changeModel(key);variants.append(item);
   }
   modal.classList.toggle('is-marine',Boolean(m.shell));
+  modal.dataset.subject=id;
   if(m.shell){
     const button=document.createElement('button');
     button.type='button';button.className='shell-toggle';button.textContent='Hide shell';
@@ -160,6 +162,7 @@ async function showModel(id, exploded=false){
 }
 function showFilm(source){
   clear();modal.classList.add('is-video');
+  modal.dataset.subject=source.dataset.film;
   find('h2').textContent=source.dataset.name;
   find('.studio-note').textContent=source.dataset.note;
   find('.studio-case').href=source.dataset.project;
@@ -167,8 +170,16 @@ function showFilm(source){
   const video=document.createElement('video');
   video.controls=true;video.playsInline=true;video.muted=true;
   video.setAttribute('aria-label',source.dataset.note);
-  video.poster=source.querySelector('img').src;
-  video.src=source.href;
+  const assembly=source.dataset.film==='assembly';
+  video.poster=source.querySelector('img')?.src || asset('steel-flex-open.webp');
+  const transparent=assembly && supportsAlpha(video);
+  video.src=transparent ? asset('midnight.webm') : source.href;
+  video.onerror=()=>{
+    if(!video.isConnected)return;
+    if(video.src!==source.href){
+      video.src=source.href;video.play().catch(()=>{});
+    }else status.textContent='Video unavailable. Open the project for stills.';
+  };
   screen.append(video);video.focus({preventScroll:true});
   video.play().catch(()=>{});
 }
@@ -187,11 +198,12 @@ function sync(){
   if(!film && !isModel){
     if(modal.open) {
       clear();modal.close();document.documentElement.classList.remove('studio-open');
-      origin?.focus({preventScroll:true});origin=null;cover(false);
+      origin?.focus({preventScroll:true});origin=null;cover(!introduced);
     }
     return;
   }
   if(!modal.open){
+    finishIntro();
     document.documentElement.classList.add('studio-open');
     setFull(false);modal.showModal();hero?.classList.remove('is-live');
   }
@@ -243,7 +255,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpin();
 const homeControls=document.querySelector('#cover-transport');
 const detailControls=find('#model-transport');
 const indicator=document.querySelector('.build-indicator');
-const media=matchMedia('(prefers-reduced-motion: reduce)');
+const media=reduce;
+let introduced=false, pendingRestore=false;
+function supportsAlpha(video){
+  return Boolean(video.canPlayType('video/webm; codecs="vp9"')) && !/Apple Computer/.test(navigator.vendor);
+}
+function finishIntro(){
+  document.documentElement.classList.remove('premiere','rolling');
+}
 let transport=null,progress=1,playing=false,queued=false,visible=false,film=null,destination=1;
 for(const panel of [homeControls,detailControls].filter(Boolean)){
   panel.className='build-timeline';
@@ -252,7 +271,13 @@ for(const panel of [homeControls,detailControls].filter(Boolean)){
   ${panel===homeControls?'<button type="button" class="build-split">Explode</button>':''}`;
   panel.querySelector('.build-play').onclick=()=>{
     if(playing)return pauseBuild();
-    if(progress>=.999){seek(0);destination=1;}
+    if(progress>=.999){
+      if(panel===homeControls && !reduce.matches){
+        document.documentElement.classList.add('premiere','rolling');
+        window.scrollTo({top:0,behavior:'instant'});
+      }
+      seek(0);destination=1;
+    }
     if(progress<=.001)destination=1;
     play(destination);
   };
@@ -281,6 +306,7 @@ function report(value,running){
   slider.style.setProperty('--assembled',(progress*100)+'%');
   slider.setAttribute('aria-valuetext',Math.round(progress*100)+'% assembled');
   if(cover && hero){
+    if(running){introduced=true;pendingRestore=false;}
     const split=transport.querySelector('.build-split');
     const action=playing?'Skip':progress>.5?'Explode':'Assemble';
     if(split.textContent!==action)split.textContent=action;
@@ -323,7 +349,8 @@ function seek(t){
 function play(end,duration=5600){
   queued=false;destination=end;
   if(film){
-    film.play().catch(()=>report(progress,false));return;
+    const current=film;
+    current.play().catch(()=>{if(current===film)report(progress,false);});return;
   }
   stopSpin();
   if(transport===detailControls)detail(0);
@@ -331,7 +358,7 @@ function play(end,duration=5600){
 }
 function visibleStart(){
   if(queued && visible && !document.hidden && !modal.open && transport===homeControls){
-    if(media.matches)seek(1);else play(1);
+    if(media.matches)seek(1);else play(1,6800);
   }
 }
 if(hero){
@@ -343,8 +370,47 @@ if(hero){
     visibleStart();
   },{threshold:[0,.24]});
   observer.observe(hero);
-  document.addEventListener('visibilitychange',visibleStart);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden && playing && transport===homeControls){
+      pauseBuild();queued=destination===1;
+    }else visibleStart();
+  });
+  window.addEventListener('pageshow',e=>{
+    if(!e.persisted || media.matches || !visible || transport!==homeControls)return;
+    seek(0);queued=true;visibleStart();
+  });
   media.addEventListener('change',()=>{if(media.matches && transport)seek(1);});
+  const skip=document.querySelector('.skip-intro');
+  skip.hidden=false;
+  skip.onclick=()=>{
+    finishIntro();pendingRestore=true;
+    if(transport===homeControls)seek(1);
+  };
+  document.querySelector('.stage').addEventListener('focusin',e=>{
+    if(e.target!==skip && !e.target.closest(".build-play"))finishIntro();
+  });
+}
+function movieCover(key,intro){
+  if(key!==version || modal.open)return;
+  hero.classList.remove('is-live');
+  const video=document.createElement('video');
+  film=video;video.muted=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
+  video.preload='auto';video.src=asset(supportsAlpha(video)?'midnight.webm':'assembly.mp4');
+  video.onloadeddata=()=>{
+    if(key!==version || film!==video)return;
+    hero.append(video);hero.classList.add('is-movie');
+    transport=homeControls;homeControls.hidden=false;
+    const start=intro && !pendingRestore;
+    seek(start?0:1);queued=start;visibleStart();
+  };
+  video.ontimeupdate=()=>{if(film===video && !video.paused)report(video.currentTime/video.duration,true);};
+  video.onplay=()=>{if(film===video)report(progress,true);};
+  video.onended=()=>{if(film===video)report(1,false);};
+  video.onerror=()=>{
+    if(film!==video)return;
+    if(video.src.endsWith('.webm')){video.src=asset('assembly.mp4');return;}
+    hero.querySelector('img').src=asset('steel-flex.webp');cancelBuild();
+  };
 }
 async function cover(animate){
   if(!hero || modal.open)return;
@@ -352,32 +418,37 @@ async function cover(animate){
   const intro=animate && !media.matches && !navigator.connection?.saveData;
   const poster=hero.querySelector('img');
   poster.src=asset(intro?'steel-flex-open.webp':'steel-flex.webp');
-  try{
-    if(navigator.connection?.saveData)return;
-    const viewer=await getScene();
+  poster.alt='Knee and ankle exoskeleton with three drives and a cable-connected shoe';
+  hero.classList.remove('is-movie');
+  if(navigator.connection?.saveData){finishIntro();return;}
+  if(intro && document.documentElement.classList.contains('premiere')){
+    // Start the GPU-heavy work after the first compositor frames.
+    await new Promise(done=>setTimeout(done,460));
     if(key!==version || modal.open)return;
-    if(!await viewer.show(hero,models.flex,true,intro) || key!==version)return;
-    hero.classList.add('is-live');
-  }catch{
-    if(key!==version || modal.open)return;
-    hero.classList.remove('is-live');
-    // The Blender movie also works on machines without hardware acceleration.
-    const video=document.createElement('video');
-    film=video;video.muted=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
-    video.preload='auto';video.src=asset('assembly.mp4');
-    video.onloadeddata=()=>{
-      if(key!==version || film!==video)return;
-      hero.append(video);
-      transport=homeControls;homeControls.hidden=false;
-      seek(intro?0:1);queued=intro;visibleStart();
-    };
-    video.ontimeupdate=()=>{if(film===video && !video.paused)report(video.currentTime/video.duration,true);};
-    video.onplay=()=>{if(film===video)report(progress,true);};
-    video.onended=()=>{if(film===video)report(1,false);};
-    video.onerror=()=>{if(film===video){poster.src=asset('steel-flex.webp');cancelBuild();}};
-    return;
   }
+  let expired=false;
+  // The movie and the persistent Watch assembly link work without a 3D context.
+  const timer=setTimeout(()=>{
+    if(key!==version || modal.open)return;
+    expired=true;engine?.detach();movieCover(key,intro);
+  },9500);
+  try{
+    const viewer=await getScene();
+    if(expired || key!==version || modal.open)return;
+    if(!await viewer.show(hero,models.flex,true,intro) || key!==version || expired)return;
+    hero.classList.add('is-live');
+    viewer.canvas.onwebglcontextlost=()=>{
+      if(key!==version || modal.open)return;
+      pauseBuild();viewer.detach();loading=engine=null;
+      movieCover(key,!media.matches);
+    };
+  }catch{
+    if(expired || key!==version || modal.open)return;
+    engine?.detach();movieCover(key,intro);
+    return;
+  }finally{clearTimeout(timer);}
   homeControls.hidden=false;transport=homeControls;destination=1;
+  if(pendingRestore)return seek(1);
   report(intro?0:1,false);queued=intro;visibleStart();
 }
 
@@ -385,13 +456,14 @@ if(hero){
   let drag, moved=false;
   hero.addEventListener('pointerdown',e=>{
     if(e.button!==0 || !hero.classList.contains('is-live'))return;
-    pauseBuild();engine.stop();drag={x:e.clientX,y:e.clientY};moved=false;
+    drag={x:e.clientX,y:e.clientY};moved=false;
     hero.setPointerCapture(e.pointerId);
   });
   hero.addEventListener('pointermove',e=>{
     if(!drag)return;
     const dx=drag.x-e.clientX, dy=drag.y-e.clientY;
     if(!moved && Math.hypot(dx,dy)<5)return;
+    if(!moved){finishIntro();pauseBuild();engine.stop();}
     moved=true;drag={x:e.clientX,y:e.clientY};
     engine.rotate(dx*.011,dy*.011);
   });
@@ -402,4 +474,4 @@ if(hero){
   hero.addEventListener('dragstart',e=>e.preventDefault());
 }
 sync();
-cover(!location.hash && !reduce.matches);
+cover(!reduce.matches);
