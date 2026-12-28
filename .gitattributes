@@ -5,6 +5,7 @@
 *.jpg binary
 *.jpeg binary
 *.webp binary
+*.glb binary
 *.rvt binary
 *.docx binary
 *.zip binary
@@ -16,3 +17,4 @@
 *.md text eol=lf
 *.csv text eol=lf
 .gitattributes text eol=lf
+assets/studio/three.min.js linguist-vendored

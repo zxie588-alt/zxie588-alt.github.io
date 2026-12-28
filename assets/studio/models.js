@@ -1,0 +1,38 @@
+// Each file contains only the display geometry of a single CAD configuration.
+export const models = {
+  flex: {
+    title:'Knee & ankle exoskeleton', project:'wearable-knee-exoskeleton', eye:[.38,.26,.91],
+    note:'120° flexion. Two inner knee cables are hidden in this pose.',
+    details:[[.031,.036,.084],[.166,.054,.10]],
+    variants:{flex:'Flexed 120°',straight:'Extended 0°'}
+  },
+  straight: {
+    title:'Knee & ankle exoskeleton', project:'wearable-knee-exoskeleton', eye:[-.28,.42,.9],
+    note:'Extended leg. Follow the cable housings from the drives to the shoe.',
+    details:[[.006,0,.081],[-.154,0,.10]],
+    variants:{flex:'Flexed 120°',straight:'Extended 0°'}
+  },
+  rig: {
+    title:'Kirigami knee test rig',project:'kirigami-knee-test-rig',eye:[-.43,.48,1],
+    note:'R04 assembly at 30°. The pivot sets the knee angle independently of the sliding carriage.'
+  },
+  ventilation: {
+    title:'Home ventilation',project:'nz-home-ventilation',eye:[-.5,1.1,1],
+    note:'Early duct layout. Blue shows supply air and orange shows extract air.',
+    variants:{ventilation:'Duct layout',kit:'Test duct'}
+  },
+  kit: {
+    title:'Ventilation test duct',project:'nz-home-ventilation',eye:[.9,.86,-1.25],
+    note:'Validation kit concept with a 150 mm duct, sensor pod, fan and electronics tray.',
+    variants:{ventilation:'Duct layout',kit:'Test duct'}
+  },
+  hub: {
+    title:'Wheel hub encoder',project:'wheel-hub-encoder',eye:[.88,.34,.48],explode:true,
+    note:'The five claws turn with the wheel. The green mount holds the sensor still.'
+  },
+  sensor: {
+    title:'Gas sensor enclosure',project:'gas-sensor',eye:[.72,.535,-1],explode:true,
+    note:'The handle, lid and base of the portable enclosure. Electronics are omitted.'
+  }
+};
+for (const [id,model] of Object.entries(models)) model.id=id;

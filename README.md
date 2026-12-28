@@ -11,13 +11,32 @@ CV: https://zxie588-alt.github.io/assets/resumes/Ricardo_Xie_CV.pdf
 
 Add the case study to `projects/` and one matching record to `data/projects.json`. The record
 determines the title, categories, search keywords and cover. A project can be in more than one
-category and use a different cover in each homepage collection. Set `quickLinks` for the
-illustrated shortcuts and `featured` for the homepage rail. Use the optional highlights list to select up to three projects for a homepage category. Other categories use catalogue order.
+category and use a different cover in each homepage collection. The `featured` list selects
+prototype photos and films. The `assemblies` list selects the three homepage CAD views.
 
 Run `python scripts/build_catalog.py` from the repository root to update `catalog.html` and the
 generated part of `index.html`. Use `python scripts/build_catalog.py --check` to detect stale pages.
 Add the public case-study URL to `sitemap.xml` when publishing a new page. GitHub Pages serves the
 checked-in HTML, so it requires no build or JavaScript to display the project catalogue.
+
+## Interactive models
+
+Serve locally with `python -m http.server 8000 --bind 127.0.0.1`. Open
+`http://127.0.0.1:8000/catalog.html?category=interactive` to test the 3D filter.
+Append `#model-flex` to a viewer-enabled page for a direct link to the flexed exoskeleton.
+
+For a new public model, put a display-only GLB and matching transparent WebP preview
+in `assets/studio/`. Add the matching ID, project slug, camera direction and caption to
+`models.js`. Set the project’s `viewer` field to the ID. Include the studio stylesheet,
+module and a `data-model` link on the case study. The optional `extras.explode` vector
+on each GLB node is a local displacement for the exploded view. All files published here
+are downloadable, so keep private source assemblies and project archives outside the site.
+
+The local renderer bundle uses Three.js 0.180.0 with OrbitControls, GLTFLoader and
+MeshoptDecoder. To rebuild, install that release and esbuild 0.25.10 in a scratch
+directory, copy `scripts/studio-vendor.js` there and run
+`npx esbuild studio-vendor.js --bundle --format=esm --target=es2020 --minify --outfile=three.min.js`.
+Copy the output to `assets/studio/` and keep its third-party notices in `LICENSES.txt`.
 
 ## Contact
 

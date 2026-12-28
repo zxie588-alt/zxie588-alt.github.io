@@ -34,6 +34,17 @@
     </script>
   <link rel="stylesheet" href="assets/field/dec.css?v=1">
     <script defer src="assets/field/dec.js?v=1"></script>
+    <link rel="stylesheet" href="assets/studio/studio.css">
+    <script type="module" src="assets/studio/studio.js"></script>
+    <link rel="preload" href="assets/studio/flex.webp" as="image">
+    <script>
+      try {
+        if (!location.hash && !sessionStorage.getItem('rx-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('studio-enter');
+          sessionStorage.setItem('rx-intro','seen');
+        }
+      } catch {}
+    </script>
   </head>
   <body class="portfolio-home">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -53,304 +64,129 @@
     </header>
     <main id="main">
       <section aria-labelledby="home-title" class="rx-intro">
-<div class="rx-about"><p class="rx-label"><i></i> Mechanical engineering</p><h1 id="home-title">Ricardo Xie<span>.</span></h1>
-<p>I design mechanisms in Autodesk Fusion and SolidWorks, then 3D print, laser cut and assemble the parts. I’m completing my master’s at the University of Auckland and looking for graduate roles in New Zealand from mid-2027.</p>
-<div class="rx-ctas"><a class="rx-primary" href="catalog.html">View all 26 projects <span>↗</span></a><a class="rx-inline" href="#contact">Get in touch</a></div></div>
-<div class="rx-machine"><a aria-label="Explore the cable-driven knee and ankle prototype" class="rx-drawing" href="projects/wearable-knee-exoskeleton.html"><img alt="Side view of the cable-driven leg mechanism" decoding="async" height="705" src="assets/field/assembly.webp" width="1650"/></a>
-<div class="rx-details"><a href="projects/wearable-knee-exoskeleton.html">Knee &amp; ankle exoskeleton <span>↗</span></a><span>Assembly view</span></div></div></section>
+        <div class="rx-about">
+          <p class="rx-label"><i></i> Mechanical engineering</p>
+          <h1 id="home-title">Ricardo Xie<span>.</span></h1>
+          <p>I design mechanisms in Fusion and SolidWorks, then 3D print, laser cut and assemble them. I’m completing my master’s at the University of Auckland and looking for graduate roles in New Zealand from mid-2027.</p>
+          <div class="rx-ctas">
+            <a class="rx-primary" href="catalog.html">View all 26 projects <span>↗</span></a>
+            <a class="rx-inline" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="assembly">
+          <div class="assembly-field">
+            <svg class="draft" viewBox="0 0 640 416" fill="none" aria-hidden="true">
+              <g transform="translate(320,208) rotate(-19)">
+                <ellipse rx="301" ry="130" pathLength="100"/>
+                <ellipse rx="288" ry="119" stroke-dasharray="2 6"/>
+                <path d="M-310 0H310M0-151V151" stroke-dasharray="3 7"/>
+                <path d="M-301 -7v14M301 -7v14M-7 -130h14M-7 130h14" />
+                <circle cx="-301" cy="0" r="3"/><circle cx="301" cy="0" r="3"/>
+              </g>
+              <path d="M40 56h16m-8-8v16M584 56h16m-8-8v16M40 360h16m-8-8v16M584 360h16m-8-8v16"/>
+            </svg>
+            <a class="assembly-surface" data-model="flex" href="projects/wearable-knee-exoskeleton.html" aria-label="Explore the knee and ankle exoskeleton in 3D">
+              <img src="assets/studio/flex.webp" fetchpriority="high" draggable="false" alt="Flexed knee and ankle assembly with three drives and a cable-connected shoe">
+            </a>
+            <div class="assembly-hint" aria-hidden="true"><svg width="22" height="18" viewBox="0 0 24 20"><path d="M6 5a10 5 0 1 1-3 6M6 1v5H1M12 3v14"/></svg>Drag to rotate</div>
+          </div>
+          <div class="assembly-foot">
+            <a href="projects/wearable-knee-exoskeleton.html">Knee &amp; ankle exoskeleton ↗</a>
+            <a class="open-model" data-model="flex" href="projects/wearable-knee-exoskeleton.html"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>View in 3D</a>
+          </div>
+        </div>
+      </section>
 
       <!-- project-showcase:start -->
       <section class="section showcase" id="projects" aria-labelledby="project-heading">
         <div class="collection featured-collection" data-project-rail>
           <div class="collection-heading">
-            <h2 id="project-heading">Selected work</h2>
+            <h2 id="project-heading">Prototypes in action</h2>
             <div class="rail-controls" hidden>
               <button type="button" data-rail-step="-1" aria-controls="featured-track" aria-label="Previous featured projects"><span aria-hidden="true">‹</span></button>
               <button type="button" data-rail-step="1" aria-controls="featured-track" aria-label="Next featured projects"><span aria-hidden="true">›</span></button>
             </div>
           </div>
           <ul class="project-rail" id="featured-track" tabindex="0" aria-label="Featured project cards">
-          <li class="project-tile">
-            <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/field/team.webp" alt="Project team holding the knee and ankle prototypes at handover" width="1134" height="1512" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Mechanical design · Prototype handover</p>
-                <h3>Knee and ankle exoskeleton</h3>
-                <p>Three motor drives, a crossed four-bar knee and four cables that run to the shoe.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/gas-sensor.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/lab/air-case.webp" alt="CAD view of the sensor housing with a raised handle and two-piece case" width="1350" height="900" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Instrumentation</p>
-                <h3>Portable gas sensor array</h3>
-                <p>A pump draws air past eight sensors on a bench prototype. A three-part housing gives the portable design a handle and removable lid.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/underwater-squid.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/field/fins.webp" alt="Two fins opening on a white underwater prototype" width="960" height="540" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Underwater robotics · Video</p>
-                <h3>Squid-inspired swimmer</h3>
-                <p>I designed and assembled a twin-fin prototype, then put it in water to check the stroke.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/desktop-catapult.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/catapult/solidworks-v5.webp" alt="Native SolidWorks view of the desktop catapult" width="642" height="567" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Laser cutting and assembly</p>
-                <h3>Motorised Desktop Catapult</h3>
-                <p>I laser-cut all the wooden parts from one sheet of plywood, assembled the mechanism and checked the gear alignment.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/battery-monitor.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/lab/pack-housing.webp" alt="Black printed enclosure with a windowed lid and side vents" width="1240" height="1080" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Fusion · Electronics packaging</p>
-                <h3>6S battery monitor</h3>
-                <p>A printed enclosure gives access to six cells and a custom monitoring board for voltage, current and temperature checks.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/kirigami-knee-test-rig.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/field/rig.webp" alt="CAD model of a knee sensor fixture on parallel rails" width="850" height="563" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Fusion · Sensor acquisition</p>
-                <h3>Kirigami knee test rig</h3>
-                <p>Five knee angles, a sliding carriage and a two-channel logger for a flexible piezoelectric sensor and load cell.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/energy-harvesting-backpack.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/images/kineload-physical-platform-web.webp" alt="Prototype platform with guides, elastic suspension and generator" width="1200" height="1600" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">University of Auckland · Research prototype</p>
-                <h3>Energy-Harvesting Backpack</h3>
-                <p>Built and wired a suspended-load platform. The walking test averaged 55 mW at 4 km/h.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/bivalve-filter.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/lab/filter-rinse.webp" alt="Filter mesh, drive screw and rinse hose on the floating prototype" width="1104" height="622" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Aquatic robotics · Tank tests</p>
-                <h3>Bivalve-inspired water filter</h3>
-                <p>A radio-controlled platform carries a mesh filter. A camera tracks which plastic fragments stay on the mesh during rinsing.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/wheel-hub-encoder.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/field/hub-open.webp" alt="Exploded view of the wheel adapter, magnet and fixed sensor carrier" width="1440" height="960" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Mechanical design · Instrumentation</p>
-                <h3>Wheel hub encoder mount</h3>
-                <p>A five-claw adapter carries a magnet past a fixed AS5600 sensor without moving the board.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/nz-home-ventilation.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/cover_nz_ventilation_closeup-web.webp" alt="Three-dimensional heat-recovery ventilation layout" width="860" height="720" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Revit MEP · Building services</p>
-                <h3>NZ Home Ventilation with Heat Recovery</h3>
-                <p>Duct layout, pressure losses and heat recovery for a New Zealand home.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/jellyfish-mechanism.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/portfolio-jellyfish-iso.webp" alt="Eight-blade jellyfish assembly in SolidWorks" width="576" height="522" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Mechanism design</p>
-                <h3>Biomimetic Jellyfish Mechanism</h3>
-                <p>Tank footage of a flexible paddle prototype alongside the eight-blade SolidWorks revision.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/front-wing.html" class="project-tile-link">
-              <span class="project-art art-plot"><img src="assets/images/front_wing_03-web.webp" alt="Abaqus displacement plot for the composite front wing" width="1157" height="762" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Abaqus · Structural analysis</p>
-                <h3>Composite Front Wing FEA</h3>
-                <p>74% peak stress utilisation in the governing load case at a final wing mass of 1.17 kg.</p>
-              </div>
-            </a>
-          </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="assets/field/squid.mp4" data-film="squid" data-name="Squid-inspired swimmer" data-note="The two fins open and close in a short water test." data-project="projects/underwater-squid.html" aria-label="Play Squid-inspired swimmer">
+                <img src="assets/field/fins.webp" loading="lazy" decoding="async" alt="Twin-fin water test"><span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>
+              </a>
+              <h3><a href="projects/underwater-squid.html">Squid-inspired swimmer <span aria-hidden="true">↗</span></a></h3>
+              <p>Twin-fin water test</p>
+            </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="projects/wearable-knee-exoskeleton.html" aria-label="Read about Exoskeleton assembly">
+                <img src="assets/field/winding.webp" loading="lazy" decoding="async" alt="Fitting the cable drum">
+              </a>
+              <h3><a href="projects/wearable-knee-exoskeleton.html">Exoskeleton assembly <span aria-hidden="true">↗</span></a></h3>
+              <p>Fitting the cable drum</p>
+            </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="assets/lab/jellyfish-tank.mp4" data-film="jellyfish-tank" data-name="Robotic jellyfish" data-note="The flexible paddles open and close as the prototype moves through the tank." data-project="projects/jellyfish-mechanism.html" aria-label="Play Robotic jellyfish">
+                <img src="assets/lab/jellyfish-tank.webp" loading="lazy" decoding="async" alt="Paddle motion in the tank"><span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>
+              </a>
+              <h3><a href="projects/jellyfish-mechanism.html">Robotic jellyfish <span aria-hidden="true">↗</span></a></h3>
+              <p>Paddle motion in the tank</p>
+            </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="assets/lab/radio-control.mp4" data-film="radio-control" data-name="Bivalve-inspired filter" data-note="The transmitter controls the prototype on the bench." data-project="projects/bivalve-filter.html" aria-label="Play Bivalve-inspired filter">
+                <img src="assets/lab/radio-control.webp" loading="lazy" decoding="async" alt="Remote control on the bench"><span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>
+              </a>
+              <h3><a href="projects/bivalve-filter.html">Bivalve-inspired filter <span aria-hidden="true">↗</span></a></h3>
+              <p>Remote control on the bench</p>
+            </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="assets/lab/air-sampling.mp4" data-film="air-sampling" data-name="Portable gas sensor array" data-note="A pump draws air past eight sensors. The display shows the sampling cycle." data-project="projects/gas-sensor.html" aria-label="Play Portable gas sensor array">
+                <img src="assets/lab/air-sampling.webp" loading="lazy" decoding="async" alt="Sampling air on the bench"><span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>
+              </a>
+              <h3><a href="projects/gas-sensor.html">Portable gas sensor array <span aria-hidden="true">↗</span></a></h3>
+              <p>Sampling air on the bench</p>
+            </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="projects/energy-harvesting-backpack.html" aria-label="Read about Energy-harvesting backpack">
+                <img src="assets/images/backpack_worn_prototype.webp" loading="lazy" decoding="async" alt="Wearable prototype">
+              </a>
+              <h3><a href="projects/energy-harvesting-backpack.html">Energy-harvesting backpack <span aria-hidden="true">↗</span></a></h3>
+              <p>Wearable prototype</p>
+            </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="assets/lab/meter-check.mp4" data-film="meter-check" data-name="6S battery monitor" data-note="A multimeter checks the monitoring board in its enclosure." data-project="projects/battery-monitor.html" aria-label="Play 6S battery monitor">
+                <img src="assets/lab/meter-check.webp" loading="lazy" decoding="async" alt="Probing the circuit board"><span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>
+              </a>
+              <h3><a href="projects/battery-monitor.html">6S battery monitor <span aria-hidden="true">↗</span></a></h3>
+              <p>Probing the circuit board</p>
+            </li>
           </ul>
         </div>
 
-        <nav class="project-strip" aria-label="Quick links to projects">
-          <ul>
-          <li><a href="projects/wearable-knee-exoskeleton.html">
-            <span class="strip-image strip-photo"><img src="assets/field/team.webp" alt="" width="1134" height="1512" decoding="async"></span>
-            <span>Exoskeleton</span>
-          </a></li>
-          <li><a href="projects/underwater-squid.html">
-            <span class="strip-image strip-photo"><img src="assets/field/fins.webp" alt="" width="960" height="540" decoding="async"></span>
-            <span>Squid robot</span>
-          </a></li>
-          <li><a href="projects/kirigami-knee-test-rig.html">
-            <span class="strip-image strip-cad"><img src="assets/field/rig.webp" alt="" width="850" height="563" decoding="async"></span>
-            <span>Test rig</span>
-          </a></li>
-          <li><a href="projects/wheel-hub-encoder.html">
-            <span class="strip-image strip-cad"><img src="assets/field/hub-open.webp" alt="" width="1440" height="960" decoding="async"></span>
-            <span>Encoder</span>
-          </a></li>
-          <li><a href="projects/energy-harvesting-backpack.html">
-            <span class="strip-image strip-photo"><img src="assets/images/backpack_worn_prototype.webp" alt="" width="606" height="806" decoding="async"></span>
-            <span>Backpack</span>
-          </a></li>
-          <li><a href="projects/jellyfish-mechanism.html">
-            <span class="strip-image strip-cad"><img src="assets/images/portfolio-jellyfish-iso.webp" alt="" width="576" height="522" decoding="async"></span>
-            <span>Jellyfish</span>
-          </a></li>
-          <li><a href="projects/nz-home-ventilation.html">
-            <span class="strip-image strip-cad"><img src="assets/images/cover_nz_ventilation_closeup-web.webp" alt="" width="860" height="720" decoding="async"></span>
-            <span>Ventilation</span>
-          </a></li>
-          <li><a href="projects/front-wing.html">
-            <span class="strip-image strip-plot"><img src="assets/images/front_wing_03-web.webp" alt="" width="1157" height="762" decoding="async"></span>
-            <span>Front wing</span>
-          </a></li>
-          </ul>
-        </nav>
-
-        <nav class="showcase-jumps" aria-label="Project collections">
-          <a href="#work-lab">Lab projects</a>
-          <a href="#work-cad">CAD models</a>
-          <a href="#work-physical">Physical prototypes</a>
-          <a href="#work-simulation">Simulation and analysis</a>
-        </nav>
-
-        <section class="collection" id="work-lab" aria-labelledby="collection-lab">
+        <section class="collection assembly-gallery" id="work-cad" aria-labelledby="collection-cad">
           <div class="collection-heading">
-            <div><h3 id="collection-lab">Lab projects</h3><p>Hardware design, instrumentation and bench testing.</p></div>
-            <a class="collection-link" href="catalog.html?category=lab">View all lab projects <span>(9)</span></a>
+            <h2 id="collection-cad">3D assemblies</h2>
+            <a class="collection-link" href="catalog.html?category=interactive">All interactive projects ↗</a>
           </div>
           <ul class="project-tiles">
-          <li class="project-tile">
-            <a href="projects/battery-monitor.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/lab/pack-housing.webp" alt="Black printed enclosure with a windowed lid and side vents" width="1240" height="1080" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Fusion · Electronics packaging</p>
-                <h4>6S battery monitor</h4>
-                <p>A printed enclosure gives access to six cells and a custom monitoring board for voltage, current and temperature checks.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/bivalve-filter.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/lab/filter-rinse.webp" alt="Filter mesh, drive screw and rinse hose on the floating prototype" width="1104" height="622" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Aquatic robotics · Tank tests</p>
-                <h4>Bivalve-inspired water filter</h4>
-                <p>A radio-controlled platform carries a mesh filter. A camera tracks which plastic fragments stay on the mesh during rinsing.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/eeg-acquisition.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/lab/acquisition.webp" alt="Simplified top-side layout of the EEG board" width="1400" height="788" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">PCB layout · Signal acquisition</p>
-                <h4>Wireless EEG acquisition</h4>
-                <p>An LH001 front end, an ESP32 and a Python monitor connect signal acquisition to time-stamped task events.</p>
-              </div>
-            </a>
-          </li>
-          </ul>
-        </section>
-
-        <section class="collection" id="work-cad" aria-labelledby="collection-cad">
-          <div class="collection-heading">
-            <div><h3 id="collection-cad">CAD models</h3><p>Mechanical assemblies, product design and building systems.</p></div>
-            <a class="collection-link" href="catalog.html?category=cad">View all CAD models <span>(13)</span></a>
-          </div>
-          <ul class="project-tiles">
-          <li class="project-tile">
-            <a href="projects/gas-sensor.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/lab/air-case.webp" alt="CAD view of the sensor housing with a raised handle and two-piece case" width="1350" height="900" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Instrumentation</p>
-                <h4>Portable gas sensor array</h4>
-                <p>A pump draws air past eight sensors on a bench prototype. A three-part housing gives the portable design a handle and removable lid.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/wheel-hub-encoder.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/field/hub-open.webp" alt="Exploded view of the wheel adapter, magnet and fixed sensor carrier" width="1440" height="960" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Mechanical design · Instrumentation</p>
-                <h4>Wheel hub encoder mount</h4>
-                <p>A five-claw adapter carries a magnet past a fixed AS5600 sensor without moving the board.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/jellyfish-mechanism.html" class="project-tile-link">
-              <span class="project-art art-cad"><img src="assets/images/portfolio-jellyfish-iso.webp" alt="Eight-blade jellyfish assembly in SolidWorks" width="576" height="522" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Mechanism design</p>
-                <h4>Biomimetic Jellyfish Mechanism</h4>
-                <p>Tank footage of a flexible paddle prototype alongside the eight-blade SolidWorks revision.</p>
-              </div>
-            </a>
-          </li>
-          </ul>
-        </section>
-
-        <section class="collection" id="work-physical" aria-labelledby="collection-physical">
-          <div class="collection-heading">
-            <div><h3 id="collection-physical">Physical prototypes</h3><p>Built hardware, workshop demonstrations and measurements.</p></div>
-            <a class="collection-link" href="catalog.html?category=physical">View all physical prototypes <span>(10)</span></a>
-          </div>
-          <ul class="project-tiles">
-          <li class="project-tile">
-            <a href="projects/energy-harvesting-backpack.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/images/backpack_worn_prototype.webp" alt="Completed energy-harvesting backpack being worn" width="606" height="806" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">University of Auckland · Research prototype</p>
-                <h4>Energy-Harvesting Backpack</h4>
-                <p>Built and wired a suspended-load platform. The walking test averaged 55 mW at 4 km/h.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/desktop-catapult.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/catapult/prototype.webp" alt="Close-up photograph of the assembled plywood prototype" width="880" height="836" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">SolidWorks · Laser cutting and assembly</p>
-                <h4>Motorised Desktop Catapult</h4>
-                <p>I laser-cut all the wooden parts from one sheet of plywood, assembled the mechanism and checked the gear alignment.</p>
-              </div>
-            </a>
-          </li>
-          <li class="project-tile">
-            <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
-              <span class="project-art art-photo"><img src="assets/field/team.webp" alt="Project team holding the knee and ankle prototypes at handover" width="1134" height="1512" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">Mechanical design · Prototype handover</p>
-                <h4>Knee and ankle exoskeleton</h4>
-                <p>Three motor drives, a crossed four-bar knee and four cables that run to the shoe.</p>
-              </div>
-            </a>
-          </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="projects/wearable-knee-exoskeleton.html" data-model="straight" aria-label="View in 3D Knee &amp; ankle exoskeleton">
+                <img src="assets/studio/straight.webp" loading="lazy" decoding="async" alt="Three drives and a crossed four-bar linkage"><span class="media-tag"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</span>
+              </a>
+              <h3><a href="projects/wearable-knee-exoskeleton.html">Knee &amp; ankle exoskeleton <span aria-hidden="true">↗</span></a></h3>
+              <p>Three drives and a crossed four-bar linkage</p>
+            </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="projects/kirigami-knee-test-rig.html" data-model="rig" aria-label="View in 3D Kirigami knee test rig">
+                <img src="assets/studio/rig.webp" loading="lazy" decoding="async" alt="Sliding carriage and adjustable pivot · R04"><span class="media-tag"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</span>
+              </a>
+              <h3><a href="projects/kirigami-knee-test-rig.html">Kirigami knee test rig <span aria-hidden="true">↗</span></a></h3>
+              <p>Sliding carriage and adjustable pivot · R04</p>
+            </li>
+            <li class="project-tile media-tile">
+              <a class="media-cover" href="projects/nz-home-ventilation.html" data-model="kit" aria-label="View in 3D Ventilation test duct">
+                <img src="assets/studio/kit.webp" loading="lazy" decoding="async" alt="Fan, sensor pod and flow straightener"><span class="media-tag"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</span>
+              </a>
+              <h3><a href="projects/nz-home-ventilation.html">Ventilation test duct <span aria-hidden="true">↗</span></a></h3>
+              <p>Fan, sensor pod and flow straightener</p>
+            </li>
           </ul>
         </section>
 
@@ -423,11 +259,11 @@
             <ul>
               <li>Parts and assemblies in Autodesk Fusion and SolidWorks</li>
               <li>3D printing and fit checks for bearing mounts and cable guides</li>
-              <li>Laser cutting and assembly of a desktop catapult from one sheet of plywood</li>
+              <li>Laser-cut plywood mechanisms and single-sheet layouts</li>
               <li>Gear alignment, clearance checks and mechanical troubleshooting</li>
             </ul>
             <div class="actions">
-              <a class="button" href="projects/desktop-catapult.html">See the catapult build</a>
+              <a class="button" href="projects/wearable-knee-exoskeleton.html">See the exoskeleton build</a>
             </div>
           </article>
 

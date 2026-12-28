@@ -1,0 +1,254 @@
+import {models} from './models.js';
+
+const asset = name => new URL(name,import.meta.url).href;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const hero = document.querySelector('.assembly-surface');
+const modal = document.createElement('dialog');
+modal.className = 'studio-modal';
+modal.setAttribute('aria-labelledby','studio-title');
+const icons={
+ close:'M5 5l14 14M19 5L5 19', reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+ plus:'M12 5v14M5 12h14',minus:'M5 12h14',spin:'M20 15a10 5 0 1 1 1-6M21 4v6h-6M12 4v16',
+ expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+ layers:'M3 7l9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4'
+};
+function tool(name,label,showLabel=false){
+  return `<button type="button" data-tool="${name}" aria-label="${label}" title="${label}">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${icons[name]}"/></svg>${showLabel?'<span>'+label+'</span>':''}</button>`;
+}
+modal.innerHTML=`<div class="studio-window">
+  <header><h2 id="studio-title"></h2><div class="studio-tools">${tool('expand','Full screen')}${tool('close','Close')}</div></header>
+  <div class="studio-area">
+    <div class="studio-screen" tabindex="0" role="group" aria-describedby="studio-hint"></div>
+    <div class="studio-status" role="status"></div>
+    <div class="studio-focus" role="group" aria-label="Assembly details" hidden>
+      <button type="button">Full leg</button><button type="button">Knee linkage</button><button type="button">Ankle drives</button>
+    </div>
+    <div class="studio-bar">
+      <div class="studio-variants"></div>
+      <div class="studio-tools">${tool('layers','Explode',true)}${tool('spin','Auto-rotate')}${tool('minus','Zoom out')}${tool('plus','Zoom in')}${tool('reset','Reset view')}</div>
+    </div>
+  </div>
+  <footer><div><p class="studio-note"></p><p id="studio-hint">Drag to rotate · Scroll or pinch to zoom · Right-drag to pan · Arrow keys to orbit</p></div>
+    <a class="studio-case">View project ↗</a>
+  </footer>
+</div>`;
+document.body.append(modal);
+const find = selector=>modal.querySelector(selector);
+const screen = find('.studio-screen'), status = find('.studio-status');
+const bar=find('.studio-bar'), variants=find('.studio-variants');
+const focusBar=find('.studio-focus');
+if(matchMedia('(pointer: coarse)').matches)
+  find('#studio-hint').textContent='Drag to rotate · Pinch to zoom · Use two fingers to pan';
+const button=name=>find('[data-tool="'+name+'"]');
+const press=(name,value)=>button(name).setAttribute('aria-pressed',String(value));
+const pressed=name=>button(name).getAttribute('aria-pressed')==='true';
+const clips=new Map([...document.querySelectorAll('[data-film]')].map(a=>[a.dataset.film,a]));
+let engine,loading,active,version=0,origin,entering=false;
+let spinning=false;
+async function getScene(){
+  if(!loading) loading=import('./scene.js').then(m=>m.createScene()).catch(e=>{loading=null;throw e});
+  engine=await loading;
+  return engine;
+}
+function spin(on){
+  spinning=on;
+  press('spin',on);
+  engine?.spin(on);
+}
+function stopSpin(){ if(spinning) spin(false); }
+function setFull(value){
+  modal.classList.toggle('studio-full',value);
+  press('expand',value);
+}
+function clear(){
+  ++version;active=null;spin(false);
+  focusBar.hidden=true;
+  engine?.detach();
+  const video=screen.querySelector('video');
+  if(video){video.pause();video.removeAttribute('src');video.load();}
+  screen.replaceChildren();variants.replaceChildren();
+  status.textContent='';bar.hidden=true;
+  modal.classList.remove('is-flat','is-video');
+}
+function still(id){
+  const img=new Image();
+  img.alt=models[id].title;img.src=asset(id+'.webp');
+  screen.replaceChildren(img);
+}
+function reset(){
+  spin(false);setLayers(false);detail(0);engine.reset();
+}
+function detail(index){
+  [...focusBar.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  const notes=[models[active].note,
+    'The crossed four-bar linkage guides the knee as it bends. Rotate the view to see the pivots on both sides.',
+    'Two geared drives wind and release the four cables that run to the shoe.'];
+  find('.studio-note').textContent=notes[index];
+}
+[...focusBar.children].forEach((b,i)=>b.onclick=()=>{
+  stopSpin();detail(i);engine.focus(i);
+});
+function setLayers(open){
+  press('layers',open);
+  const label=open?'Assemble':'Explode';
+  const b=button('layers');
+  b.querySelector('span').textContent=label;
+  b.title=label;b.setAttribute('aria-label',label);
+}
+function changeModel(id){
+  if(id===active) return;
+  const newHash='#model-'+id;
+  if(modal.open){
+    history.replaceState(history.state,'',newHash);
+    showModel(id);
+  }
+}
+async function showModel(id){
+  clear();active=id;
+  const key=version, m=models[id];
+  find('h2').textContent=m.title;
+  find('.studio-note').textContent=m.note;
+  find('.studio-case').href=asset('../../projects/'+m.project+'.html');
+  screen.setAttribute('aria-label',m.title+' in 3D');
+  for(const [key,label] of Object.entries(m.variants||{})){
+    const item=document.createElement('button');item.type='button';item.textContent=label;
+    item.setAttribute('aria-pressed',String(id===key));
+    item.onclick=()=>changeModel(key);variants.append(item);
+  }
+  button('layers').hidden=!m.explode;setLayers(false);
+  status.textContent='Loading 3D model…';still(id);
+  screen.focus({preventScroll:true});
+  try{
+    const viewer=await getScene();
+    if(key!==version) return;
+    if(!await viewer.show(screen,m) || key!==version) return;
+    screen.querySelector('img')?.remove();status.textContent='';bar.hidden=false;
+    if(m.details){focusBar.hidden=false;detail(0);}
+  }catch{
+    if(key!==version) return;
+    engine?.detach();still(id);
+    modal.classList.add('is-flat');
+    status.textContent='3D unavailable · Showing a still view';
+    screen.setAttribute('aria-label',m.title+' preview');
+    bar.hidden=!m.variants;
+  }
+}
+function showFilm(source){
+  clear();modal.classList.add('is-video');
+  find('h2').textContent=source.dataset.name;
+  find('.studio-note').textContent=source.dataset.note;
+  find('.studio-case').href=source.dataset.project;
+  screen.setAttribute('aria-label',source.dataset.name+' demonstration');
+  const video=document.createElement('video');
+  video.controls=true;video.playsInline=true;video.muted=true;
+  video.setAttribute('aria-label',source.dataset.note);
+  video.poster=source.querySelector('img').src;
+  video.src=source.href;
+  screen.append(video);video.focus({preventScroll:true});
+  video.play().catch(()=>{});
+}
+function close(){
+  if(!modal.open)return;
+  if(history.state?.rxViewer)history.back();
+  else{
+    history.replaceState(history.state,'',location.pathname+location.search);
+    sync();
+  }
+}
+function sync(){
+  const id=location.hash.slice(7);
+  const isModel=location.hash.startsWith('#model-') && Object.hasOwn(models,id);
+  const film=location.hash.startsWith('#film-') && clips.get(location.hash.slice(6));
+  if(!film && !isModel){
+    if(modal.open) {
+      clear();modal.close();document.documentElement.classList.remove('studio-open');
+      origin?.focus({preventScroll:true});origin=null;cover(false);
+    }
+    return;
+  }
+  if(!modal.open){
+    document.documentElement.classList.add('studio-open');
+    setFull(false);modal.showModal();hero?.classList.remove('is-live');
+  }
+  if(film)showFilm(film);
+  else showModel(id);
+}
+function open(hash,source){
+  origin=source;
+  history.pushState({rxViewer:true},'',hash);
+  sync();
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-model],[data-film]');
+  if(!a || e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.button!==0) return;
+  e.preventDefault();
+  open(a.dataset.model?'#model-'+a.dataset.model:'#film-'+a.dataset.film,a);
+});
+window.addEventListener('hashchange',sync);
+modal.addEventListener('cancel',e=>{e.preventDefault();close();});
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+button('close').onclick=close;
+button('expand').onclick=()=>setFull(!pressed('expand'));
+button('minus').onclick=()=>engine.zoom(.8);
+button('plus').onclick=()=>engine.zoom(1.25);
+button('reset').onclick=reset;
+button('spin').onclick=()=>spin(!spinning);
+button('layers').onclick=()=>{
+  stopSpin();
+  const next=!pressed('layers');setLayers(next);
+  engine.explode(next);
+};
+screen.addEventListener('pointerdown',stopSpin);
+screen.addEventListener('wheel',stopSpin,{passive:true});
+screen.addEventListener('keydown',e=>{
+  if(!active || bar.hidden || modal.classList.contains('is-flat'))return;
+  const keys={ArrowLeft:()=>engine.rotate(-.15),ArrowRight:()=>engine.rotate(.15),
+    ArrowDown:()=>engine.rotate(0,.15),ArrowUp:()=>engine.rotate(0,-.15),
+    '+':()=>engine.zoom(1.25),'=':()=>engine.zoom(1.25),'-':()=>engine.zoom(.8),Home:reset};
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();stopSpin();keys[e.key]();}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpin();});
+
+async function cover(animate){
+  if(!hero || modal.open || navigator.connection?.saveData)return;
+  const key=version;
+  try{
+    const viewer=await getScene();
+    if(key!==version || modal.open) return;
+    const motion=animate && document.documentElement.classList.contains('studio-enter') && !reduce.matches && !document.hidden && !location.hash && performance.now()<3200;
+    if(await viewer.show(hero,models.flex,true,motion)){
+      hero.classList.add('is-live');entering=motion;
+    }
+  }catch{hero.classList.remove('is-live');}
+}
+if(hero){
+  let drag, moved=false;
+  hero.addEventListener('pointerdown',e=>{
+    if(e.button!==0 || !hero.classList.contains('is-live'))return;
+    engine.stop();drag={x:e.clientX,y:e.clientY};moved=false;
+    hero.setPointerCapture(e.pointerId);
+  });
+  hero.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const dx=drag.x-e.clientX, dy=drag.y-e.clientY;
+    if(!moved && Math.hypot(dx,dy)<5)return;
+    moved=true;drag={x:e.clientX,y:e.clientY};
+    engine.rotate(dx*.011,dy*.011);
+  });
+  hero.addEventListener('lostpointercapture',()=>{drag=null});
+  hero.addEventListener('click',e=>{
+    if(moved && e.detail){e.preventDefault();e.stopPropagation();}moved=false;
+  });
+  hero.addEventListener('dragstart',e=>e.preventDefault());
+  const skip=()=>{
+    document.documentElement.classList.remove('studio-enter');
+    if(entering && !modal.open && hero.classList.contains('is-live'))engine.stop();
+    entering=false;
+  };
+  document.addEventListener('keydown',skip,{once:true});
+  document.addEventListener('pointerdown',skip,{once:true});
+  document.addEventListener('wheel',skip,{once:true,passive:true});
+}
+sync();
+cover(document.documentElement.classList.contains('studio-enter'));

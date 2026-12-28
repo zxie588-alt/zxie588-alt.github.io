@@ -3,35 +3,17 @@
     {
       "id": "lab",
       "title": "Lab projects",
-      "description": "Hardware design, instrumentation and bench testing.",
-      "home": true,
-      "highlights": [
-        "battery-monitor",
-        "bivalve-filter",
-        "eeg-acquisition"
-      ]
+      "description": "Hardware design, instrumentation and bench testing."
     },
     {
       "id": "cad",
       "title": "CAD models",
-      "description": "Mechanical assemblies, product design and building systems.",
-      "home": true,
-      "highlights": [
-        "gas-sensor",
-        "wheel-hub-encoder",
-        "jellyfish-mechanism"
-      ]
+      "description": "Mechanical assemblies, product design and building systems."
     },
     {
       "id": "physical",
       "title": "Physical prototypes",
-      "description": "Built hardware, workshop demonstrations and measurements.",
-      "home": true,
-      "highlights": [
-        "energy-harvesting-backpack",
-        "desktop-catapult",
-        "wearable-knee-exoskeleton"
-      ]
+      "description": "Built hardware, workshop demonstrations and measurements."
     },
     {
       "id": "simulation",
@@ -53,53 +35,59 @@
       "title": "Community and training"
     }
   ],
-  "quickLinks": [
-    {
-      "id": "wearable-knee-exoskeleton",
-      "label": "Exoskeleton"
-    },
+  "featured": [
     {
       "id": "underwater-squid",
-      "label": "Squid robot"
+      "title": "Squid-inspired swimmer",
+      "caption": "Twin-fin water test",
+      "image": "field/fins",
+      "film": "field/squid",
+      "note": "The two fins open and close in a short water test."
     },
     {
-      "id": "kirigami-knee-test-rig",
-      "label": "Test rig"
-    },
-    {
-      "id": "wheel-hub-encoder",
-      "label": "Encoder"
-    },
-    {
-      "id": "energy-harvesting-backpack",
-      "label": "Backpack"
+      "id": "wearable-knee-exoskeleton",
+      "title": "Exoskeleton assembly",
+      "caption": "Fitting the cable drum",
+      "image": "field/winding"
     },
     {
       "id": "jellyfish-mechanism",
-      "label": "Jellyfish"
+      "title": "Robotic jellyfish",
+      "caption": "Paddle motion in the tank",
+      "image": "lab/jellyfish-tank",
+      "film": "lab/jellyfish-tank",
+      "note": "The flexible paddles open and close as the prototype moves through the tank."
     },
     {
-      "id": "nz-home-ventilation",
-      "label": "Ventilation"
+      "id": "bivalve-filter",
+      "title": "Bivalve-inspired filter",
+      "caption": "Remote control on the bench",
+      "image": "lab/radio-control",
+      "film": "lab/radio-control",
+      "note": "The transmitter controls the prototype on the bench."
     },
     {
-      "id": "front-wing",
-      "label": "Front wing"
+      "id": "gas-sensor",
+      "title": "Portable gas sensor array",
+      "caption": "Sampling air on the bench",
+      "image": "lab/air-sampling",
+      "film": "lab/air-sampling",
+      "note": "A pump draws air past eight sensors. The display shows the sampling cycle."
+    },
+    {
+      "id": "energy-harvesting-backpack",
+      "title": "Energy-harvesting backpack",
+      "caption": "Wearable prototype",
+      "image": "images/backpack_worn_prototype"
+    },
+    {
+      "id": "battery-monitor",
+      "title": "6S battery monitor",
+      "caption": "Probing the circuit board",
+      "image": "lab/meter-check",
+      "film": "lab/meter-check",
+      "note": "A multimeter checks the monitoring board in its enclosure."
     }
-  ],
-  "featured": [
-    "wearable-knee-exoskeleton",
-    "gas-sensor",
-    "underwater-squid",
-    "desktop-catapult",
-    "battery-monitor",
-    "kirigami-knee-test-rig",
-    "energy-harvesting-backpack",
-    "bivalve-filter",
-    "wheel-hub-encoder",
-    "nz-home-ventilation",
-    "jellyfish-mechanism",
-    "front-wing"
   ],
   "projects": [
     {
@@ -161,7 +149,8 @@
           "fit": "cad",
           "alt": "Original and reinforced cable stops"
         }
-      }
+      },
+      "viewer": "flex"
     },
     {
       "id": "underwater-squid",
@@ -307,7 +296,8 @@
         900
       ],
       "fit": "cad",
-      "alt": "CAD view of the sensor housing with a raised handle and two-piece case"
+      "alt": "CAD view of the sensor housing with a raised handle and two-piece case",
+      "viewer": "sensor"
     },
     {
       "id": "kirigami-knee-test-rig",
@@ -358,7 +348,8 @@
         563
       ],
       "fit": "cad",
-      "alt": "CAD model of a knee sensor fixture on parallel rails"
+      "alt": "CAD model of a knee sensor fixture on parallel rails",
+      "viewer": "rig"
     },
     {
       "id": "energy-harvesting-backpack",
@@ -425,7 +416,8 @@
         960
       ],
       "fit": "cad",
-      "alt": "Exploded view of the wheel adapter, magnet and fixed sensor carrier"
+      "alt": "Exploded view of the wheel adapter, magnet and fixed sensor carrier",
+      "viewer": "hub"
     },
     {
       "id": "nz-home-ventilation",
@@ -451,7 +443,8 @@
         "Revit MEP",
         "通风",
         "暖通"
-      ]
+      ],
+      "viewer": "ventilation"
     },
     {
       "id": "terrain-mapping",
@@ -932,6 +925,26 @@
         "摄影",
         "媒体"
       ]
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "wearable-knee-exoskeleton",
+      "model": "straight",
+      "title": "Knee & ankle exoskeleton",
+      "caption": "Three drives and a crossed four-bar linkage"
+    },
+    {
+      "id": "kirigami-knee-test-rig",
+      "model": "rig",
+      "title": "Kirigami knee test rig",
+      "caption": "Sliding carriage and adjustable pivot · R04"
+    },
+    {
+      "id": "nz-home-ventilation",
+      "model": "kit",
+      "title": "Ventilation test duct",
+      "caption": "Fan, sensor pod and flow straightener"
     }
   ]
 }

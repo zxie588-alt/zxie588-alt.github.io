@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
+    <link rel="stylesheet" href="assets/studio/studio.css">
+    <script type="module" src="assets/studio/studio.js"></script>
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -45,6 +47,7 @@
         </form>
         <div class="catalog-filters" role="group" aria-label="Filter projects by category">
           <button type="button" data-category="all" aria-pressed="true">All projects</button>
+          <button type="button" data-category="interactive" aria-pressed="false">Interactive 3D</button>
           <button type="button" data-category="lab" aria-pressed="false">Lab projects</button>
           <button type="button" data-category="cad" aria-pressed="false">CAD models</button>
           <button type="button" data-category="physical" aria-pressed="false">Physical prototypes</button>
@@ -57,7 +60,7 @@
       <p class="catalog-count" role="status" id="catalog-count">26 projects</p>
       <div class="catalog-empty" hidden><h2>No projects found</h2><p>Try a shorter search or choose a different category.</p></div>
       <ul class="project-tiles catalog-results" aria-label="Projects" aria-describedby="catalog-count">
-          <li class="project-tile" data-categories="cad physical simulation" data-keywords="knee wearable ankle cable Bowden gear drive Fusion FEA rehabilitation 仿真 膝 踝 外骨骼 绳驱 机构 复健 3D printing assembly 3D打印 装配">
+          <li class="project-tile" data-categories="cad physical simulation interactive" data-keywords="knee wearable ankle cable Bowden gear drive Fusion FEA rehabilitation 仿真 膝 踝 外骨骼 绳驱 机构 复健 3D printing assembly 3D打印 装配 interactive 3D">
             <a href="projects/wearable-knee-exoskeleton.html" class="project-tile-link">
               <span class="project-art art-photo"><img src="assets/field/team.webp" alt="Project team holding the knee and ankle prototypes at handover" width="1134" height="1512" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
@@ -65,7 +68,7 @@
                 <h3>Knee and ankle exoskeleton</h3>
                 <p>Three motor drives, a crossed four-bar knee and four cables that run to the shoe.</p>
               </div>
-            </a>
+            </a><a class="media-tag catalog-3d" data-model="flex" href="projects/wearable-knee-exoskeleton.html" aria-label="View Knee and ankle exoskeleton in 3D"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</a>
             <template data-cover-for="cad"><span class="project-art art-cad"><img src="assets/field/assembly.webp" alt="Extended left leg CAD assembly" width="1650" height="705" loading="lazy" decoding="async"></span></template>
             <template data-cover-for="simulation"><span class="project-art art-cad"><img src="assets/field/bridge.webp" alt="Original and reinforced cable stops" width="1650" height="738" loading="lazy" decoding="async"></span></template>
           </li>
@@ -99,7 +102,7 @@
               </div>
             </a>
           </li>
-          <li class="project-tile" data-categories="cad physical systems lab" data-keywords="pump air sampling gas sensor enclosure electronic nose OLED SD card SolidWorks 气泵 气味 电子鼻 气体检测 外壳">
+          <li class="project-tile" data-categories="cad physical systems lab interactive" data-keywords="pump air sampling gas sensor enclosure electronic nose OLED SD card SolidWorks 气泵 气味 电子鼻 气体检测 外壳 interactive 3D">
             <a href="projects/gas-sensor.html" class="project-tile-link">
               <span class="project-art art-cad"><img src="assets/lab/air-case.webp" alt="CAD view of the sensor housing with a raised handle and two-piece case" width="1350" height="900" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
@@ -107,9 +110,9 @@
                 <h3>Portable gas sensor array</h3>
                 <p>A pump draws air past eight sensors on a bench prototype. A three-part housing gives the portable design a handle and removable lid.</p>
               </div>
-            </a>
+            </a><a class="media-tag catalog-3d" data-model="sensor" href="projects/gas-sensor.html" aria-label="View Portable gas sensor array in 3D"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</a>
           </li>
-          <li class="project-tile" data-categories="cad lab systems" data-keywords="PVDF knee rig jig kirigami sensor spring Fusion 360 R05K 传感 台架 膝 剪纸 夹具 3D printing assembly 3D打印 装配 load cell force HX711 acquisition ESP32 CSV pyqtgraph 采集 载荷 传感器 剪纸">
+          <li class="project-tile" data-categories="cad lab systems interactive" data-keywords="PVDF knee rig jig kirigami sensor spring Fusion 360 R05K 传感 台架 膝 剪纸 夹具 3D printing assembly 3D打印 装配 load cell force HX711 acquisition ESP32 CSV pyqtgraph 采集 载荷 传感器 剪纸 interactive 3D">
             <a href="projects/kirigami-knee-test-rig.html" class="project-tile-link">
               <span class="project-art art-cad"><img src="assets/field/rig.webp" alt="CAD model of a knee sensor fixture on parallel rails" width="850" height="563" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
@@ -117,7 +120,7 @@
                 <h3>Kirigami knee test rig</h3>
                 <p>Five knee angles, a sliding carriage and a two-channel logger for a flexible piezoelectric sensor and load cell.</p>
               </div>
-            </a>
+            </a><a class="media-tag catalog-3d" data-model="rig" href="projects/kirigami-knee-test-rig.html" aria-label="View Kirigami knee test rig in 3D"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</a>
           </li>
           <li class="project-tile" data-categories="physical" data-keywords="SolidWorks generator power testing prototyping 发电 背包 3D printing assembly 3D打印 装配">
             <a href="projects/energy-harvesting-backpack.html" class="project-tile-link">
@@ -129,7 +132,7 @@
               </div>
             </a>
           </li>
-          <li class="project-tile" data-categories="cad systems" data-keywords="AS5600 instrumentation magnetic encoder magnet M3 wheel 轮心 磁铁 编码器 支架">
+          <li class="project-tile" data-categories="cad systems interactive" data-keywords="AS5600 instrumentation magnetic encoder magnet M3 wheel 轮心 磁铁 编码器 支架 interactive 3D">
             <a href="projects/wheel-hub-encoder.html" class="project-tile-link">
               <span class="project-art art-cad"><img src="assets/field/hub-open.webp" alt="Exploded view of the wheel adapter, magnet and fixed sensor carrier" width="1440" height="960" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
@@ -137,9 +140,9 @@
                 <h3>Wheel hub encoder mount</h3>
                 <p>A five-claw adapter carries a magnet past a fixed AS5600 sensor without moving the board.</p>
               </div>
-            </a>
+            </a><a class="media-tag catalog-3d" data-model="hub" href="projects/wheel-hub-encoder.html" aria-label="View Wheel hub encoder mount in 3D"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</a>
           </li>
-          <li class="project-tile" data-categories="cad systems" data-keywords="HVAC MVHR SolidWorks airflow Revit MEP 通风 暖通">
+          <li class="project-tile" data-categories="cad systems interactive" data-keywords="HVAC MVHR SolidWorks airflow Revit MEP 通风 暖通 interactive 3D">
             <a href="projects/nz-home-ventilation.html" class="project-tile-link">
               <span class="project-art art-cad"><img src="assets/images/cover_nz_ventilation_closeup-web.webp" alt="Three-dimensional heat-recovery ventilation layout" width="860" height="720" loading="lazy" decoding="async"></span>
               <div class="project-tile-text">
@@ -147,7 +150,7 @@
                 <h3>NZ Home Ventilation with Heat Recovery</h3>
                 <p>Duct layout, pressure losses and heat recovery for a New Zealand home.</p>
               </div>
-            </a>
+            </a><a class="media-tag catalog-3d" data-model="ventilation" href="projects/nz-home-ventilation.html" aria-label="View NZ Home Ventilation with Heat Recovery in 3D"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</a>
           </li>
           <li class="project-tile" data-categories="simulation systems physical lab" data-keywords="snow model avalanche point cloud mmWave LiDAR MATLAB Python radar scan 地形 点云 雪山 雪崩 雷达 毫米波 激光雷达">
             <a href="projects/terrain-mapping.html" class="project-tile-link">

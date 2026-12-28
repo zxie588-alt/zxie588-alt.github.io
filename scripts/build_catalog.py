@@ -28,12 +28,35 @@ def image(project, category=None, featured=False):
             'loading="lazy" decoding="async"></span>')
 
 
-def quick_link(project, label):
-    width, height = project['size']
-    return f'''          <li><a href="projects/{escape(project['id'])}.html">
-            <span class="strip-image strip-{escape(project['fit'])}"><img src="{escape(project['image'])}" alt="" width="{width}" height="{height}" decoding="async"></span>
-            <span>{escape(label)}</span>
-          </a></li>'''
+CUBE = '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>'
+
+
+def showcase_tile(item):
+    title = escape(item['title'])
+    caption = escape(item['caption'])
+    url = f'projects/{escape(item["id"])}.html'
+    target = f'href="{url}"'
+    badge = ''
+    if 'film' in item:
+        film = escape(item['film'])
+        target = (f'href="assets/{film}.mp4" data-film="{film.split("/")[-1]}" '
+                  f'data-name="{title}" data-note="{escape(item["note"])}" data-project="{url}"')
+        badge = '<span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>'
+    if 'model' in item:
+        model = escape(item['model'])
+        cover = f'assets/studio/{model}.webp'
+        target += f' data-model="{model}"'
+        badge = f'<span class="media-tag">{CUBE}3D</span>'
+    else:
+        cover = f'assets/{escape(item["image"])}.webp'
+    action = 'Play' if 'film' in item else 'View in 3D' if 'model' in item else 'Read about'
+    return f"""            <li class="project-tile media-tile">
+              <a class="media-cover" {target} aria-label="{action} {title}">
+                <img src="{cover}" loading="lazy" decoding="async" alt="{caption}">{badge}
+              </a>
+              <h3><a href="{url}">{title} <span aria-hidden="true">↗</span></a></h3>
+              <p>{caption}</p>
+            </li>"""
 
 
 def project_card(project, *, heading='h3', category=None, featured=False, catalog=False):
@@ -43,9 +66,13 @@ def project_card(project, *, heading='h3', category=None, featured=False, catalo
     url = f'projects/{escape(project["id"])}.html'
     attributes = ''
     variants = ''
+    viewer = ''
+    if catalog and 'viewer' in project:
+        viewer = (f'<a class="media-tag catalog-3d" data-model="{escape(project["viewer"])}" href="{url}" '
+                  f'aria-label="View {title} in 3D">{CUBE}3D</a>')
     if catalog:
-        groups = ' '.join(project['categories'])
-        keywords = ' '.join(project.get('keywords', []))
+        groups = ' '.join(project['categories']) + (' interactive' if viewer else '')
+        keywords = ' '.join(project.get('keywords', [])) + (' interactive 3D' if viewer else '')
         attributes = f' data-categories="{escape(groups)}" data-keywords="{escape(keywords)}"'
         variants = ''.join(f'\n            <template data-cover-for="{escape(group)}">{image(project, category=group)}</template>'
                            for group in project.get('categoryImages', {}))
@@ -57,7 +84,7 @@ def project_card(project, *, heading='h3', category=None, featured=False, catalo
                 <{heading}>{title}</{heading}>
                 <p>{summary}</p>
               </div>
-            </a>{variants}
+            </a>{viewer}{variants}
           </li>'''
 
 
@@ -80,14 +107,13 @@ def home_showcase(data):
           <ul class="project-tiles">\n{cards}\n          </ul>
         </section>''')
 
-    jumps = '\n'.join(f'          <a href="#work-{c["id"]}">{escape(c["title"])}</a>' for c in home_categories)
-    quick_links = '\n'.join(quick_link(index[item['id']], item['label']) for item in data['quickLinks'])
-    cards = '\n'.join(project_card(index[item], heading='h3', featured=True) for item in data['featured'])
+    cards = '\n'.join(showcase_tile(item) for item in data['featured'])
+    assemblies = '\n'.join(showcase_tile(item) for item in data['assemblies'])
     collections = '\n\n'.join(contents)
     return f'''      <section class="section showcase" id="projects" aria-labelledby="project-heading">
         <div class="collection featured-collection" data-project-rail>
           <div class="collection-heading">
-            <h2 id="project-heading">Selected work</h2>
+            <h2 id="project-heading">Prototypes in action</h2>
             <div class="rail-controls" hidden>
               <button type="button" data-rail-step="-1" aria-controls="featured-track" aria-label="Previous featured projects"><span aria-hidden="true">‹</span></button>
               <button type="button" data-rail-step="1" aria-controls="featured-track" aria-label="Next featured projects"><span aria-hidden="true">›</span></button>
@@ -98,15 +124,15 @@ def home_showcase(data):
           </ul>
         </div>
 
-        <nav class="project-strip" aria-label="Quick links to projects">
-          <ul>
-{quick_links}
+        <section class="collection assembly-gallery" id="work-cad" aria-labelledby="collection-cad">
+          <div class="collection-heading">
+            <h2 id="collection-cad">3D assemblies</h2>
+            <a class="collection-link" href="catalog.html?category=interactive">All interactive projects ↗</a>
+          </div>
+          <ul class="project-tiles">
+{assemblies}
           </ul>
-        </nav>
-
-        <nav class="showcase-jumps" aria-label="Project collections">
-{jumps}
-        </nav>
+        </section>
 
 {collections}
 
@@ -122,6 +148,7 @@ def catalog_page(data, home):
         navigation = navigation.replace(f'href="#{section}"', f'href="index.html#{section}"')
     footer = home[home.index('    <footer class="footer'):home.index('  </body>')]
     categories = ['          <button type="button" data-category="all" aria-pressed="true">All projects</button>']
+    categories.append('          <button type="button" data-category="interactive" aria-pressed="false">Interactive 3D</button>')
     for c in data['categories']:
         categories.append(f'          <button type="button" data-category="{escape(c["id"])}" aria-pressed="false">{escape(c["title"])}</button>')
     controls = '\n'.join(categories)
@@ -141,6 +168,8 @@ def catalog_page(data, home):
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
+    <link rel="stylesheet" href="assets/studio/studio.css">
+    <script type="module" src="assets/studio/studio.js"></script>
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -181,11 +210,16 @@ def validate(data):
     pages = {p.stem for p in (ROOT / 'projects').glob('*.html')}
     if len(by_id) != len(projects) or set(by_id) != pages:
         raise ValueError(f'One record per project page is required. Unmatched: {set(by_id) ^ pages}')
-    if not set(data['featured']) <= by_id.keys():
-        raise ValueError('Featured IDs must reference existing projects.')
-    for link in data['quickLinks']:
-        if link['id'] not in by_id or 'image' not in by_id[link['id']]:
-            raise ValueError(f'Quick link needs an existing project with a cover: {link["id"]}')
+    for item in data['featured'] + data['assemblies']:
+        if item['id'] not in by_id:
+            raise ValueError(f'Unknown project {item["id"]}')
+        for field, suffix in [('image', '.webp'), ('film', '.mp4')]:
+            if field in item and not (ROOT / 'assets' / (item[field]+suffix)).is_file():
+                raise ValueError(f'Missing {field} for {item["id"]}')
+    for item in projects + data['assemblies']:
+        model = item.get('viewer') or item.get('model')
+        if model and not all((ROOT / 'assets/studio' / (model+ext)).is_file() for ext in ['.glb', '.webp']):
+            raise ValueError(f'Missing 3D assets for {model}')
     for p in projects:
         if not p['categories'] or set(p['categories']) - categories:
             raise ValueError(f'Invalid categories on {p["id"]}')
