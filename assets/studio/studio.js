@@ -1,4 +1,4 @@
-import {models} from './models.js?v=octo1';
+import {models} from './models.js?v=metal2';
 
 const asset = name => new URL(name,import.meta.url).href;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,7 +48,7 @@ const clips=new Map([...document.querySelectorAll('[data-film]')].map(a=>[a.data
 let engine,loading,active,version=0,origin;
 let spinning=false;
 async function getScene(){
-  if(!loading) loading=import('./scene.js?v=orbit1').then(m=>m.createScene()).catch(e=>{loading=null;throw e});
+  if(!loading) loading=import('./scene.js?v=metal2').then(m=>m.createScene()).catch(e=>{loading=null;throw e});
   engine=await loading;
   return engine;
 }
@@ -76,7 +76,7 @@ function clear(){
 }
 function still(id){
   const img=new Image();
-  img.alt=models[id].title;img.src=asset((models[id].file||id)+(models[id].assembly && location.hash.endsWith('/exploded')?'-open':'')+'.webp?v=orbit1');
+  img.alt=models[id].title;img.src=asset((models[id].file||id)+(models[id].assembly && location.hash.endsWith('/exploded')?'-open':'')+'.webp?v='+(models[id].polished?'metal2':'orbit1'));
   screen.replaceChildren(img);
 }
 function reset(){

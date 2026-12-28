@@ -17,6 +17,10 @@ def escape(value):
     return html.escape(str(value), quote=True)
 
 
+def poster_url(path):
+    return path + '?v=metal2' if path == 'assets/studio/octo.webp' else path
+
+
 def image(project, category=None, featured=False):
     cover = project.get('featuredImage') if featured else project.get('categoryImages', {}).get(category)
     cover = cover or project
@@ -24,7 +28,7 @@ def image(project, category=None, featured=False):
         return f'<span class="project-art project-art-text" aria-hidden="true">{escape(project["label"].split(" · ")[0])}</span>'
     width, height = cover['size']
     return (f'<span class="project-art art-{escape(cover["fit"])}">'
-            f'<img src="{escape(cover["image"])}" alt="{escape(cover["alt"])}" width="{width}" height="{height}" '
+            f'<img src="{escape(poster_url(cover["image"]))}" alt="{escape(cover["alt"])}" width="{width}" height="{height}" '
             'loading="lazy" decoding="async"></span>')
 
 
@@ -35,7 +39,7 @@ def showcase_tile(item):
     title = escape(item['title'])
     caption = escape(item['caption'])
     url = f'projects/{escape(item["id"])}.html'
-    cover = f'assets/{escape(item["image"])}.webp'
+    cover = poster_url(f'assets/{escape(item["image"])}.webp')
     target = f'href="{url}"'
     action = 'Read about'
     badge = '<path d="M5 19 19 5M5 5h14v14"/>'
@@ -79,7 +83,7 @@ def showcase_assembly(item, i):
 
 def model_poster(model):
     filename = 'steel-' + model if model in {'straight', 'flex'} else model
-    return f'assets/studio/{filename}.webp'
+    return poster_url(f'assets/studio/{filename}.webp')
 
 
 def model_switch(item, i):
@@ -212,9 +216,9 @@ def catalog_page(data, home):
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
-    <link rel="stylesheet" href="assets/studio/studio.css?v=octo1">
+    <link rel="stylesheet" href="assets/studio/studio.css?v=metal2">
     <link rel="stylesheet" href="assets/studio/spectrum.css?v=orbit1">
-    <script type="module" src="assets/studio/studio.js?v=octo1"></script>
+    <script type="module" src="assets/studio/studio.js?v=metal2"></script>
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>

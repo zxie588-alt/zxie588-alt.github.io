@@ -15,12 +15,12 @@ export const models = {
     variants:{flex:'Flexed 120°',straight:'Extended 0°'}
   },
   octo: {
-    title:'Octocopter',project:'terrain-mapping',eye:[-.72,.56,1],explode:true,
+    title:'Octocopter',project:'terrain-mapping',polished:true,eye:[-.72,.56,1],explode:true,
     note:'Reconstructed from prototype photos and design notes. Explode the model to see the five deck mounts.',
     variants:{octo:'Airframe',payload:'Gimbal'}
   },
   payload: {
-    title:'Three-axis sensor gimbal',project:'terrain-mapping',eye:[.56,.17,1],explode:true,
+    title:'Three-axis sensor gimbal',project:'terrain-mapping',polished:true,eye:[.56,.17,1],explode:true,
     note:'Five isolators suspend the gimbal. The LiDAR, camera and radar share one rigid carrier. Approximate geometry.',
     variants:{octo:'Airframe',payload:'Gimbal'}
   },

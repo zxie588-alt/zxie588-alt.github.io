@@ -222,7 +222,7 @@ body .catalog-results .art-cad img[src*="studio/jellyfish"]{mix-blend-mode:norma
 .studio-modal.is-marine .studio-variants button{min-width:110px}
 
 body .studio-modal:is([data-subject=octo],[data-subject=payload]) .studio-area,
-body .catalog-results .art-cad:has(img[src$="/octo.webp"]){
+body .catalog-results .art-cad:has(img[src*="/octo.webp"]){
  background:radial-gradient(ellipse at 46% 30%,#274963,#0d2139 69%,#091628);
 }
 body .studio-modal:is([data-subject=octo],[data-subject=payload]) .studio-status{background:#112743;color:#cfdfed}

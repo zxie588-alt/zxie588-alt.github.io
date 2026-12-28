@@ -1,5 +1,5 @@
 import * as T from './three.min.js?v=orbit1';
-import {lightTent,brushMetal} from './finish.js?v=orbit1';
+import {lightTent,brushMetal,polishAircraft} from './finish.js?v=metal2';
 
 const clamp = (x,a,b) => Math.max(a,Math.min(x,b));
 const v = (...xyz) => new T.Vector3(...xyz);
@@ -28,7 +28,9 @@ export function createScene() {
   orbit.addEventListener('change',()=>{ if(!adjusting)draw(); });
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=.91;
-  scene.environment=lightTent(T);
+  const standard=lightTent(T);
+  let jewellery;
+  scene.environment=standard;
   // Cool grazing lights pick up the steel edges without tinting the other projects.
   const rim = new T.DirectionalLight(0x78bcff,2.25);
   const fill = new T.DirectionalLight(0x9aaaff,1.32);
@@ -248,7 +250,7 @@ export function createScene() {
     const token=request;
     const key=options.id;
     if(!cache.has(key)){
-      cache.set(key,loader.loadAsync(new URL((options.file||key)+'.glb?v=orbit1',import.meta.url).href)
+      cache.set(key,loader.loadAsync(new URL((options.file||key)+'.glb?v='+(options.polished?'metal2':'orbit1'),import.meta.url).href)
         .then(g=>g.scene).catch(e=>{cache.delete(key);throw e;}));
     }
     const data=await cache.get(key);
@@ -260,7 +262,9 @@ export function createScene() {
       cache.get(k).then(purge,()=>{});cache.delete(k);
     }
     model=options;cover=isCover;host=element;
-    scene.environmentRotation.y={jellyfish:.34,straight:1.45,kit:1.6,rig:1.22,sensor:1.45,ventilation:1.4}[key]??.54;
+    scene.environment=model.polished ? (jewellery??=lightTent(T,true)) : standard;
+    renderer.toneMappingExposure=model.polished ? .95 : .91;
+    scene.environmentRotation.y={octo:1.74,payload:.62,jellyfish:.34,straight:1.45,kit:1.6,rig:1.22,sensor:1.45,ventilation:1.4}[key]??.54;
     rim.visible=fill.visible=!!model.assembly;
     orbit.enabled=!cover;
     canvas.style.touchAction=cover?'pan-y':'none';
@@ -269,7 +273,10 @@ export function createScene() {
     data.rotation.z = key === 'flex' ? .34 : 0; root.add(data);scene.add(root);
     movements=[];
     data.traverse(node=>{
-      if(node.isMesh)brushMetal(node.material);
+      if(node.isMesh){
+        brushMetal(node.material);
+        if(model.polished)polishAircraft(T,node);
+      }
       if(Array.isArray(node.userData.explode)){
         const base=node.userData.start || (node.userData.start=node.position.clone());
         node.position.copy(base);

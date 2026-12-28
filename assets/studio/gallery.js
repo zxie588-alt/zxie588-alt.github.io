@@ -119,7 +119,7 @@ async function install(){
   loading=index;
   const panel=panels[index],button=one('.model-stage',panel);
   try{
-    viewerModules??=Promise.all([import('./scene.js?v=orbit1'),import('./models.js?v=octo1')]);
+    viewerModules??=Promise.all([import('./scene.js?v=metal2'),import('./models.js?v=metal2')]);
     const [{createScene},{models}]=await viewerModules;
     if(token!==version)return;
     if(!viewer){
