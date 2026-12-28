@@ -35,29 +35,57 @@ def showcase_tile(item):
     title = escape(item['title'])
     caption = escape(item['caption'])
     url = f'projects/{escape(item["id"])}.html'
+    cover = f'assets/{escape(item["image"])}.webp'
     target = f'href="{url}"'
-    badge = ''
+    action = 'Read about'
+    badge = '<path d="M5 19 19 5M5 5h14v14"/>'
     if 'film' in item:
         film = escape(item['film'])
         target = (f'href="assets/{film}.mp4" data-film="{film.split("/")[-1]}" '
                   f'data-name="{title}" data-note="{escape(item["note"])}" data-project="{url}"')
-        badge = '<span class="media-tag"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l10-6z"/></svg>Play</span>'
-    if 'model' in item:
-        model = escape(item['model'])
-        filename = 'steel-' + model if model in {'straight', 'flex'} else model
-        cover = f'assets/studio/{filename}.webp'
-        target += f' data-model="{model}"'
-        badge = f'<span class="media-tag">{CUBE}3D</span>'
-    else:
-        cover = f'assets/{escape(item["image"])}.webp'
-    action = 'Play' if 'film' in item else 'View in 3D' if 'model' in item else 'Read about'
-    return f"""            <li class="project-tile media-tile">
-              <a class="media-cover" {target} aria-label="{action} {title}">
-                <img src="{cover}" loading="lazy" decoding="async" alt="{caption}">{badge}
+        badge = '<path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/>'
+        action = 'Play'
+    return f"""            <li class="reel">
+              <a class="reel-picture" {target} aria-label="{action} {title}">
+                <img src="{cover}" loading="lazy" decoding="async" alt="{caption}">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true">{badge}</svg></span>
               </a>
-              <h3><a href="{url}">{title} <span aria-hidden="true">↗</span></a></h3>
-              <p>{caption}</p>
+              <div class="reel-type">
+                <p>{caption}</p>
+                <h3><a href="{url}">{title} <span aria-hidden="true">↗</span></a></h3>
+              </div>
             </li>"""
+
+
+def showcase_assembly(item, i):
+    title, model = escape(item['title']), escape(item['model'])
+    url = f'projects/{escape(item["id"])}.html'
+    return f"""            <li class="model-scene" id="scene-{model}"{' hidden' if i else ''}>
+              <div class="model-info">
+                <h3>{title}</h3>
+                <p>{escape(item['description'])}</p>
+                <div class="scene-actions">
+                  <a data-model="{model}" href="{url}">{CUBE}Open in 3D</a>
+                  <a href="{url}">View project ↗</a>
+                </div>
+              </div>
+              <div class="exhibit-frame">
+                <button type="button" class="model-stage" aria-label="Explore {title} in 3D">
+                  <img src="{model_poster(model)}" alt="{escape(item['caption'])}" loading="lazy" decoding="async">
+                </button>
+              </div>
+            </li>"""
+
+
+def model_poster(model):
+    filename = 'steel-' + model if model in {'straight', 'flex'} else model
+    return f'assets/studio/{filename}.webp'
+
+
+def model_switch(item, i):
+    model = escape(item['model'])
+    return (f'<button type="button" aria-pressed="{str(i == 0).lower()}" aria-controls="scene-{model}">'
+            f'<img src="{model_poster(model)}" alt="" loading="lazy">{escape(item["short"])}</button>')
 
 
 def project_card(project, *, heading='h3', category=None, featured=False, catalog=False):
@@ -77,9 +105,13 @@ def project_card(project, *, heading='h3', category=None, featured=False, catalo
         attributes = f' data-categories="{escape(groups)}" data-keywords="{escape(keywords)}"'
         variants = ''.join(f'\n            <template data-cover-for="{escape(group)}">{image(project, category=group)}</template>'
                            for group in project.get('categoryImages', {}))
+    picture = image(project, category, featured)
+    if not catalog and category == 'simulation':
+        picture = (f'<div class="study-art" data-study="{escape(project["id"])}" aria-hidden="true">'
+                   f'<canvas></canvas>{picture}</div>')
     return f'''          <li class="project-tile"{attributes}>
             <a href="{url}" class="project-tile-link">
-              {image(project, category, featured)}
+              {picture}
               <div class="project-tile-text">
                 <p class="project-tile-label">{label}</p>
                 <{heading}>{title}</{heading}>
@@ -102,42 +134,53 @@ def home_showcase(data):
         cards = '\n'.join(project_card(p, heading='h4', category=key) for p in highlights[:HOME_LIMIT])
         contents.append(f'''        <section class="collection" id="work-{key}" aria-labelledby="collection-{key}">
           <div class="collection-heading">
-            <div><h3 id="collection-{key}">{title}</h3><p>{escape(category['description'])}</p></div>
-            <a class="collection-link" href="catalog.html?category={key}">View all {title if key == 'cad' else title.lower()} <span>({len(project_list)})</span></a>
+            <h3 id="collection-{key}">{title}</h3>
+            <a class="section-more" href="catalog.html?category={key}">All {len(project_list)} studies ↗</a>
           </div>
           <ul class="project-tiles">\n{cards}\n          </ul>
         </section>''')
 
     cards = '\n'.join(showcase_tile(item) for item in data['featured'])
-    assemblies = '\n'.join(showcase_tile(item) for item in data['assemblies'])
+    assemblies = '\n'.join(showcase_assembly(item, i) for i, item in enumerate(data['assemblies']))
+    switches = '\n              '.join(model_switch(item, i) for i, item in enumerate(data['assemblies']))
     collections = '\n\n'.join(contents)
     return f'''      <section class="section showcase" id="projects" aria-labelledby="project-heading">
         <div class="collection featured-collection" data-project-rail>
           <div class="collection-heading">
-            <h2 id="project-heading">Prototypes in action</h2>
+            <h2 id="project-heading">Prototypes <span>in action</span></h2>
             <div class="rail-controls" hidden>
-              <button type="button" data-rail-step="-1" aria-controls="featured-track" aria-label="Previous featured projects"><span aria-hidden="true">‹</span></button>
-              <button type="button" data-rail-step="1" aria-controls="featured-track" aria-label="Next featured projects"><span aria-hidden="true">›</span></button>
+              <button type="button" data-rail-step="-1" aria-controls="featured-track" aria-label="Previous featured projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+              <button type="button" data-rail-step="1" aria-controls="featured-track" aria-label="Next featured projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
             </div>
           </div>
           <ul class="project-rail" id="featured-track" tabindex="0" aria-label="Featured project cards">
 {cards}
           </ul>
+          <div class="reel-meter" aria-hidden="true"><i></i></div>
         </div>
 
         <section class="collection assembly-gallery" id="work-cad" aria-labelledby="collection-cad">
-          <div class="collection-heading">
-            <h2 id="collection-cad">3D assemblies</h2>
-            <a class="collection-link" href="catalog.html?category=interactive">All interactive projects ↗</a>
-          </div>
-          <ul class="project-tiles">
+          <div class="showroom" data-view="jellyfish">
+            <canvas class="drift" aria-hidden="true"></canvas>
+            <div class="model-head">
+              <h2 id="collection-cad">{CUBE}3D assemblies</h2>
+              <a class="section-more" href="catalog.html?category=interactive">All interactive projects ↗</a>
+            </div>
+            <ul class="model-scenes" aria-live="polite">
 {assemblies}
-          </ul>
+            </ul>
+            <div class="model-switches" role="group" aria-label="Choose an assembly">
+              {switches}
+            </div>
+            <button type="button" class="motion-key" aria-label="Pause rotation" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            </button>
+          </div>
         </section>
 
 {collections}
 
-        <div class="showcase-end"><a class="button secondary" href="catalog.html">Explore all {len(projects)} projects</a></div>
+        <div class="showcase-end"><a class="button secondary" href="catalog.html">Explore all {len(projects)} projects ↗</a></div>
       </section>'''
 
 

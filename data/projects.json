@@ -950,22 +950,28 @@
   ],
   "assemblies": [
     {
-      "id": "wearable-knee-exoskeleton",
-      "model": "straight",
-      "title": "Knee & ankle exoskeleton",
-      "caption": "Three drives and a crossed four-bar linkage"
-    },
-    {
       "id": "jellyfish-mechanism",
       "model": "jellyfish",
       "title": "Robotic jellyfish",
-      "caption": "Eight curved blades and four servo linkages"
+      "caption": "Eight curved blades and four servo linkages",
+      "short": "Jellyfish",
+      "description": "Four servos drive eight curved blades. Hide the shell to follow the pushrods from each servo to its pair of blades."
+    },
+    {
+      "id": "wearable-knee-exoskeleton",
+      "model": "straight",
+      "title": "Knee & ankle exoskeleton",
+      "caption": "Three drives and a crossed four-bar linkage",
+      "short": "Exoskeleton",
+      "description": "A crossed four-bar linkage guides the knee. Switch between a straight leg and 120° of flexion, or pull the assembly apart."
     },
     {
       "id": "kirigami-knee-test-rig",
       "model": "rig",
       "title": "Kirigami knee test rig",
-      "caption": "Sliding carriage and adjustable pivot · R04"
+      "caption": "Sliding carriage and adjustable pivot · R04",
+      "short": "Test rig",
+      "description": "A sliding carriage and an adjustable pivot let me change the knee angle and sensor position independently."
     }
   ]
 }
