@@ -160,7 +160,7 @@ def home_showcase(data):
         </div>
 
         <section class="collection assembly-gallery" id="work-cad" aria-labelledby="collection-cad">
-          <div class="showroom" data-view="jellyfish">
+          <div class="showroom" data-view="{escape(data['assemblies'][0]['model'])}">
             <canvas class="drift" aria-hidden="true"></canvas>
             <div class="model-head">
               <h2 id="collection-cad">{CUBE}3D assemblies</h2>
@@ -212,9 +212,9 @@ def catalog_page(data, home):
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
-    <link rel="stylesheet" href="assets/studio/studio.css?v=orbit1">
+    <link rel="stylesheet" href="assets/studio/studio.css?v=octo1">
     <link rel="stylesheet" href="assets/studio/spectrum.css?v=orbit1">
-    <script type="module" src="assets/studio/studio.js?v=orbit1"></script>
+    <script type="module" src="assets/studio/studio.js?v=octo1"></script>
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>

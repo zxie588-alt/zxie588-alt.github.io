@@ -119,7 +119,7 @@ async function install(){
   loading=index;
   const panel=panels[index],button=one('.model-stage',panel);
   try{
-    viewerModules??=Promise.all([import('./scene.js?v=orbit1'),import('./models.js?v=orbit1')]);
+    viewerModules??=Promise.all([import('./scene.js?v=orbit1'),import('./models.js?v=octo1')]);
     const [{createScene},{models}]=await viewerModules;
     if(token!==version)return;
     if(!viewer){
@@ -132,7 +132,7 @@ async function install(){
     }
     const model=models[one('[data-model]',panel).dataset.model];
     if(!await viewer.show(button,model,true,false)||token!==version)return;
-    viewer.zoom(index===0 ? .92 : .95);
+    viewer.zoom(model.id==='jellyfish' ? .92 : .95);
     button.classList.add('ready');
     loaded=index;angle=turn=0;
   }catch{
@@ -169,12 +169,12 @@ reduced.addEventListener('change',refresh);
 // A rippling point field, shafts of light and suspended particles, all behind the actual CAD.
 const pool=one('.drift',room),ctx=pool.getContext('2d');
 const tau=Math.PI*2,{sin,cos}=Math;
-const tones=['125,234,255','172,160,255','126,181,255'];
+const tones={octo:'121,208,255',jellyfish:'125,234,255',straight:'172,160,255',rig:'126,181,255'};
 const grains=Array.from({length:275},(_,i)=>[Math.abs(sin(356*i+.5)),Math.abs(sin(502*i+.115)),(i%13)/13]);
 function paintOcean(t){
   if(!ctx)return;
   const w=pool.width,h=pool.height,compact=room.clientWidth<=720;
-  const color=tones[index],baseline=compact ? .43 : .76,centre=compact ? .5 : .72;
+  const color=tones[room.dataset.view]||tones.octo,baseline=compact ? .43 : .76,centre=compact ? .5 : .72;
   ctx.clearRect(0,0,w,h);
   ctx.fillStyle='rgb('+color+')';
   const cols=compact?83:159;
@@ -205,7 +205,8 @@ paintSurface(pool,(t,dt)=>{
   paintOcean(t);
   if(loaded!==index||paused||!dt||!visible)return;
   turn+=dt;
-  const next=index===0?turn*.23:sin(turn*.54)*(index===1 ? .22 : .40);
+  const type=room.dataset.view;
+  const next=type==='jellyfish'?turn*.23:sin(turn*.54)*(type==='straight' ? .22 : type==='octo' ? .14 : .4);
   viewer.rotate(next-angle);angle=next;
 });
 

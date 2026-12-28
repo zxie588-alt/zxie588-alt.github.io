@@ -45,6 +45,12 @@
       "note": "The two fins open and close in a short water test."
     },
     {
+      "id": "terrain-mapping",
+      "title": "Octocopter",
+      "caption": "Airframe and three-axis gimbal",
+      "image": "studio/octo"
+    },
+    {
       "id": "wearable-knee-exoskeleton",
       "title": "Exoskeleton assembly",
       "caption": "Fitting the cable drum",
@@ -160,6 +166,72 @@
         }
       },
       "viewer": "flex"
+    },
+    {
+      "id": "terrain-mapping",
+      "title": "Octocopter and sensor gimbal",
+      "categories": [
+        "cad",
+        "physical",
+        "systems",
+        "lab",
+        "simulation"
+      ],
+      "label": "UAV · Terrain mapping",
+      "summary": "I worked on mechanical design, assembly and simulation for an eight-rotor platform carrying LiDAR, radar and a camera.",
+      "keywords": [
+        "snow",
+        "model",
+        "avalanche",
+        "point",
+        "cloud",
+        "mmWave",
+        "LiDAR",
+        "MATLAB",
+        "Python",
+        "radar",
+        "scan",
+        "地形",
+        "点云",
+        "雪山",
+        "雪崩",
+        "雷达",
+        "毫米波",
+        "激光雷达",
+        "UAV",
+        "drone",
+        "octocopter",
+        "airframe",
+        "gimbal",
+        "vibration isolation",
+        "camera",
+        "assembly",
+        "carbon fibre",
+        "rotor",
+        "无人机",
+        "八旋翼",
+        "云台",
+        "减震"
+      ],
+      "image": "assets/studio/octo.webp",
+      "size": [
+        1550,
+        875
+      ],
+      "fit": "cad",
+      "alt": "Reconstructed eight-arm aircraft with a three-axis gimbal suspended below the deck",
+      "viewer": "octo",
+      "categoryImages": {
+        "simulation": {
+          "image": "assets/lab/two-heights.webp",
+          "size": [
+            1350,
+            949
+          ],
+          "fit": "plot",
+          "alt": "A colour-coded 3D point cloud of a model with uneven peaks"
+        }
+      }
     },
     {
       "id": "underwater-squid",
@@ -465,45 +537,6 @@
         "暖通"
       ],
       "viewer": "ventilation"
-    },
-    {
-      "id": "terrain-mapping",
-      "title": "Mapping model terrain",
-      "categories": [
-        "simulation",
-        "systems",
-        "physical",
-        "lab"
-      ],
-      "label": "LiDAR · Millimetre-wave radar",
-      "summary": "Indoor snow models give the two sensors distinct slopes and peaks to compare in a common coordinate frame.",
-      "keywords": [
-        "snow",
-        "model",
-        "avalanche",
-        "point",
-        "cloud",
-        "mmWave",
-        "LiDAR",
-        "MATLAB",
-        "Python",
-        "radar",
-        "scan",
-        "地形",
-        "点云",
-        "雪山",
-        "雪崩",
-        "雷达",
-        "毫米波",
-        "激光雷达"
-      ],
-      "image": "assets/lab/two-heights.webp",
-      "size": [
-        1350,
-        949
-      ],
-      "fit": "plot",
-      "alt": "A colour-coded 3D point cloud of a model with uneven peaks"
     },
     {
       "id": "plantar-pressure",
@@ -949,6 +982,14 @@
     }
   ],
   "assemblies": [
+    {
+      "id": "terrain-mapping",
+      "model": "octo",
+      "title": "Octocopter",
+      "short": "Octocopter",
+      "caption": "Eight arms and a suspended sensor gimbal",
+      "description": "Eight arms leave the centre free for a three-axis gimbal. Pull the frame apart or switch to the gimbal to see how the three sensors fit together."
+    },
     {
       "id": "jellyfish-mechanism",
       "model": "jellyfish",

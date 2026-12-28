@@ -13,9 +13,9 @@
     <link rel="stylesheet" href="portfolio.css?v=3">
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
-    <link rel="stylesheet" href="assets/studio/studio.css?v=orbit1">
+    <link rel="stylesheet" href="assets/studio/studio.css?v=octo1">
     <link rel="stylesheet" href="assets/studio/spectrum.css?v=orbit1">
-    <script type="module" src="assets/studio/studio.js?v=orbit1"></script>
+    <script type="module" src="assets/studio/studio.js?v=octo1"></script>
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
           <a href="index.html#contact">Contact</a>
         </div>
         <div class="nav-utilities">
-          <a class="nav-cv" href="assets/resumes/Ricardo_Xie_CV.pdf?v=20261228">Download CV</a>
+          <a class="nav-cv" href="assets/resumes/Ricardo_Xie_CV.pdf?v=20261228uav">Download CV</a>
         </div>
       </nav>
     </header>
@@ -73,6 +73,17 @@
             <template data-cover-for="cad"><span class="project-art art-cad"><img src="assets/studio/assembly-extended.webp" alt="Extended left leg CAD assembly" width="2096" height="1600" loading="lazy" decoding="async"></span></template>
             <template data-cover-for="simulation"><span class="project-art art-cad"><img src="assets/field/bridge.webp" alt="Original and reinforced cable stops" width="1650" height="738" loading="lazy" decoding="async"></span></template>
             <template data-cover-for="interactive"><span class="project-art art-cad"><img src="assets/studio/steel-flex.webp" alt="Flexed knee and ankle exoskeleton with cable drives" width="1164" height="998" loading="lazy" decoding="async"></span></template>
+          </li>
+          <li class="project-tile" data-categories="cad physical systems lab simulation interactive" data-keywords="snow model avalanche point cloud mmWave LiDAR MATLAB Python radar scan 地形 点云 雪山 雪崩 雷达 毫米波 激光雷达 UAV drone octocopter airframe gimbal vibration isolation camera assembly carbon fibre rotor 无人机 八旋翼 云台 减震 interactive 3D">
+            <a href="projects/terrain-mapping.html" class="project-tile-link">
+              <span class="project-art art-cad"><img src="assets/studio/octo.webp" alt="Reconstructed eight-arm aircraft with a three-axis gimbal suspended below the deck" width="1550" height="875" loading="lazy" decoding="async"></span>
+              <div class="project-tile-text">
+                <p class="project-tile-label">UAV · Terrain mapping</p>
+                <h3>Octocopter and sensor gimbal</h3>
+                <p>I worked on mechanical design, assembly and simulation for an eight-rotor platform carrying LiDAR, radar and a camera.</p>
+              </div>
+            </a><a class="media-tag catalog-3d" data-model="octo" href="projects/terrain-mapping.html" aria-label="View Octocopter and sensor gimbal in 3D"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</a>
+            <template data-cover-for="simulation"><span class="project-art art-plot"><img src="assets/lab/two-heights.webp" alt="A colour-coded 3D point cloud of a model with uneven peaks" width="1350" height="949" loading="lazy" decoding="async"></span></template>
           </li>
           <li class="project-tile" data-categories="physical" data-keywords="squid biomimetic swimming robot fins tank water 鱿鱼 仿生 乌贼 水下 机器人 游动 视频">
             <a href="projects/underwater-squid.html" class="project-tile-link">
@@ -154,16 +165,6 @@
                 <p>Duct layout, pressure losses and heat recovery for a New Zealand home.</p>
               </div>
             </a><a class="media-tag catalog-3d" data-model="ventilation" href="projects/nz-home-ventilation.html" aria-label="View NZ Home Ventilation with Heat Recovery in 3D"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10"/></svg>3D</a>
-          </li>
-          <li class="project-tile" data-categories="simulation systems physical lab" data-keywords="snow model avalanche point cloud mmWave LiDAR MATLAB Python radar scan 地形 点云 雪山 雪崩 雷达 毫米波 激光雷达">
-            <a href="projects/terrain-mapping.html" class="project-tile-link">
-              <span class="project-art art-plot"><img src="assets/lab/two-heights.webp" alt="A colour-coded 3D point cloud of a model with uneven peaks" width="1350" height="949" loading="lazy" decoding="async"></span>
-              <div class="project-tile-text">
-                <p class="project-tile-label">LiDAR · Millimetre-wave radar</p>
-                <h3>Mapping model terrain</h3>
-                <p>Indoor snow models give the two sensors distinct slopes and peaks to compare in a common coordinate frame.</p>
-              </div>
-            </a>
           </li>
           <li class="project-tile" data-categories="cad systems lab" data-keywords="insole pressure FPC flexible PCB plantar wearable ankle CAD 足底 柔性板 脚踝 压力 穿戴">
             <a href="projects/plantar-pressure.html" class="project-tile-link">

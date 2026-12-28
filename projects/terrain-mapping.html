@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mapping model terrain | Ricardo Xie</title>
-    <meta name="description" content="Indoor snow models give the two sensors distinct slopes and peaks to compare in a common coordinate frame.">
+    <title>Octocopter and sensor gimbal | Ricardo Xie</title>
+    <meta name="description" content="Mechanical design, assembly and simulation of an eight-rotor UAV and its three-axis gimbal for snow terrain mapping.">
     <link rel="canonical" href="https://zxie588-alt.github.io/projects/terrain-mapping.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Mapping model terrain | Ricardo Xie">
-    <meta property="og:description" content="Indoor snow models give the two sensors distinct slopes and peaks to compare in a common coordinate frame.">
+    <meta property="og:title" content="Octocopter and sensor gimbal | Ricardo Xie">
+    <meta property="og:description" content="Mechanical design, assembly and simulation of an eight-rotor UAV and its three-axis gimbal for snow terrain mapping.">
     <meta property="og:url" content="https://zxie588-alt.github.io/projects/terrain-mapping.html">
-    <meta property="og:image" content="https://zxie588-alt.github.io/assets/lab/two-heights.webp">
+    <meta property="og:image" content="https://zxie588-alt.github.io/assets/studio/octo.webp">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <script src="../assets/js/theme.js?v=orbit1"></script>
     <link rel="stylesheet" href="../styles.css">
@@ -19,6 +19,9 @@
     <script defer src="../assets/field/dec.js?v=1"></script>
   <link rel="stylesheet" href="../assets/lab/lab.css">
     <link rel="stylesheet" href="../assets/studio/spectrum.css?v=orbit1">
+    <link rel="stylesheet" href="../assets/studio/studio.css?v=octo1">
+    <link rel="stylesheet" href="../assets/studio/flight.css?v=1">
+    <script type="module" src="../assets/studio/studio.js?v=octo1"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,29 +35,89 @@
           <a href="../index.html#contact">Contact</a>
         </div>
         <div class="nav-utilities">
-          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261228">Download CV</a>
+          <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261228uav">Download CV</a>
         </div>
       </nav>
     </header>
 
     <main class="rx-case" id="main">
       <div class="rx-case-head">
-        <a class="rx-back" href="../catalog.html?category=lab">← Lab projects</a>
-        <p class="rx-label">LiDAR · Millimetre-wave radar</p>
-        <h1>Mapping model terrain</h1>
-        <p class="rx-lead">How much of a model’s shape survives the move from a physical test bed to a point cloud? I worked on the sensing hardware and bench setup for comparing LiDAR surfaces with millimetre-wave radar returns.</p>
-        <p class="lab-credit"><strong>Lead designer</strong>Mechanical design, hardware and troubleshooting</p>
+        <a class="rx-back" href="../catalog.html?category=cad">← CAD projects</a>
+        <p class="rx-label">UAV · Snow terrain mapping</p>
+        <h1>Octocopter and sensor gimbal</h1>
+        <p class="rx-lead">A camera, LiDAR and radar need to point at the same patch of snow. I worked on the mechanical design, assembly and simulation of the aircraft and its three-axis gimbal.</p>
       </div>
+      <section class="flight-deck" aria-label="Interactive models">
+        <a class="aircraft" href="../assets/studio/octo.webp" data-model="octo">
+          <img src="../assets/studio/octo.webp" width="1550" height="875" alt="Octocopter with extended arms, three landing legs and a suspended sensor assembly" fetchpriority="high">
+          <span>Explore aircraft in 3D ↗</span>
+        </a>
+        <a class="gimbal" href="../assets/studio/payload.webp" data-model="payload">
+          <img src="../assets/studio/payload.webp" width="749" height="1334" alt="Gimbal with five vibration isolators, a LiDAR unit, camera and radar board">
+          <span>Explore gimbal in 3D ↗</span>
+        </a>
+      </section>
+      <p class="flight-note">I rebuilt these display models from photographs and design notes. Dimensions and cable routes are approximate. Select <strong>Explode</strong> in either view to inspect the assembly.</p>
+      <section class="rx-pair">
+        <div class="rx-copy">
+          <p class="rx-label">01 / Airframe</p>
+          <h2>Making room for eight rotors</h2>
+          <p>Each arm carries a motor and a 17-inch propeller. During assembly, we found that adjacent propellers had little clearance. We made extensions to move the motors outwards, leaving more space between the propeller tips and around the central payload.</p>
+        </div>
+        <figure class="rx-pic"><a class="enlarge" href="../assets/lab/octocopter-prototype.webp" aria-label="Enlarge photograph of eight carbon-fibre arms surrounding the central deck and two battery packs"><img loading="lazy" decoding="async" src="../assets/lab/octocopter-prototype.webp" alt="Eight carbon-fibre arms surrounding the central deck and two battery packs" width="862" height="647"></a><figcaption>Early prototype with the propellers folded, before the structural changes.</figcaption></figure>
+      </section>
+      <section class="rx-pair reverse">
+        <figure class="mount-study">
+          <svg viewBox="0 0 560 287" role="img" aria-label="Plan view of the change from three bolts near the centre to five further out">
+            <defs>
+              <g id="deck">
+                <circle r="100" fill="#1e3853" stroke="#7da7c8" stroke-width="1.2"/>
+                <circle r="91" fill="none" stroke="#b8d4f4" stroke-opacity=".38" stroke-width="5" stroke-dasharray="1 6.15"/>
+                <path d="M0-82V82M-82 0H82" stroke="#9dc5ef" stroke-opacity=".45" stroke-dasharray="3 6"/>
+                <circle r="14" fill="#0e1e34" stroke="#67829b"/>
+              </g>
+              <g id="bolt"><circle r="9" stroke="currentColor" fill="#0b2239"/><circle r="5.4" fill="currentColor"/></g>
+            </defs>
+            <g transform="translate(134 125)" color="#d2deed">
+              <use href="#deck"/><circle r="36" fill="none" stroke="currentColor" stroke-dasharray="3 5"/>
+              <use href="#bolt" y="-36"/><use href="#bolt" x="-31.2" y="18"/><use href="#bolt" x="31.2" y="18"/>
+            </g>
+            <path d="M258 125H302M292 115L302 125L292 135" fill="none" stroke="#9cc6ef" stroke-width="2.5"/>
+            <g transform="translate(426 125)" color="#86ecfb">
+              <use href="#deck"/><circle r="71" fill="none" stroke="currentColor" stroke-dasharray="3 5"/>
+              <use href="#bolt" y="-71"/><use href="#bolt" x="67.5" y="-21.9"/><use href="#bolt" x="-67.5" y="-21.9"/>
+              <use href="#bolt" x="41.7" y="57.4"/><use href="#bolt" x="-41.7" y="57.4"/>
+            </g>
+            <g fill="#e1f2ff" text-anchor="middle" font-size="18" font-weight="500"><text x="134" y="261">Three central bolts</text><text x="426" y="261">Five outboard bolts</text></g>
+          </svg>
+          <figcaption>Deck connection viewed from above. Bolt positions are schematic.</figcaption>
+        </figure>
+        <div class="rx-copy">
+          <p class="rx-label">02 / Structural revision</p>
+          <h2>Why the upper deck twisted</h2>
+          <p>At about 40% throttle, the team saw the upper deck twist. The three bolts connecting it to the base sat close to the centre. We moved the connection outwards and used five bolts, giving each a longer lever arm to resist the twist.</p>
+          <p>We also fitted 3D-printed braces to keep the three carbon-fibre landing-leg tubes from turning in their mounts.</p>
+        </div>
+      </section>
+      <section class="rx-pair">
+        <div class="rx-copy">
+          <p class="rx-label">03 / Sensor integration</p>
+          <h2>Keeping three sensors aligned</h2>
+          <p>The Livox MID-70 LiDAR, IWR6843ISK millimetre-wave radar and industrial camera share a rigid carrier. As the gimbal turns, the three sensors keep the same positions relative to each other. That gives the team a consistent reference for comparing their measurements.</p>
+          <p>Five elastomer mounts isolate the entire gimbal from motor vibration. The bench frame let us check the installation away from the aircraft.</p>
+        </div>
+        <figure class="rx-pic"><a class="enlarge" href="../assets/lab/gimbal-bench.webp" aria-label="Enlarge photograph of the sensor gimbal hanging from a bench frame, seen from the front and side"><img loading="lazy" decoding="async" src="../assets/lab/gimbal-bench.webp" alt="The sensor gimbal hanging from a bench frame, seen from the front and side" width="998" height="749"></a><figcaption>The gimbal on its test stand, with the sensors facing forwards and tilted down.</figcaption></figure>
+      </section>
 <section class="rx-pair">
-<div class="rx-copy"><p class="rx-label">01 / Test bed</p><h2>Starting with a recognisable shape</h2><p>A pointed peak gives the scan a clear feature to locate. A second model has two unequal heights. Photographs and a ruler provide a physical reference for reading the reconstructed profiles.</p></div>
+<div class="rx-copy"><p class="rx-label">04 / Indoor test bed</p><h2>Starting with a recognisable shape</h2><p>A pointed peak gives the scan a clear feature to locate. A second model has two unequal heights. Photographs and a ruler provide a physical reference for reading the reconstructed profiles.</p></div>
 <figure class="rx-pic "><a class="enlarge" href="../assets/lab/peak-trial.webp" aria-label="Enlarge image of Side view of a pointed model inside the clear test bed"><img decoding="async" src="../assets/lab/peak-trial.webp" alt="Side view of a pointed model inside the clear test bed" width="1350" height="1013"></a><figcaption>A steep central peak in the indoor model.</figcaption></figure>
 </section>
 <section class="rx-pair reverse">
 <figure class="rx-pic "><a class="enlarge" href="../assets/lab/peak-profile.webp" aria-label="Enlarge image of Side view of the pointed model plotted as coloured points"><img decoding="async" src="../assets/lab/peak-profile.webp" alt="Side view of the pointed model plotted as coloured points" width="1350" height="996"></a><figcaption>Point-cloud profile of the pointed model. Colour encodes the relative score calculated for the experiment.</figcaption></figure>
-<div class="rx-copy"><p class="rx-label">02 / Point clouds</p><h2>Reading the side profile</h2><p>The analysis aligns the measurements in a common frame. Neighbouring LiDAR points give an estimate of local slope. The side view makes it possible to compare the position of the crest and the change in height along each face.</p></div>
+<div class="rx-copy"><p class="rx-label">05 / Point clouds</p><h2>Reading the side profile</h2><p>The analysis aligns the measurements in a common frame. Neighbouring LiDAR points give an estimate of local slope. The side view makes it possible to compare the position of the crest and the change in height along each face.</p></div>
 </section>
 <section class="rx-pair">
-<div class="rx-copy"><p class="rx-label">03 / Interpretation</p><h2>Comparing uneven peaks</h2><p>The Python analysis combines surface geometry with information from radar returns. MATLAB plots the result across each model. The colour scale compares regions in this indoor experiment only. Field avalanche risk remains outside the scope of these tests.</p></div>
+<div class="rx-copy"><p class="rx-label">06 / Interpretation</p><h2>Comparing uneven peaks</h2><p>The Python analysis combines surface geometry with information from radar returns. MATLAB plots the result across each model. The colour scale compares regions in this indoor experiment only. Field avalanche risk remains outside the scope of these tests.</p></div>
 <figure class="rx-pic "><a class="enlarge" href="../assets/lab/two-heights.webp" aria-label="Enlarge image of Oblique plot of the unequally raised model"><img decoding="async" src="../assets/lab/two-heights.webp" alt="Oblique plot of the unequally raised model" width="1350" height="949"></a><figcaption>The higher face and lower shoulder appear in the same three-dimensional view.</figcaption></figure>
 </section>
 
