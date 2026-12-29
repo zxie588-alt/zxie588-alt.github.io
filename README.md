@@ -75,3 +75,16 @@ Copy the output to `assets/studio/` and keep its third-party notices in `LICENSE
 ## Contact
 
 zxie588@aucklanduni.ac.nz · https://www.linkedin.com/in/ricardo-xie-6394643b4/
+
+The header opens a contact dialog with email, copy and LinkedIn actions. The
+original contact link also works with JavaScript disabled. Keep the details in
+`assets/js/connect.js` and the home page in sync when changing addresses.
+
+## Likes
+
+All pages share the `/` counter for this site's origin on [iine](https://iine.to/).
+The client uses iine's published browser key and sends only the site path in the
+request body. Reads are optional and begin after page load. Only a button click
+can increment the counter. A confirmed like sets a local flag so further clicks
+replay the animation. A visitor using a different browser can like again.
+Local previews play the effect without sending any counter requests.

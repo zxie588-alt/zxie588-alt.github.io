@@ -218,6 +218,7 @@ def catalog_page(data, home):
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <script src="assets/js/theme.js?v=orbit1"></script>
     <script defer fetchpriority="low" src="assets/js/details.js?v=tilt1"></script>
+    <script defer src="assets/js/connect.js?v=1"></script>
     <script async src="assets/js/image-cdn.js?v=1"></script>
     <script type="module" src="assets/studio/media.js?v=1"></script>
     <script src="assets/js/collections.js" defer></script>
@@ -226,7 +227,7 @@ def catalog_page(data, home):
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
     <link rel="stylesheet" href="assets/studio/studio.css?v=metal2">
-    <link rel="stylesheet" href="assets/studio/spectrum.css?v=tilt1">
+    <link rel="stylesheet" href="assets/studio/spectrum.css?v=connect1">
     <script type="module" src="assets/studio/studio.js?v=media1"></script>
   </head>
   <body class="portfolio-catalog">

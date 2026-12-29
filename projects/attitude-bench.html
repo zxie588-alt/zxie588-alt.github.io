@@ -14,6 +14,7 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <script src="../assets/js/theme.js?v=orbit1"></script>
     <script defer fetchpriority="low" src="../assets/js/details.js?v=tilt1"></script>
+    <script defer src="../assets/js/connect.js?v=1"></script>
     <script async src="../assets/js/image-cdn.js?v=1"></script>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../portfolio.css?v=4">
@@ -21,7 +22,7 @@
     <script defer src="../assets/field/dec.js?v=1"></script>
   <link rel="stylesheet" href="../assets/lab/lab.css">
     <script defer src="../assets/lab/attitude.js"></script>
-    <link rel="stylesheet" href="../assets/studio/spectrum.css?v=tilt1">
+    <link rel="stylesheet" href="../assets/studio/spectrum.css?v=connect1">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +33,13 @@
           <a class="nav-current" href="../catalog.html">Projects</a>
           <a href="../index.html#fit">Expertise</a>
           <a href="../index.html#experience">Experience</a>
-          <a href="../index.html#contact">Contact</a>
+          <div class="nav-reach">
+            <button class="portfolio-like" type="button" aria-label="Like this portfolio" hidden>
+              <span class="love-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21C9 18.4 2 14 2 8.5 2 3 8.5 1.6 12 6.2 15.5 1.6 22 3 22 8.5 22 14 15 18.4 12 21Z"/></svg></span>
+              <span class="love-label">Like</span><span class="love-total"></span>
+            </button>
+            <a href="../index.html#contact" class="quick-contact">Contact</a>
+          </div>
         </div>
         <div class="nav-utilities">
           <a class="nav-cv" href="../assets/resumes/Ricardo_Xie_CV.pdf?v=20261228uav">Download CV</a>
