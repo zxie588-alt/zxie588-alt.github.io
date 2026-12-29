@@ -4,6 +4,18 @@ import {models} from './models.js?v=metal2';
 const asset = name => new URL(name,import.meta.url).href;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.assembly-surface');
+const heroPoster=hero?.querySelector('img');
+const openingSources=heroPoster?.srcset;
+function setCoverPoster(open){
+  if(open){
+    heroPoster.srcset=openingSources;
+    heroPoster.src=asset('steel-flex-open.webp');
+  }else{
+    heroPoster.src=asset('../previews/studio/steel-flex-768.webp');
+    heroPoster.removeAttribute('srcset');
+  }
+  heroPoster.alt='Knee and ankle exoskeleton with three drives and a cable-connected shoe';
+}
 const modal = document.createElement('dialog');
 modal.className = 'studio-modal';
 modal.setAttribute('aria-labelledby','studio-title');
@@ -77,7 +89,10 @@ function clear(){
 }
 function still(id){
   const img=new Image();
-  img.alt=models[id].title;img.src=asset((models[id].file||id)+(models[id].assembly && location.hash.endsWith('/exploded')?'-open':'')+'.webp?v='+(models[id].polished?'metal2':'orbit1'));
+  const name=(models[id].file||id)+(models[id].assembly && location.hash.endsWith('/exploded')?'-open':'')+'.webp';
+  const poster=document.querySelector('img[src*="studio/'+name+'"]:not(.model-switches img)');
+  img.alt=models[id].title;
+  img.src=poster?.currentSrc || asset(name+'?v='+(models[id].polished?'metal2':'orbit1'));
   screen.replaceChildren(img);
 }
 function reset(){
@@ -173,7 +188,7 @@ function showFilm(source){
   video.setAttribute('aria-label',source.dataset.note);
   const assembly=source.dataset.film==='assembly';
   const poster=source.querySelector('img');
-  video.poster=poster?.dataset.src || poster?.src || asset('steel-flex-open.webp');
+  video.poster=poster?.currentSrc || poster?.dataset.src || poster?.src || asset('steel-flex-open.webp');
   const transparent=assembly && supportsAlpha(video);
   video.src=transparent ? asset('midnight.webm') : source.href;
   video.onerror=()=>{
@@ -381,9 +396,7 @@ function visibleStart(){
 if(hero){
   if(conserve||media.matches){
     finishIntro();
-    const poster=hero.querySelector('img');
-    poster.src=asset('steel-flex.webp');
-    poster.alt='Knee and ankle exoskeleton with three drives and a cable-connected shoe';
+    setCoverPoster(false);
   }
   const observer=new IntersectionObserver(entries=>{
     visible=entries.at(-1).intersectionRatio>=.24;
@@ -433,16 +446,14 @@ function movieCover(key,intro){
   video.onerror=()=>{
     if(film!==video)return;
     if(video.src.endsWith('.webm')){video.src=asset('assembly-lite.mp4');return;}
-    hero.querySelector('img').src=asset('steel-flex.webp');cancelBuild();
+    setCoverPoster(false);cancelBuild();
   };
 }
 async function cover(animate){
   if(!hero || modal.open)return;
   const key=version;
   const intro=animate && !pendingRestore;
-  const poster=hero.querySelector('img');
-  poster.src=asset(intro?'steel-flex-open.webp':'steel-flex.webp');
-  poster.alt='Knee and ankle exoskeleton with three drives and a cable-connected shoe';
+  setCoverPoster(intro);
   hero.classList.remove('is-movie');
   if(intro && document.documentElement.classList.contains('premiere')){
     // Let the poster enter before starting the renderer.

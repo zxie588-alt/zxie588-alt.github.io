@@ -58,6 +58,10 @@ const track=one('#featured-track');
 // The browser's default lazy-load distance can span several portfolio sections.
 function loadPhoto(img){
   if(!img.dataset.src)return;
+  if(img.dataset.srcset){
+    img.srcset=img.dataset.srcset;
+    delete img.dataset.srcset;
+  }
   img.src=img.dataset.src;
   delete img.dataset.src;
 }
@@ -65,7 +69,7 @@ const posters=new IntersectionObserver(entries=>{
   for(const e of entries)if(e.isIntersecting){
     loadPhoto(e.target);posters.unobserve(e.target);
   }
-},{rootMargin:'0px 360px 52px'});
+},{rootMargin:'260px 480px 420px'});
 // Measure once the live layout and any initial fragment jump have settled.
 function watchPosters(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -309,11 +313,20 @@ const countUp=new IntersectionObserver(([entry])=>{
   requestAnimationFrame(step);
 },{threshold:.3});
 countUp.observe(measurements);
+// Leave the previous image visible while a slow request or a decode is pending.
+const pending=new WeakMap();
 function choose(images,i){
-  images.forEach((img,j)=>{
-    if(j===i)loadPhoto(img);
-    img.classList.toggle('engaged',j===i);
-  });
+  const next=images[i];
+  if(!next)return;
+  pending.set(images,next);
+  const show=()=>{
+    if(pending.get(images)!==next)return;
+    images.forEach((img,j)=>img.classList.toggle('engaged',j===i));
+  };
+  if(!(next instanceof HTMLImageElement))return show();
+  loadPhoto(next);
+  if(next.complete && next.naturalWidth)return show();
+  next.addEventListener('load',show,{once:true});
 }
 const work=all('#fit details');
 const illustrations=all('.capability-stage img');
@@ -325,11 +338,24 @@ work.forEach((d,i)=>d.addEventListener('toggle',()=>{
 const notes=one('.exp-list');
 const entries=all('.exp-item',notes);
 const photos=all('.field-notes img');
+if(!conserve){
+  const nearby=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)if(isIntersecting){
+      // Warm just the next image before the first change of panel.
+      const second=target.querySelector('img:nth-of-type(2)');
+      if(second)loadPhoto(second);
+      nearby.unobserve(target);
+    }
+  },{rootMargin:'320px 0px'});
+  for(const panel of all('.field-notes,.capability-stage'))nearby.observe(panel);
+}
 let reading=-1,requested=false;
 function selectNote(i){
   if(reading===i)return;
   reading=i;
   choose(photos,i);choose(entries,i);
+  if(!conserve && photos[i+1] && photos[i].getClientRects().length &&
+     notes.getBoundingClientRect().top<innerHeight)loadPhoto(photos[i+1]);
 }
 function locate(){
   requested=false;

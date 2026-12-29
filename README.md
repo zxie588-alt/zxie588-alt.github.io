@@ -12,10 +12,14 @@ CV: https://zxie588-alt.github.io/assets/resumes/Ricardo_Xie_CV.pdf
 Add the case study to `projects/` and one matching record to `data/projects.json`. The record
 determines the title, categories, search keywords and cover. A project can be in more than one
 category and use a different cover in each homepage collection. The `featured` list selects
-prototype photos and films. The `assemblies` list selects the three homepage CAD views.
+prototype photos and films. The `assemblies` list selects the homepage CAD views.
 
-Run `python scripts/build_catalog.py` from the repository root to update `catalog.html` and the
-generated part of `index.html`. Use `python scripts/build_catalog.py --check` to detect stale pages.
+Run `python scripts/build_catalog.py` from the repository root to update the catalogue,
+homepage showcase and responsive image attributes on the project pages. When adding or
+replacing images, run `node scripts/build_previews.cjs` with Sharp available, then run the
+Python command again to pick up the new preview sizes. Commit the generated WebP files
+under `assets/previews/` alongside the HTML. Original files still serve enlarged views.
+Use `python scripts/build_catalog.py --check` to detect stale pages.
 Add the public case-study URL to `sitemap.xml` when publishing a new page. GitHub Pages serves the
 checked-in HTML, so it requires no build or JavaScript to display the project catalogue.
 

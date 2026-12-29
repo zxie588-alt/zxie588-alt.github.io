@@ -16,7 +16,7 @@
     <script src="../assets/js/theme.js?v=orbit1"></script>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../portfolio.css?v=3">
-    <link rel="stylesheet" href="../assets/studio/spectrum.css?v=fast1">
+    <link rel="stylesheet" href="../assets/studio/spectrum.css?v=pics1">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -47,11 +47,11 @@
         <h2 id="model-and-prototype">From one sheet of plywood to a working prototype</h2>
         <div class="evidence-gallery catapult-gallery">
           <figure class="evidence-shot">
-            <img src="../assets/catapult/solidworks-v5.webp" alt="V5 model shown in SolidWorks, with the ball cup and frame in a three-quarter view" width="642" height="567" decoding="async">
+            <img src="../assets/catapult/solidworks-v5.webp" alt="V5 model shown in SolidWorks, with the ball cup and frame in a three-quarter view" width="642" height="567" decoding="async" fetchpriority="high" srcset="../assets/previews/catapult/solidworks-v5-448.webp 448w, ../assets/catapult/solidworks-v5.webp 642w" sizes="(max-width:700px) 91vw, 760px">
             <figcaption><strong>V5 in SolidWorks.</strong> The view shows the side frame and manually loaded cup.</figcaption>
           </figure>
           <figure class="evidence-shot">
-            <img src="../assets/catapult/prototype.webp" alt="Close-up of the plywood ball cup and frame on the assembled prototype" width="880" height="836" decoding="async">
+            <img src="../assets/catapult/prototype.webp" alt="Close-up of the plywood ball cup and frame on the assembled prototype" width="880" height="836" decoding="async" loading="lazy" srcset="../assets/previews/catapult/prototype-448.webp 448w, ../assets/previews/catapult/prototype-768.webp 768w, ../assets/previews/catapult/prototype-880.webp 880w" sizes="auto, (max-width:700px) 91vw, 560px">
             <figcaption><strong>Physical prototype.</strong> The assembled plywood cup and side frame during a fit check.</figcaption>
           </figure>
         </div>
@@ -66,7 +66,7 @@
         <figure class="evidence-shot catapult-demonstration">
           <video controls playsinline preload="metadata" width="1280" height="720"
                  aria-label="Workshop demonstration of the assembled catapult from floor level"
-                 poster="../assets/catapult/demo-poster.webp">
+                 data-poster="../assets/catapult/demo-poster.webp" poster="../assets/previews/catapult/demo-poster-768.webp">
             <source src="../assets/catapult/demonstration.mp4" type="video/mp4">
             <a href="../assets/catapult/demonstration.mp4">Open the demonstration video</a>.
           </video>

@@ -5,6 +5,7 @@ import html
 import json
 from pathlib import Path
 import re
+from responsive import responsive
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -218,8 +219,8 @@ def catalog_page(data, home):
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
     <link rel="stylesheet" href="assets/studio/studio.css?v=metal2">
-    <link rel="stylesheet" href="assets/studio/spectrum.css?v=fast1">
-    <script type="module" src="assets/studio/studio.js?v=fast1"></script>
+    <link rel="stylesheet" href="assets/studio/spectrum.css?v=pics1">
+    <script type="module" src="assets/studio/studio.js?v=pics1"></script>
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -294,11 +295,14 @@ def main():
         raise ValueError('The homepage needs one generated project showcase region.')
     updated = re.sub(r'View all [0-9]+ projects', f'View all {len(data["projects"])} projects', updated)
     outputs = {index: updated, ROOT / 'catalog.html': catalog_page(data, updated)}
+    for path in (ROOT / 'projects').glob('*.html'):
+        outputs[path] = path.read_text('utf-8')
     for path, rendered in outputs.items():
+        rendered = responsive(rendered, path)
         if args.check:
             if not path.is_file() or path.read_text('utf-8') != rendered:
                 raise SystemExit(f'{path.name} is out of date. Run scripts/build_catalog.py.')
-        else:
+        elif not path.is_file() or path.read_text('utf-8') != rendered:
             path.write_text(rendered, encoding='utf-8', newline='\n')
     print(f'{len(data["projects"])} projects across {len(data["categories"])} categories.')
 
