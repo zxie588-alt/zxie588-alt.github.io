@@ -35,25 +35,23 @@
   <link rel="stylesheet" href="assets/field/dec.css?v=1">
     <script defer src="assets/field/dec.js?v=1"></script>
     <link rel="stylesheet" href="assets/studio/studio.css?v=metal2">
-    <script type="module" src="assets/studio/studio.js?v=metal2"></script>
-    <link rel="preload" href="assets/studio/steel-flex-open.webp" as="image" media="(prefers-reduced-motion: no-preference)">
-    <link rel="modulepreload" href="assets/studio/scene.js?v=metal2">
+    <script type="module" src="assets/studio/studio.js?v=fast1"></script>
     <meta name="theme-color" content="#040711">
     <script>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/^#(film-|model-)/.test(location.hash)) {
+      const connection = navigator.connection;
+      if (location.hash && location.hash !== '#main') {
+        // Land directly on a shared section without animating through all the media above it.
+        document.documentElement.style.scrollBehavior = 'auto';
+        addEventListener('pageshow', () => requestAnimationFrame(() => {
+          document.documentElement.style.removeProperty('scroll-behavior');
+        }), {once: true});
+      } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+                 !connection?.saveData && !/2g/.test(connection?.effectiveType)) {
         document.documentElement.classList.add('premiere');
-        if (!navigator.connection?.saveData) {
-          const preload = document.createElement('link');
-          preload.rel = 'preload';
-          preload.as = 'fetch';
-          preload.crossOrigin = 'anonymous';
-          preload.href = 'assets/studio/steel-flex.glb?v=orbit1';
-          document.head.appendChild(preload);
-        }
       }
     </script>
-    <script defer src="assets/studio/light.js?v=orbit2"></script>
-    <link rel="stylesheet" href="assets/studio/spectrum.css?v=orbit1">
+    <script type="module" src="assets/studio/light.js?v=fast1"></script>
+    <link rel="stylesheet" href="assets/studio/spectrum.css?v=fast1">
   </head>
   <body class="portfolio-home">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -151,7 +149,8 @@
           <ul class="project-rail" id="featured-track" tabindex="0" aria-label="Featured project cards">
             <li class="reel">
               <a class="reel-picture" href="assets/field/squid.mp4" data-film="squid" data-name="Squid-inspired swimmer" data-note="The two fins open and close in a short water test." data-project="projects/underwater-squid.html" aria-label="Play Squid-inspired swimmer">
-                <img src="assets/field/fins.webp" loading="lazy" decoding="async" alt="Twin-fin water test">
+                <img data-src="assets/field/fins.webp" loading="lazy" decoding="async" alt="Twin-fin water test">
+                <noscript><img src="assets/field/fins.webp" loading="lazy" alt="Twin-fin water test"></noscript>
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></svg></span>
               </a>
               <div class="reel-type">
@@ -161,7 +160,8 @@
             </li>
             <li class="reel">
               <a class="reel-picture" href="projects/terrain-mapping.html" aria-label="Read about Octocopter">
-                <img src="assets/studio/octo.webp?v=metal2" loading="lazy" decoding="async" alt="Airframe and three-axis gimbal">
+                <img data-src="assets/studio/octo.webp?v=metal2" loading="lazy" decoding="async" alt="Airframe and three-axis gimbal">
+                <noscript><img src="assets/studio/octo.webp?v=metal2" loading="lazy" alt="Airframe and three-axis gimbal"></noscript>
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
               </a>
               <div class="reel-type">
@@ -171,7 +171,8 @@
             </li>
             <li class="reel">
               <a class="reel-picture" href="projects/wearable-knee-exoskeleton.html" aria-label="Read about Exoskeleton assembly">
-                <img src="assets/field/winding.webp" loading="lazy" decoding="async" alt="Fitting the cable drum">
+                <img data-src="assets/field/winding.webp" loading="lazy" decoding="async" alt="Fitting the cable drum">
+                <noscript><img src="assets/field/winding.webp" loading="lazy" alt="Fitting the cable drum"></noscript>
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
               </a>
               <div class="reel-type">
@@ -181,7 +182,8 @@
             </li>
             <li class="reel">
               <a class="reel-picture" href="assets/lab/jellyfish-tank.mp4" data-film="jellyfish-tank" data-name="Robotic jellyfish" data-note="The eight flexible blades open and close as the prototype moves through the tank." data-project="projects/jellyfish-mechanism.html" aria-label="Play Robotic jellyfish">
-                <img src="assets/lab/jellyfish-tank.webp" loading="lazy" decoding="async" alt="Eight blades in the water">
+                <img data-src="assets/lab/jellyfish-tank.webp" loading="lazy" decoding="async" alt="Eight blades in the water">
+                <noscript><img src="assets/lab/jellyfish-tank.webp" loading="lazy" alt="Eight blades in the water"></noscript>
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></svg></span>
               </a>
               <div class="reel-type">
@@ -191,7 +193,8 @@
             </li>
             <li class="reel">
               <a class="reel-picture" href="assets/lab/radio-control.mp4" data-film="radio-control" data-name="Bivalve-inspired filter" data-note="The transmitter controls the prototype on the bench." data-project="projects/bivalve-filter.html" aria-label="Play Bivalve-inspired filter">
-                <img src="assets/lab/radio-control.webp" loading="lazy" decoding="async" alt="Remote control on the bench">
+                <img data-src="assets/lab/radio-control.webp" loading="lazy" decoding="async" alt="Remote control on the bench">
+                <noscript><img src="assets/lab/radio-control.webp" loading="lazy" alt="Remote control on the bench"></noscript>
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></svg></span>
               </a>
               <div class="reel-type">
@@ -201,7 +204,8 @@
             </li>
             <li class="reel">
               <a class="reel-picture" href="assets/lab/air-sampling.mp4" data-film="air-sampling" data-name="Portable gas sensor array" data-note="A pump draws air past eight sensors. The display shows the sampling cycle." data-project="projects/gas-sensor.html" aria-label="Play Portable gas sensor array">
-                <img src="assets/lab/air-sampling.webp" loading="lazy" decoding="async" alt="Sampling air on the bench">
+                <img data-src="assets/lab/air-sampling.webp" loading="lazy" decoding="async" alt="Sampling air on the bench">
+                <noscript><img src="assets/lab/air-sampling.webp" loading="lazy" alt="Sampling air on the bench"></noscript>
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></svg></span>
               </a>
               <div class="reel-type">
@@ -211,7 +215,8 @@
             </li>
             <li class="reel">
               <a class="reel-picture" href="projects/energy-harvesting-backpack.html" aria-label="Read about Energy-harvesting backpack">
-                <img src="assets/images/backpack_worn_prototype.webp" loading="lazy" decoding="async" alt="Wearable prototype">
+                <img data-src="assets/images/backpack_worn_prototype.webp" loading="lazy" decoding="async" alt="Wearable prototype">
+                <noscript><img src="assets/images/backpack_worn_prototype.webp" loading="lazy" alt="Wearable prototype"></noscript>
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
               </a>
               <div class="reel-type">
@@ -221,7 +226,8 @@
             </li>
             <li class="reel">
               <a class="reel-picture" href="assets/lab/meter-check.mp4" data-film="meter-check" data-name="6S battery monitor" data-note="A multimeter checks the monitoring board in its enclosure." data-project="projects/battery-monitor.html" aria-label="Play 6S battery monitor">
-                <img src="assets/lab/meter-check.webp" loading="lazy" decoding="async" alt="Probing the circuit board">
+                <img data-src="assets/lab/meter-check.webp" loading="lazy" decoding="async" alt="Probing the circuit board">
+                <noscript><img src="assets/lab/meter-check.webp" loading="lazy" alt="Probing the circuit board"></noscript>
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></svg></span>
               </a>
               <div class="reel-type">
@@ -322,7 +328,7 @@
           <ul class="project-tiles">
           <li class="project-tile">
             <a href="projects/terrain-mapping.html" class="project-tile-link">
-              <div class="study-art" data-study="terrain-mapping" aria-hidden="true"><canvas></canvas><span class="project-art art-plot"><img src="assets/lab/two-heights.webp" alt="A colour-coded 3D point cloud of a model with uneven peaks" width="1350" height="949" loading="lazy" decoding="async"></span></div>
+              <div class="study-art" data-study="terrain-mapping" aria-hidden="true"><canvas></canvas><template><span class="project-art art-plot"><img src="assets/lab/two-heights.webp" alt="A colour-coded 3D point cloud of a model with uneven peaks" width="1350" height="949" loading="lazy" decoding="async"></span></template><noscript><span class="project-art art-plot"><img src="assets/lab/two-heights.webp" alt="A colour-coded 3D point cloud of a model with uneven peaks" width="1350" height="949" loading="lazy" decoding="async"></span></noscript></div>
               <div class="project-tile-text">
                 <p class="project-tile-label">UAV · Terrain mapping</p>
                 <h4>Octocopter and sensor gimbal</h4>
@@ -332,7 +338,7 @@
           </li>
           <li class="project-tile">
             <a href="projects/solar-chimney.html" class="project-tile-link">
-              <div class="study-art" data-study="solar-chimney" aria-hidden="true"><canvas></canvas><span class="project-art art-plot"><img src="assets/images/portfolio-solar-results.webp" alt="CFD temperature and velocity contours from the solar chimney study" width="1020" height="217" loading="lazy" decoding="async"></span></div>
+              <div class="study-art" data-study="solar-chimney" aria-hidden="true"><canvas></canvas><template><span class="project-art art-plot"><img src="assets/images/portfolio-solar-results.webp" alt="CFD temperature and velocity contours from the solar chimney study" width="1020" height="217" loading="lazy" decoding="async"></span></template><noscript><span class="project-art art-plot"><img src="assets/images/portfolio-solar-results.webp" alt="CFD temperature and velocity contours from the solar chimney study" width="1020" height="217" loading="lazy" decoding="async"></span></noscript></div>
               <div class="project-tile-text">
                 <p class="project-tile-label">ANSYS Fluent · Thermal and airflow analysis</p>
                 <h4>Solar Chimney CFD</h4>
@@ -342,7 +348,7 @@
           </li>
           <li class="project-tile">
             <a href="projects/front-wing.html" class="project-tile-link">
-              <div class="study-art" data-study="front-wing" aria-hidden="true"><canvas></canvas><span class="project-art art-plot"><img src="assets/images/front_wing_03-web.webp" alt="Abaqus displacement plot for the composite front wing" width="1157" height="762" loading="lazy" decoding="async"></span></div>
+              <div class="study-art" data-study="front-wing" aria-hidden="true"><canvas></canvas><template><span class="project-art art-plot"><img src="assets/images/front_wing_03-web.webp" alt="Abaqus displacement plot for the composite front wing" width="1157" height="762" loading="lazy" decoding="async"></span></template><noscript><span class="project-art art-plot"><img src="assets/images/front_wing_03-web.webp" alt="Abaqus displacement plot for the composite front wing" width="1157" height="762" loading="lazy" decoding="async"></span></noscript></div>
               <div class="project-tile-text">
                 <p class="project-tile-label">Abaqus · Structural analysis</p>
                 <h4>Composite Front Wing FEA</h4>
@@ -377,8 +383,8 @@
           <div class="capability-stage" aria-hidden="true">
             <div class="orbit-marks"></div>
             <img class="engaged" src="assets/studio/steel-straight.webp" alt="" loading="lazy">
-            <img src="assets/studio/ventilation.webp" alt="" loading="lazy">
-            <img class="circuit-photo" src="assets/lab/air-sampling.webp" alt="" loading="lazy">
+            <img data-src="assets/studio/ventilation.webp" alt="" loading="lazy">
+            <img class="circuit-photo" data-src="assets/lab/air-sampling.webp" alt="" loading="lazy">
           </div>
           <div class="fit-grid fit-grid-3">
           <article class="fit-card accent-green">
@@ -441,11 +447,11 @@
           </div>
           <figure class="field-notes" aria-hidden="true">
             <img class="engaged" src="assets/field/team.webp" alt="" loading="lazy">
-            <img src="assets/images/backpack_open_circuit_scope.webp" alt="" loading="lazy">
-            <img src="assets/images/wip_certificate_2026.webp" alt="" loading="lazy">
-            <img src="assets/images/alot_workshop_community.webp" alt="" loading="lazy">
-            <img src="assets/images/photo_landscape_water_town-web.webp" alt="" loading="lazy">
-            <img src="assets/images/workshop_cnc_milling_process-web.webp" alt="" loading="lazy">
+            <img data-src="assets/images/backpack_open_circuit_scope.webp" alt="" loading="lazy">
+            <img data-src="assets/images/wip_certificate_2026.webp" alt="" loading="lazy">
+            <img data-src="assets/images/alot_workshop_community.webp" alt="" loading="lazy">
+            <img data-src="assets/images/photo_landscape_water_town-web.webp" alt="" loading="lazy">
+            <img data-src="assets/images/workshop_cnc_milling_process-web.webp" alt="" loading="lazy">
           </figure>
           <p class="section-links"><a href="#education">Education ↓</a><a href="#skills">Tools and methods ↓</a></p>
         </div>
@@ -586,7 +592,7 @@
         </div>
       </section>
     </main>
-    <script type="module" async src="assets/studio/gallery.js?v=metal2"></script>
+    <script type="module" async src="assets/studio/gallery.js?v=fast1"></script>
     <footer class="footer portfolio-footer">
       <div class="footer-inner">
         <div><a class="footer-name" href="index.html">Ricardo Xie</a><p>Mechanical engineering · Auckland, New Zealand</p></div>

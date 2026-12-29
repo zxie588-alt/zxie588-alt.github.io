@@ -1,3 +1,4 @@
+import {conserve,slow,sampled} from './motion.js?v=fast1';
 import {models} from './models.js?v=metal2';
 
 const asset = name => new URL(name,import.meta.url).href;
@@ -48,7 +49,7 @@ const clips=new Map([...document.querySelectorAll('[data-film]')].map(a=>[a.data
 let engine,loading,active,version=0,origin;
 let spinning=false;
 async function getScene(){
-  if(!loading) loading=import('./scene.js?v=metal2').then(m=>m.createScene()).catch(e=>{loading=null;throw e});
+  if(!loading) loading=import('./scene.js?v=fast1').then(m=>m.createScene()).catch(e=>{loading=null;throw e});
   engine=await loading;
   return engine;
 }
@@ -171,7 +172,8 @@ function showFilm(source){
   video.controls=true;video.playsInline=true;video.muted=true;
   video.setAttribute('aria-label',source.dataset.note);
   const assembly=source.dataset.film==='assembly';
-  video.poster=source.querySelector('img')?.src || asset('steel-flex-open.webp');
+  const poster=source.querySelector('img');
+  video.poster=poster?.dataset.src || poster?.src || asset('steel-flex-open.webp');
   const transparent=assembly && supportsAlpha(video);
   video.src=transparent ? asset('midnight.webm') : source.href;
   video.onerror=()=>{
@@ -198,7 +200,7 @@ function sync(){
   if(!film && !isModel){
     if(modal.open) {
       clear();modal.close();document.documentElement.classList.remove('studio-open');
-      origin?.focus({preventScroll:true});origin=null;cover(!introduced);
+      origin?.focus({preventScroll:true});origin=null;visibleStart();
     }
     return;
   }
@@ -321,7 +323,11 @@ function report(value,running){
 }
 function cancelBuild(){
   queued=false;
-  if(film){film.pause();film.remove();film=null;}
+  if(film){
+    const video=film;film=null;
+    video.pause();video.removeAttribute('src');video.load();video.remove();
+    hero.classList.remove('is-movie');
+  }
   if(homeControls && transport===homeControls){
     homeControls.hidden=true;
     indicator.hidden=true;
@@ -356,12 +362,29 @@ function play(end,duration=5600){
   if(transport===detailControls)detail(0);
   engine.play(end,report,duration);
 }
+const canMount=()=>hero && visible && !modal.open && !document.hidden && !conserve && !media.matches;
+let coverTimer,mounting=-1;
 function visibleStart(){
+  clearTimeout(coverTimer);
+  if(canMount() && transport!==homeControls && mounting!==version && !film){
+    coverTimer=setTimeout(async ()=>{
+      if(!canMount())return;
+      const ticket=mounting=version;
+      try{await cover(!introduced && (!location.hash || location.hash==='#main'));}
+      finally{if(mounting===ticket)mounting=-1;}
+    },location.hash ? 230 : 70);
+  }
   if(queued && visible && !document.hidden && !modal.open && transport===homeControls){
     if(media.matches)seek(1);else play(1,6800);
   }
 }
 if(hero){
+  if(conserve||media.matches){
+    finishIntro();
+    const poster=hero.querySelector('img');
+    poster.src=asset('steel-flex.webp');
+    poster.alt='Knee and ankle exoskeleton with three drives and a cable-connected shoe';
+  }
   const observer=new IntersectionObserver(entries=>{
     visible=entries.at(-1).intersectionRatio>=.24;
     if(!visible && playing && transport===homeControls){
@@ -379,7 +402,7 @@ if(hero){
     if(!e.persisted || media.matches || !visible || transport!==homeControls)return;
     seek(0);queued=true;visibleStart();
   });
-  media.addEventListener('change',()=>{if(media.matches && transport)seek(1);});
+  media.addEventListener('change',()=>{if(media.matches && transport)seek(1);visibleStart();});
   const skip=document.querySelector('.skip-intro');
   pendingRestore=skip.dataset.skipped==='true';
   skip.hidden=false;
@@ -391,15 +414,15 @@ if(hero){
     if(e.target!==skip && !e.target.closest(".build-play"))finishIntro();
   });
 }
-function movieCover(key,intro,claim=()=>{}){
+function movieCover(key,intro){
   if(key!==version || modal.open)return;
   hero.classList.remove('is-live');
   const video=document.createElement('video');
   film=video;video.muted=true;video.playsInline=true;video.setAttribute('aria-hidden','true');
-  video.preload='auto';video.src=asset(supportsAlpha(video)?'midnight.webm':'assembly.mp4');
+  video.preload='auto';video.src=asset(supportsAlpha(video)?'assembly-lite.webm':'assembly-lite.mp4');
   video.onloadeddata=()=>{
     if(key!==version || film!==video)return;
-    claim();hero.append(video);hero.classList.add('is-movie');
+    hero.append(video);hero.classList.add('is-movie');
     transport=homeControls;homeControls.hidden=false;
     const start=intro && !pendingRestore;
     seek(start?0:1);queued=start;visibleStart();
@@ -409,49 +432,42 @@ function movieCover(key,intro,claim=()=>{}){
   video.onended=()=>{if(film===video)report(1,false);};
   video.onerror=()=>{
     if(film!==video)return;
-    if(video.src.endsWith('.webm')){video.src=asset('assembly.mp4');return;}
+    if(video.src.endsWith('.webm')){video.src=asset('assembly-lite.mp4');return;}
     hero.querySelector('img').src=asset('steel-flex.webp');cancelBuild();
   };
 }
 async function cover(animate){
   if(!hero || modal.open)return;
   const key=version;
-  const intro=animate && !pendingRestore && !media.matches && !navigator.connection?.saveData;
+  const intro=animate && !pendingRestore;
   const poster=hero.querySelector('img');
   poster.src=asset(intro?'steel-flex-open.webp':'steel-flex.webp');
   poster.alt='Knee and ankle exoskeleton with three drives and a cable-connected shoe';
   hero.classList.remove('is-movie');
-  if(navigator.connection?.saveData){finishIntro();return;}
   if(intro && document.documentElement.classList.contains('premiere')){
-    // Start the GPU-heavy work after the first compositor frames.
-    await new Promise(done=>setTimeout(done,460));
-    if(key!==version || modal.open)return;
+    // Let the poster enter before starting the renderer.
+    await new Promise(done=>setTimeout(done,400));
+    if(key!==version || !canMount())return;
   }
-  let expired=false;
-  // The movie and the persistent Watch assembly link work without a 3D context.
-  const timer=setTimeout(()=>{
-    if(key!==version || modal.open)return;
-    // Leave a slow 3D transfer alive until the movie can actually show a frame.
-    movieCover(key,intro,()=>{expired=true;engine?.detach();});
-  },9500);
+  await sampled;
+  if(key!==version || !canMount())return;
+  if(slow)return movieCover(key,intro);
   try{
     const viewer=await getScene();
-    if(expired || key!==version || modal.open)return;
-    if(!await viewer.show(hero,models.flex,true,intro) || key!==version || expired)return;
-    if(film){
-      const late=film;film=null;late.removeAttribute('src');late.load();
-    }
+    if(key!==version || !canMount())return;
+    if(!await viewer.show(hero,models.flex,true,intro) || key!==version)return;
     hero.classList.add('is-live');
     viewer.canvas.onwebglcontextlost=()=>{
       if(key!==version || modal.open)return;
       pauseBuild();viewer.detach();loading=engine=null;
-      movieCover(key,!media.matches);
+      if(canMount())movieCover(key,!media.matches);
+      else cancelBuild();
     };
   }catch{
-    if(expired || key!==version || modal.open)return;
+    if(key!==version || !canMount())return;
     engine?.detach();if(!film)movieCover(key,intro);
     return;
-  }finally{clearTimeout(timer);}
+  }
   homeControls.hidden=false;transport=homeControls;destination=1;
   if(pendingRestore)return seek(1);
   report(intro?0:1,false);queued=intro;visibleStart();
@@ -479,4 +495,3 @@ if(hero){
   hero.addEventListener('dragstart',e=>e.preventDefault());
 }
 sync();
-cover(!reduce.matches);

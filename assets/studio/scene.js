@@ -3,6 +3,8 @@ import {lightTent,brushMetal,polishAircraft} from './finish.js?v=metal2';
 
 const clamp = (x,a,b) => Math.max(a,Math.min(x,b));
 const v = (...xyz) => new T.Vector3(...xyz);
+// Only inline views use simplified meshes. Detail views keep their original geometry.
+const previews = {flex:'steel-flex-lite',octo:'octo-lite',jellyfish:'jellyfish-lite',straight:'steel-straight-lite'};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 // One canvas for the cover and detail views. Only redraw when the view changes.
@@ -21,16 +23,22 @@ export function createScene() {
   orbit.rotateSpeed = .66;
   orbit.zoomToCursor = true;
   let adjusting=false;
-  const draw=()=>renderer.render(scene,camera);
+  // Pointer events, orbit changes and ResizeObserver can all land in the same frame.
+  let redraw=0;
+  function draw(){
+    if(redraw)return;
+    redraw=requestAnimationFrame(()=>{
+      redraw=0;
+      if(root && host)renderer.render(scene,camera);
+    });
+  }
   function update(){
     adjusting=true;orbit.update();adjusting=false;draw();
   }
   orbit.addEventListener('change',()=>{ if(!adjusting)draw(); });
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=.91;
-  const standard=lightTent(T);
-  let jewellery;
-  scene.environment=standard;
+  let standard,jewellery;
   // Cool grazing lights pick up the steel edges without tinting the other projects.
   const rim = new T.DirectionalLight(0x78bcff,2.25);
   const fill = new T.DirectionalLight(0x9aaaff,1.32);
@@ -48,7 +56,9 @@ export function createScene() {
     const width=host.clientWidth, height=host.clientHeight;
     if (!width || !height) return;
     const ratio=width/height;
-    const density=Math.min(cover ? 1.7 : 2, window.devicePixelRatio||1, 2400/Math.max(width,height));
+    const pixels=cover ? 650000 : 2000000;
+    const density=Math.min(cover ? (width<520 ? 1.65 : 1.3) : 2, window.devicePixelRatio||1,
+      Math.sqrt(pixels/(width*height)),2400/Math.max(width,height));
     if(renderer.getPixelRatio()!==density) renderer.setPixelRatio(density);
     if(canvas.width!==Math.floor(width*density) || canvas.height!==Math.floor(height*density)) renderer.setSize(width,height,false);
     const h=Math.max(bounds.h,bounds.w/ratio) / (cover ? .94 : ratio<1 ? .92 : .84);
@@ -152,7 +162,7 @@ export function createScene() {
     if(model.assembly) return assemble(1);
     if(model.shell)shell(false);
     part=0;position(0);
-    bounds=measure();
+    bounds=root.children[0].userData.closedFit??=measure();
     orbit.target.copy(bounds.center);
     camera.zoom=1;
     camera.position.set(...model.eye).normalize().multiplyScalar(5).add(bounds.center);
@@ -162,8 +172,11 @@ export function createScene() {
   function play(end, report, duration=5600){
     stop();
     const start=progress, distance=end-start;
-    let last, elapsed=0;
+    let last, elapsed=0, next=0;
     function tick(now){
+      // Avoid redrawing an entire assembly at 144+ Hz on high-refresh screens.
+      if(now<next){animation=requestAnimationFrame(tick);return;}
+      next=Math.max(next+1000/60,now+8);
       if(!document.hidden && last) elapsed+=Math.min(380,now-last);
       last=document.hidden?undefined:now;
       const t=Math.min(1,elapsed/Math.max(1,duration*Math.abs(distance)));
@@ -193,7 +206,8 @@ export function createScene() {
   function explode(open){
     const before=part, after=open?1:0;
     position(after);
-    const next=measure(), prev=bounds;
+    const data=root.children[0].userData;
+    const next=data[open?'openFit':'closedFit']??=measure(), prev=bounds;
     const oldCenter=orbit.target.clone(), shift=next.center.clone().sub(oldCenter);
     const offset=camera.position.clone().sub(oldCenter);
     const startZoom=camera.zoom;
@@ -222,12 +236,14 @@ export function createScene() {
     if (!on) return;
     let last=performance.now();
     function step(now) {
+      if(now-last<15){animation=requestAnimationFrame(step);return;}
       rotate(Math.min(45,now-last)*.00042);last=now;
       animation=requestAnimationFrame(step);
     }
     animation=requestAnimationFrame(step);
   }
   function detach(){
+    cancelAnimationFrame(redraw);redraw=0;
     request++;stop();resize.disconnect();canvas.remove();
     host=null;
     if(root) scene.remove(root);
@@ -249,20 +265,21 @@ export function createScene() {
     detach();
     const token=request;
     const key=options.id;
-    if(!cache.has(key)){
-      cache.set(key,loader.loadAsync(new URL((options.file||key)+'.glb?v='+(options.polished?'metal2':'orbit1'),import.meta.url).href)
-        .then(g=>g.scene).catch(e=>{cache.delete(key);throw e;}));
+    const file=(isCover && previews[key]) || options.file || key;
+    if(!cache.has(file)){
+      cache.set(file,loader.loadAsync(new URL(file+'.glb?v='+(options.polished?'metal2':'orbit1'),import.meta.url).href)
+        .then(g=>g.scene).catch(e=>{cache.delete(file);throw e;}));
     }
-    const data=await cache.get(key);
+    const data=await cache.get(file);
     if(token!==request)return false;
-    cache.delete(key);cache.set(key,Promise.resolve(data));
+    cache.delete(file);cache.set(file,Promise.resolve(data));
     for(const k of cache.keys()){
       if(cache.size<=3) break;
-      if(k==='flex') continue;
+      if(k===previews.flex) continue;
       cache.get(k).then(purge,()=>{});cache.delete(k);
     }
     model=options;cover=isCover;host=element;
-    scene.environment=model.polished ? (jewellery??=lightTent(T,true)) : standard;
+    scene.environment=model.polished ? (jewellery??=lightTent(T,true)) : (standard??=lightTent(T));
     renderer.toneMappingExposure=model.polished ? .95 : .91;
     scene.environmentRotation.y={octo:1.74,payload:.62,jellyfish:.34,straight:1.45,kit:1.6,rig:1.22,sensor:1.45,ventilation:1.4}[key]??.54;
     rim.visible=fill.visible=!!model.assembly;
@@ -283,7 +300,7 @@ export function createScene() {
         movements.push({node,base,shift:v(...node.userData.explode),phase:node.userData.phase});
       }
     });
-    const box = new T.Box3().setFromObject(data,true);
+    const box = data.userData.fitBox??=new T.Box3().setFromObject(data,true);
     radius=box.getSize(v()).length()/2;
     root.scale.setScalar(1/radius);
     root.position.copy(box.getCenter(v())).multiplyScalar(-1/radius);

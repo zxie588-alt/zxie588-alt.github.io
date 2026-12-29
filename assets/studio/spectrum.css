@@ -13,7 +13,7 @@
 }
 body.portfolio-home{--showcase-width:1512px}
 :root .site-header,:root[data-theme=dark] .site-header {
-  background:#040712e8;color:#f3f6ff;border:0;backdrop-filter:blur(26px) saturate(125%);box-shadow:none;
+  background:#040712e8;color:#f3f6ff;border:0;backdrop-filter:blur(12px) saturate(120%);box-shadow:none;
 }
 :root .nav{min-height:var(--nav-h);max-width:1512px;gap:16px}
 :root .nav .brand{color:#f6faff;gap:13px;font:590 1.06rem/1 var(--font-head);letter-spacing:-.045em}
@@ -250,3 +250,23 @@ body.portfolio-home{--showcase-width:1512px}
   @keyframes rise{from{opacity:0;transform:translateY(33px) scale(.985)}}
   .on-view{animation:rise .86s var(--delay,0s) cubic-bezier(.18,.75,.2,1) backwards}
 }
+
+/* Keep soft shadows on static posters, off the moving WebGL layers. */
+:root .stage .assembly-surface :is(canvas,video),
+:root .studio-modal .studio-screen canvas,
+:root .showroom .model-stage canvas{filter:none}
+
+.light-motion .stage::before,
+.light-motion .stage .assembly-field::before,
+.light-motion .stage .assembly-surface img,
+.light-motion .stage .down svg,
+.light-motion #fit .orbit-marks{animation:none}
+.reel-picture img[data-src]{visibility:hidden}
+
+:root.light-motion .site-header,
+:root.light-motion .studio-modal::backdrop{background:#040712f5;backdrop-filter:none}
+:is(.studio-open .stage,.stage.offscreen)::before,
+:is(.studio-open .stage,.stage.offscreen) .assembly-field::before,
+:is(.studio-open .stage,.stage.offscreen) .assembly-surface img,
+:is(.studio-open .stage,.stage.offscreen) .down svg{animation-play-state:paused}
+.study-art canvas[hidden]{display:none}

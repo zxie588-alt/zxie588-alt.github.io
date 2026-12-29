@@ -51,7 +51,8 @@ def showcase_tile(item):
         action = 'Play'
     return f"""            <li class="reel">
               <a class="reel-picture" {target} aria-label="{action} {title}">
-                <img src="{cover}" loading="lazy" decoding="async" alt="{caption}">
+                <img data-src="{cover}" loading="lazy" decoding="async" alt="{caption}">
+                <noscript><img src="{cover}" loading="lazy" alt="{caption}"></noscript>
                 <span><svg viewBox="0 0 24 24" aria-hidden="true">{badge}</svg></span>
               </a>
               <div class="reel-type">
@@ -112,7 +113,7 @@ def project_card(project, *, heading='h3', category=None, featured=False, catalo
     picture = image(project, category, featured)
     if not catalog and category == 'simulation':
         picture = (f'<div class="study-art" data-study="{escape(project["id"])}" aria-hidden="true">'
-                   f'<canvas></canvas>{picture}</div>')
+                   f'<canvas></canvas><template>{picture}</template><noscript>{picture}</noscript></div>')
     return f'''          <li class="project-tile"{attributes}>
             <a href="{url}" class="project-tile-link">
               {picture}
@@ -217,8 +218,8 @@ def catalog_page(data, home):
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
     <link rel="stylesheet" href="assets/studio/studio.css?v=metal2">
-    <link rel="stylesheet" href="assets/studio/spectrum.css?v=orbit1">
-    <script type="module" src="assets/studio/studio.js?v=metal2"></script>
+    <link rel="stylesheet" href="assets/studio/spectrum.css?v=fast1">
+    <script type="module" src="assets/studio/studio.js?v=fast1"></script>
   </head>
   <body class="portfolio-catalog">
     <a class="skip-link" href="#main">Skip to content</a>

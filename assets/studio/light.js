@@ -1,3 +1,4 @@
+import {conserve,slow} from './motion.js?v=fast1';
 // Independent of the CAD loader. A bank of long exposures and a layer of travelling dust.
 (() => {
   const stage = document.querySelector('.stage');
@@ -31,8 +32,8 @@
   }
   function build(){
     mobile=w<=900;
-    count=mobile?400:790;
-    const scale=Math.min(1.5,devicePixelRatio||1,1680/w,1150/h);
+    count=mobile?290:560;
+    const scale=Math.min(1.25,devicePixelRatio||1,1320/w,940/h);
     canvas.width=Math.round(w*scale);
     canvas.height=Math.round(h*scale);
     ctx.setTransform(scale,0,0,scale,0,0);
@@ -91,10 +92,16 @@
     }
     ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   }
+  let scrolling=false,settle;
+  window.addEventListener('scroll',()=>{
+    scrolling=true;
+    clearTimeout(settle);
+    settle=setTimeout(()=>{scrolling=false;wake();},140);
+  },{passive:true});
   function loop(now){
     raf=0;
-    if(!visible||document.hidden||reduced.matches||root.classList.contains('studio-open')){last=0;return;}
-    if(!last||now-last>32){
+    if(!visible||!w||scrolling||document.hidden||slow||conserve||reduced.matches||root.classList.contains('studio-open')){last=0;return;}
+    if(!last||now-last>=(opening()?32:48)){
       if(last)elapsed+=Math.min(now-last,90);
       draw(elapsed);last=now;
     }
@@ -104,10 +111,15 @@
   new ResizeObserver(()=>{
     const width=stage.clientWidth,height=stage.clientHeight;
     if(!width||!height||(width===w&&height===h))return;
-    w=width;h=height;build();draw(elapsed);wake();
+    w=width;h=height;build();if(visible)draw(elapsed);wake();
   }).observe(stage);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake();}).observe(stage);
-  new MutationObserver(()=>{if(opening())elapsed=0;wake();}).observe(root,{attributes:true,attributeFilter:['class']});
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    stage.classList.toggle('offscreen',!visible);
+    if(visible&&w&&(conserve||slow||reduced.matches))draw(elapsed);
+    wake();
+  }).observe(stage);
+  new MutationObserver(()=>{if(opening())elapsed=0;if(slow&&visible&&w)draw(elapsed);wake();}).observe(root,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',wake);
   reduced.addEventListener('change',()=>{if(reduced.matches)root.classList.remove('premiere','rolling');wake();});
   stage.addEventListener('pointermove',e=>{
