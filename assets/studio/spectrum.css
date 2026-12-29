@@ -270,3 +270,73 @@ body.portfolio-home{--showcase-width:1512px}
 :is(.studio-open .stage,.stage.offscreen) .assembly-surface img,
 :is(.studio-open .stage,.stage.offscreen) .down svg{animation-play-state:paused}
 .study-art canvas[hidden]{display:none}
+
+/* The document itself drives the hairline, including after a catalogue filter. */
+@media screen and (forced-colors:none) {
+  :root {scrollbar-color:color-mix(in srgb,var(--accent) 68%,var(--muted)) var(--bg)}
+}
+@supports (animation-timeline:scroll(root block)){
+  @media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+    :root:not(.studio-open) body::before{
+      content:"";position:fixed;z-index:21;inset:0 0 auto;pointer-events:none;
+      height:2px;transform-origin:left;transform:scaleX(0);
+      background:linear-gradient(90deg,#847aff,#579dff 56%,#66daff 96%,#d5fbff);
+      box-shadow:0 1px 9px #47bfff70;
+      animation:reading linear both;animation-timeline:scroll(root block);
+    }
+    @keyframes reading{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+}
+
+/* One strip of light moves between the four links, independently of page width. */
+@media screen and (forced-colors:none) {
+  .nav-links.tracked{position:relative}
+  .nav-links.tracked a::after{display:none}
+  .nav-links.tracked .nav-current{box-shadow:none}
+  .nav-links.tracked::before{
+    content:"";position:absolute;pointer-events:none;width:64px;height:2px;
+    left:-32px;bottom:1px;opacity:0;border-radius:4px;
+    transform:translateX(var(--centre,0px)) scaleX(var(--span,1));
+    background:linear-gradient(90deg,#9489ff,#84dfff 70%,#dcfbff);
+    box-shadow:0 -2px 11px #5aafffa6,0 0 4px #87ddff70;
+  }
+  .nav-links.tracked.marked::before{opacity:1}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  :root:not(.light-motion) .nav-links.tracked::before{
+    transition:transform .34s cubic-bezier(.2,.8,.22,1),opacity .18s;
+  }
+  @media (hover:hover) and (pointer:fine) {
+    @supports (height:1lh){
+      :root:not(.light-motion) .nav-links.tracked a>span{display:block;overflow:hidden}
+      :root:not(.light-motion) .nav-links.tracked a>span>span{
+        display:block;text-shadow:0 1lh white;transition:transform .32s cubic-bezier(.2,.72,.18,1);
+      }
+      :root:not(.light-motion) .nav-links.tracked a:is(:hover,:focus-visible)>span>span{transform:translateY(-100%)}
+    }
+    :root:not(.light-motion) #projects .rail-controls button{overflow:hidden}
+    :root:not(.light-motion) #projects .rail-controls [data-rail-step="-1"]{--step:-1}
+    :root:not(.light-motion) #projects .rail-controls button:enabled:hover svg{animation:advance .38s ease-out}
+    @keyframes advance{
+      42%{transform:translateX(calc(var(--step,1) * 155%));opacity:0}
+      43%{transform:translateX(calc(var(--step,1) * -155%));opacity:0}
+      100%{transform:none;opacity:1}
+    }
+    .pointer-aura{
+      position:fixed;left:-17px;top:-17px;width:34px;height:34px;
+      z-index:22;pointer-events:none;opacity:0;transition:opacity .2s;
+    }
+    .pointer-aura.glide{transition:opacity .2s,transform .095s cubic-bezier(.16,.56,.36,1)}
+    .pointer-aura.visible{opacity:1}
+    .pointer-aura::before,.pointer-aura::after{
+      content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #81cfff88;
+      transition:transform .26s cubic-bezier(.2,.8,.2,1),border-color .22s;
+    }
+    .pointer-aura::before{box-shadow:0 0 12px #509bff47,inset 0 0 9px #59ccff26}
+    .pointer-aura::after{border-color:#a2eaff transparent #958aff;transform:rotate(-38deg)}
+    .pointer-aura.over::before{transform:scale(1.24);border-color:#68bdff45}
+    .pointer-aura.over::after{transform:rotate(55deg) scale(1.42)}
+    :root[data-theme=light] .pointer-aura::after{border-color:#2469d8 transparent #7265ed}
+    :root:is(.light-motion,.studio-open) .pointer-aura{display:none}
+  }
+}
