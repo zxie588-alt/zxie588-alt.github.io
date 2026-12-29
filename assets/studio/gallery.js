@@ -1,3 +1,4 @@
+import {watchVideo} from './media.js?v=1';
 import {conserve,slow,sampled} from './motion.js?v=fast1';
 // The sections below the opening use a single, visibility-aware animation clock.
 const all=(q,within=document)=>[...within.querySelectorAll(q)];
@@ -105,7 +106,10 @@ function preview(){
     movie.setAttribute('aria-hidden','true');movie.disablePictureInPicture=true;
     movie.src=new URL('reels/'+cover.dataset.film+'.mp4',import.meta.url);
     movie.onplaying=()=>{if(cover===current)cover.classList.add('preview')};
-    movie.onerror=()=>cover.classList.remove('preview');
+    watchVideo(movie,{
+      canResume:()=>cover===current && animate() && inFrame.has(cover),
+      failed:()=>cover.classList.remove('preview')
+    });
     cover.append(movie);
   }
   movie.play().catch(()=>cover.classList.remove('preview'));
@@ -156,7 +160,7 @@ async function install(){
   loading=index;
   const panel=panels[index],button=one('.model-stage',panel);
   try{
-    viewerModules??=Promise.all([import('./scene.js?v=fast1'),import('./models.js?v=metal2')]);
+    viewerModules??=Promise.all([import('./scene.js?v=media1'),import('./models.js?v=metal2')]);
     const [{createScene},{models}]=await viewerModules;
     if(token!==version||!visible||!animate())return;
     if(!viewer){

@@ -32,6 +32,27 @@ URL without a referrer or cookies. Save-Data connections use it only on failure.
 script leaves the original links, videos, interactive models and CV on GitHub Pages.
 Remove the image-cdn script tags from the HTML and catalogue template to disable it.
 
+## Video and model delivery
+
+GitHub Pages is the primary source. On the live portfolio, `assets/studio/media.js`
+can also fetch specific published assets from [jsDelivr](https://github.com/jsdelivr/jsdelivr/blob/master/Terms%20of%20Use.md).
+Local previews and other hosts use their own files. The alternate route is only
+for media used in the site itself. Keep private CAD, source footage and archives out.
+
+- After a model request fails or stops receiving data for 2.4 seconds, the viewer
+  tries the CDN. It checks the alternate GLB against the published SHA-256 digest,
+  cancels the slower transfer and parses the model once.
+- On playback failure or 2.6 seconds of buffering, the player first requests 32 bytes
+  from the CDN to check range support, file length and format. It can then switch
+  streams and request the same playback position. A failing CDN stream falls back
+  to Pages. Save-Data and 2G skip speculative requests on both routes.
+
+The CDN follows the public `main` branch and can lag behind a deployment. Use a new
+filename when replacing a clip. Update the lists in `scripts/update_media.py` and run
+`python scripts/update_media.py` to refresh the checks for published files.
+Run `python scripts/update_media.py --check` and `python scripts/build_catalog.py --check`
+before deploying.
+
 ## Interactive models
 
 Serve locally with `python -m http.server 8000 --bind 127.0.0.1`. Open

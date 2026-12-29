@@ -1,3 +1,4 @@
+import {loadModel} from './media.js?v=1';
 import * as T from './three.min.js?v=orbit1';
 import {lightTent,brushMetal,polishAircraft} from './finish.js?v=metal2';
 
@@ -267,7 +268,7 @@ export function createScene() {
     const key=options.id;
     const file=(isCover && previews[key]) || options.file || key;
     if(!cache.has(file)){
-      cache.set(file,loader.loadAsync(new URL(file+'.glb?v='+(options.polished?'metal2':'orbit1'),import.meta.url).href)
+      cache.set(file,loadModel(loader,new URL(file+'.glb?v='+(options.polished?'metal2':'orbit1'),import.meta.url))
         .then(g=>g.scene).catch(e=>{cache.delete(file);throw e;}));
     }
     const data=await cache.get(file);
