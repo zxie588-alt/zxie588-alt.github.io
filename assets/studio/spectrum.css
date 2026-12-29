@@ -322,21 +322,22 @@ body.portfolio-home{--showcase-width:1512px}
       43%{transform:translateX(calc(var(--step,1) * -155%));opacity:0}
       100%{transform:none;opacity:1}
     }
-    .pointer-aura{
-      position:fixed;left:-17px;top:-17px;width:34px;height:34px;
-      z-index:22;pointer-events:none;opacity:0;transition:opacity .2s;
+    .pointer-trail{
+      --tip:#f1ffff;--ice:#73deff;--lilac:#9074ff;
+      position:fixed;left:-120px;top:-120px;z-index:22;pointer-events:none;
     }
-    .pointer-aura.glide{transition:opacity .2s,transform .095s cubic-bezier(.16,.56,.36,1)}
-    .pointer-aura.visible{opacity:1}
-    .pointer-aura::before,.pointer-aura::after{
-      content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #81cfff88;
-      transition:transform .26s cubic-bezier(.2,.8,.2,1),border-color .22s;
+    :root[data-theme=light] .pointer-trail{--tip:#064fbe;--ice:#328ef4;--lilac:#7453ed}
+    :root:is(.light-motion,.studio-open) .pointer-trail{display:none}
+    .card-face{transition:transform .36s cubic-bezier(.2,.8,.2,1)}
+    .card-face.tilting{transition-duration:.13s}
+    .reel .tilting::after,.tilting .project-art::after,.tilting .study-art.ready::after{
+      content:"";pointer-events:none;position:absolute;z-index:1;left:-180px;top:-180px;
+      width:360px;height:360px;transform:var(--glint);
+      background:radial-gradient(closest-side,#c9ecff30,#b3d2ff12 58%,transparent);
     }
-    .pointer-aura::before{box-shadow:0 0 12px #509bff47,inset 0 0 9px #59ccff26}
-    .pointer-aura::after{border-color:#a2eaff transparent #958aff;transform:rotate(-38deg)}
-    .pointer-aura.over::before{transform:scale(1.24);border-color:#68bdff45}
-    .pointer-aura.over::after{transform:rotate(55deg) scale(1.42)}
-    :root[data-theme=light] .pointer-aura::after{border-color:#2469d8 transparent #7265ed}
-    :root:is(.light-motion,.studio-open) .pointer-aura{display:none}
   }
+}
+.project-tile>.card-face{position:relative;height:100%}
+@media print, (hover:none), (prefers-reduced-motion:reduce), (forced-colors:active){
+  .pointer-trail{display:none}
 }

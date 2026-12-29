@@ -51,14 +51,16 @@ def showcase_tile(item):
         badge = '<path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/>'
         action = 'Play'
     return f"""            <li class="reel">
-              <a class="reel-picture" {target} aria-label="{action} {title}">
-                <img data-src="{cover}" loading="lazy" decoding="async" alt="{caption}">
-                <noscript><img src="{cover}" loading="lazy" alt="{caption}"></noscript>
-                <span><svg viewBox="0 0 24 24" aria-hidden="true">{badge}</svg></span>
-              </a>
-              <div class="reel-type">
-                <p>{caption}</p>
-                <h3><a href="{url}">{title} <span aria-hidden="true">↗</span></a></h3>
+              <div class="card-face">
+                <a class="reel-picture" {target} aria-label="{action} {title}">
+                  <img data-src="{cover}" loading="lazy" decoding="async" alt="{caption}">
+                  <noscript><img src="{cover}" loading="lazy" alt="{caption}"></noscript>
+                  <span><svg viewBox="0 0 24 24" aria-hidden="true">{badge}</svg></span>
+                </a>
+                <div class="reel-type">
+                  <p>{caption}</p>
+                  <h3><a href="{url}">{title} <span aria-hidden="true">↗</span></a></h3>
+                </div>
               </div>
             </li>"""
 
@@ -116,14 +118,16 @@ def project_card(project, *, heading='h3', category=None, featured=False, catalo
         picture = (f'<div class="study-art" data-study="{escape(project["id"])}" aria-hidden="true">'
                    f'<canvas></canvas><template>{picture}</template><noscript>{picture}</noscript></div>')
     return f'''          <li class="project-tile"{attributes}>
-            <a href="{url}" class="project-tile-link">
-              {picture}
-              <div class="project-tile-text">
-                <p class="project-tile-label">{label}</p>
-                <{heading}>{title}</{heading}>
-                <p>{summary}</p>
-              </div>
-            </a>{viewer}{variants}
+            <div class="card-face">
+              <a href="{url}" class="project-tile-link">
+                {picture}
+                <div class="project-tile-text">
+                  <p class="project-tile-label">{label}</p>
+                  <{heading}>{title}</{heading}>
+                  <p>{summary}</p>
+                </div>
+              </a>{viewer}
+            </div>{variants}
           </li>'''
 
 
@@ -213,7 +217,7 @@ def catalog_page(data, home):
     <link rel="canonical" href="https://zxie588-alt.github.io/catalog.html">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <script src="assets/js/theme.js?v=orbit1"></script>
-    <script defer fetchpriority="low" src="assets/js/details.js?v=1"></script>
+    <script defer fetchpriority="low" src="assets/js/details.js?v=tilt1"></script>
     <script async src="assets/js/image-cdn.js?v=1"></script>
     <script type="module" src="assets/studio/media.js?v=1"></script>
     <script src="assets/js/collections.js" defer></script>
@@ -222,7 +226,7 @@ def catalog_page(data, home):
     <link rel="stylesheet" href="collections.css?v=3">
     <link rel="stylesheet" href="assets/field/dec.css?v=1">
     <link rel="stylesheet" href="assets/studio/studio.css?v=metal2">
-    <link rel="stylesheet" href="assets/studio/spectrum.css?v=detail1">
+    <link rel="stylesheet" href="assets/studio/spectrum.css?v=tilt1">
     <script type="module" src="assets/studio/studio.js?v=media1"></script>
   </head>
   <body class="portfolio-catalog">

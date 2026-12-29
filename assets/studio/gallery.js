@@ -125,12 +125,6 @@ for(const cover of covers){
   previewObserver.observe(cover);
   for(const event of ['pointerenter','focus'])cover.addEventListener(event,()=>{selected=cover;preview()});
 }
-track.addEventListener('pointermove',e=>{
-  if(reduced.matches||e.pointerType!=='mouse')return;
-  const target=e.target.closest('.reel');if(!target)return;
-  const r=target.getBoundingClientRect();
-  target.style.setProperty('--x',e.clientX-r.left+'px');target.style.setProperty('--y',e.clientY-r.top+'px');
-});
 
 // A second, lazy viewer leaves the front cover and the modal controls independent.
 const room=one('.showroom');
