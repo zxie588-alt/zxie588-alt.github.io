@@ -23,6 +23,15 @@ Use `python scripts/build_catalog.py --check` to detect stale pages.
 Add the public case-study URL to `sitemap.xml` when publishing a new page. GitHub Pages serves the
 checked-in HTML, so it requires no build or JavaScript to display the project catalogue.
 
+## Image delivery
+
+GitHub Pages serves the images directly. On the public site, `assets/js/image-cdn.js` can
+request an alternate copy from wsrv.nl if a visible image fails or stalls for 1.6 seconds.
+Only public WebP variants under `assets/previews/` qualify. The backup receives the preview
+URL without a referrer or cookies. Save-Data connections use it only on failure. The
+script leaves the original links, videos, interactive models and CV on GitHub Pages.
+Remove the image-cdn script tags from the HTML and catalogue template to disable it.
+
 ## Interactive models
 
 Serve locally with `python -m http.server 8000 --bind 127.0.0.1`. Open

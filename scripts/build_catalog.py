@@ -213,6 +213,7 @@ def catalog_page(data, home):
     <link rel="canonical" href="https://zxie588-alt.github.io/catalog.html">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <script src="assets/js/theme.js?v=orbit1"></script>
+    <script async src="assets/js/image-cdn.js?v=1"></script>
     <script src="assets/js/collections.js" defer></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="portfolio.css?v=3">
